@@ -6,8 +6,9 @@ type QuestionFactProps = { question: Question };
 export function QuestionFact({ question }: QuestionFactProps) {
   return (
     <p
-      className="mx-auto text-balance text-center font-sans text-base leading-tight font-medium text-ink
-        small-results:text-[14px] short:text-[13px] phone-landscape:text-[12px]"
+      className="mx-auto text-balance text-center font-sans text-base leading-[1.45] font-medium text-ink
+        small-results:text-[14px] small-results:leading-snug low:leading-tight
+        short:text-[13px] phone-landscape:text-[12px]"
     >
       <span className="mr-1.5 inline-block align-[-2px] text-accent">
         <PixelIcon name={IconName.Star} size={14} />

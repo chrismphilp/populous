@@ -5,6 +5,20 @@ const viewports = [
   [667, 375], [820, 1180], [1024, 768], [1440, 900], [1920, 1080],
 ];
 
+test("the answer panel leaves space between the source and the fact on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 860 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start Game" }).click();
+  await page.getByRole("button", { name: "Lock In" }).click();
+  const feedback = page.getByRole("status");
+  await expect(feedback).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const source = await feedback.getByRole("link").boundingBox();
+  const fact = await feedback.locator("p").filter({ hasText: "Did you know?" }).boundingBox();
+  if (!source || !fact) throw new Error("Missing source or fact");
+  expect(fact.y - (source.y + source.height)).toBeGreaterThanOrEqual(16);
+});
+
 test("the source, fact and next button fit without clipping long answers", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Start Game" }).click();

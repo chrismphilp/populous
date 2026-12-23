@@ -17,7 +17,7 @@ export function Feedback({ result }: FeedbackProps) {
   const { question, guess, points } = result;
   return (
     <div
-      className="font-mono text-[14px] leading-tight font-medium text-muted
+      className="flex grow flex-col justify-evenly font-mono text-[14px] leading-tight font-medium text-muted
         small-field:text-[clamp(12px,3.25vw,14px)] short:text-xs short:leading-tight"
       role="status"
     >
@@ -41,13 +41,13 @@ export function Feedback({ result }: FeedbackProps) {
       </div>
       <div
         className="answer-scale relative mx-3 mt-3 mb-[11px] h-2 bg-[#9fbfb7] shadow-[0_2px_#dae6da]
-          short:my-2"
+          low:my-2"
         aria-hidden="true"
       >
         {guess !== null && (
-          <span className="h-[19px] bg-gold short:h-3.5" style={{ left: `${populationPercent(guess)}%` }} />
+          <span className="h-[19px] bg-gold low:h-3.5" style={{ left: `${populationPercent(guess)}%` }} />
         )}
-        <span className="h-[26px] bg-teal short:h-5" style={{ left: `${populationPercent(question.answer)}%` }} />
+        <span className="h-[26px] bg-teal low:h-5" style={{ left: `${populationPercent(question.answer)}%` }} />
       </div>
       <div className="flex items-center justify-between gap-2 px-[7px] leading-snug small-field:px-1">
         <span className="text-balance">{describeDifference(guess, question.answer)}</span>
@@ -62,9 +62,8 @@ export function Feedback({ result }: FeedbackProps) {
           ↗
         </a>
       </div>
-      <div className="mt-0.5 border-t-2 border-line pt-1">
-        <QuestionFact question={question} />
-      </div>
+      <hr className="mt-1.5 mb-2 border-t-2 border-line small-field:mt-0.5 small-field:mb-1 short:mt-0.5 short:mb-1" />
+      <QuestionFact question={question} />
     </div>
   );
 }

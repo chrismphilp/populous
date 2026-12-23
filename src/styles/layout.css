@@ -38,6 +38,12 @@
     @apply row-start-3 w-(--panel-width) gap-[clamp(15px,2.2svh,30px)];
   }
 
+  /* Let the feedback rows share the space between the globe and the next button. */
+  [data-phase="reveal"] .round-controls {
+    min-height: min(100% - 24px, 320px);
+    @apply max-[521px]:self-end max-[521px]:mb-3;
+  }
+
   /* The banner sits below the toolbar on narrower screens. */
   @media (max-width: 960px) {
     .stage { --heading: clamp(231px, 180px + 8svh, 270px); }
@@ -73,7 +79,10 @@
     .round-heading { @apply col-span-full row-start-1 gap-2 pb-1; }
     .round-controls { @apply col-start-2 row-span-2 row-start-2 w-[min(100%,640px)] gap-3; }
     /* The timer's space is free for a second source line after locking in. */
-    [data-phase="reveal"] .round-controls { @apply -mt-5; }
+    [data-phase="reveal"] .round-controls {
+      @apply -mt-5;
+      min-height: min(100% - 8px, 244px);
+    }
   }
 
   @container (height < 150px) {

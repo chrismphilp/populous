@@ -40,7 +40,7 @@ export function PlayScreen({ state, onEdit, onContinue }: PlayScreenProps) {
       </div>
       <form className="round-controls flex flex-col items-center" onSubmit={submit}>
         <div
-          className="panel flex min-h-[168px] w-full flex-col justify-center px-[30px] py-3
+          className="panel flex min-h-[168px] w-full grow flex-col justify-center px-[30px] py-3
             max-[701px]:px-3.5 max-[320px]:px-3 compact:min-h-40 compact:py-[11px] short:min-h-[150px]
             phone-landscape:min-h-[142px] phone-landscape:px-3 phone-landscape:py-2"
         >
