@@ -78,6 +78,7 @@ Implement `findByDate(day)` on the server. Select the row for the requested date
 | Sound cues and playback | [sounds.ts](src/quiz/sounds.ts) and [useSound.ts](src/quiz/useSound.ts) |
 | Interaction and feedback | [play](src/components/play/) |
 | Result sharing | [share.ts](src/quiz/share.ts), [useCopyResults.ts](src/quiz/useCopyResults.ts) and [ShareResults.tsx](src/components/ShareResults.tsx) |
+| Link previews | [Page metadata](src/app/metadata.ts), [preview images](public/share/) and [renderer](scripts/renderSharePreviews.ts) |
 | Globe projection and rotation | [Map](src/components/scene/projection.ts), [city lights](src/components/scene/cityLightPath.ts) and [rotation](src/components/scene/useGlobeRotation.ts) |
 | Day and night | [Theme selection](src/quiz/useTheme.ts), [lighting](src/components/scene/Moonlight.tsx) and [night styles](src/styles/night.css) |
 | Shared globe and screen layout | [Scene.tsx](src/components/scene/Scene.tsx) and [layout.css](src/styles/layout.css) |
@@ -85,6 +86,8 @@ Implement `findByDate(day)` on the server. Select the row for the requested date
 | Landscape and pixel art | [scene.css](src/styles/scene.css) and [public/art](public/art/) |
 
 The Santa hat and snowman are a transparent [winter layer](public/art/snowman-and-hat.png) on the same 185 × 102 pixel grid as the outpost. To remove them, drop that layer from the outpost background in [scene.css](src/styles/scene.css) and update the [scene checks](tests/globe.spec.ts).
+
+After changing the artwork, run `npx tsx scripts/renderSharePreviews.ts` with the local site running on port 3000 and Playwright Chromium installed. Pass a different port as the last argument if needed. Review and commit both PNGs in `public/share`. Sharing apps can fetch them without running the game.
 
 ## Verification
 
