@@ -105,7 +105,11 @@ npx playwright install chromium
 npm run lighthouse
 ```
 
-This builds the production app, starts a temporary server on localhost and audits the homepage once each with the mobile and desktop profiles. Each run replaces the HTML and JSON reports in `.lighthouse/`. For performance comparisons, repeat the audit and compare the median timings. The homepage scores cover the landing screen only.
+This builds the production app and runs Lighthouse on a temporary local server with mobile and desktop profiles. Each profile starts with an empty browser, loads the light homepage, switches to dark mode, then loads the homepage again with an empty HTTP cache and the saved dark preference. Both loads get full Lighthouse scores.
+
+The audit measures each switch direction and six consecutive switches using browser taps or clicks. It reports Interaction to Next Paint (INP), blocking time, layout shift and bytes transferred during the switches. Accessibility snapshots check the page after each direction. For performance comparisons, repeat the audit and compare median timings.
+
+Open `.lighthouse/mobile.themes.html` or `.lighthouse/desktop.themes.html` for the complete flow. Each run also writes JSON and keeps the standalone light homepage reports under `.lighthouse/*.report.*`.
 
 ## Credits
 

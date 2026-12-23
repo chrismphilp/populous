@@ -1,8 +1,13 @@
+import { memo } from "react";
 import { preload } from "react-dom";
 import { Footprints } from "./Footprints";
 import { Moonlight } from "./Moonlight";
+import { OutpostLights } from "./OutpostLights";
+import { Stars } from "./Stars";
+import { SurveyorLights } from "./SurveyorLights";
 
-export function Sky() {
+// CSS handles lighting so guesses and theme changes can reuse the entire landscape.
+export const Sky = memo(function Sky() {
   preload("/art/cloudscape.png", { as: "image", fetchPriority: "high" });
 
   return (
@@ -12,6 +17,7 @@ export function Sky() {
       aria-hidden="true"
     >
       <Moonlight />
+      <Stars />
       <div className="stratosphere inset-x-0 top-0 h-[min(4svh,42px)] max-[701px]:h-5" />
       <div
         className="cloudscape bottom-(--ground) h-[min(42%,29vw)] w-full bg-[url('/art/cloudscape.png')]
@@ -27,11 +33,12 @@ export function Sky() {
         <span className="smoke" />
         <span className="smoke" />
         <span className="night-sprite absolute inset-0 hidden" />
-        <span className="windows absolute inset-0" />
+        <OutpostLights />
       </div>
       <div className="surveyor">
         <span className="night-sprite absolute inset-0 hidden" />
+        <SurveyorLights />
       </div>
     </div>
   );
-}
+});

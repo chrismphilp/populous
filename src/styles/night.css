@@ -13,13 +13,13 @@
   .sky {
     background:
       linear-gradient(to top, #2c4065 0%, #425a80 var(--ground), transparent var(--ground)),
-      url(/art/stars.svg) center top repeat,
       linear-gradient(#0e1837, #223563 36%, #51578a 57%, #c38999 80%);
   }
   .stratosphere { filter: url(#twilight) brightness(.45); }
   .cloudscape { filter: url(#dusk); }
   .horizon { filter: url(#moonlight) brightness(.75); }
-  .footprints { opacity: .15; }
+  /* Recess the prints into the snow without lighting up the pale rims. */
+  .footprints { @apply mix-blend-multiply; }
 
   /* Only the base sprite receives moonlight. The lamps keep their warm colours. */
   .outpost, .surveyor { @apply isolate bg-none; }
@@ -27,14 +27,9 @@
     @apply block;
     filter: url(#twilight);
   }
-  .windows, .smoke, .outpost::before, .surveyor::before { @apply z-1; }
+  .night-light { @apply block; }
+  .smoke, .outpost::before { @apply z-1; }
   .outpost::before { filter: saturate(.8) brightness(.85); }
-  .windows { background: url(/art/outpost-lights.svg) center / contain no-repeat; }
-  .surveyor::before {
-    content: "";
-    @apply absolute inset-0;
-    background: url(/art/surveyor-lights.svg) center / contain no-repeat;
-  }
   .smoke { filter: url(#twilight); }
 
   .globe-surface { filter: url(#moonlight); }

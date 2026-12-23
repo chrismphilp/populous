@@ -34,10 +34,13 @@ test("the night scene survives a reload and switching modes preserves the guess"
   const dark = page.getByRole("button", { name: "Dark mode" });
   const light = page.getByRole("button", { name: "Light mode" });
   const globe = page.locator(".globe");
+  const footprints = page.locator(".footprints");
   const initial = await globe.boundingBox();
   await expect(light).toHaveAttribute("aria-pressed", "true");
+  await expect(footprints).toHaveCSS("mix-blend-mode", "normal");
   const day = await activity(page);
   await dark.click();
+  await expect(footprints).toHaveCSS("mix-blend-mode", "multiply");
   await expect.poll(() => activity(page)).not.toBe(day);
   await expect(dark).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate((key) => localStorage.getItem(key), StorageKey.Theme)).toBe(Theme.Dark);
@@ -45,20 +48,20 @@ test("the night scene survives a reload and switching modes preserves the guess"
   await page.reload();
   await expect(dark).toHaveAttribute("aria-pressed", "true");
   await expect(light).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator(".sky")).toHaveCSS("background-image", /stars\.svg/);
+  await expect(page.locator(".stars")).toBeVisible();
+  await expect(footprints).toHaveCSS("mix-blend-mode", "multiply");
   await expect(page.locator(".globe-surface")).toHaveCSS("filter", /moonlight/);
   await expect(page.locator(".outpost .night-sprite")).toHaveCSS("background-image", /outpost\.png/);
   await expect(page.locator(".surveyor .night-sprite")).toHaveCSS("background-image", /surveyor\.png/);
-  await expect(page.locator(".windows")).toHaveCSS("background-image", /outpost-lights/);
-  const beams = await page.locator(".surveyor").evaluate((node) =>
-    getComputedStyle(node, "::before").backgroundImage
-  );
-  expect(beams).toContain("surveyor-lights.svg");
+  await expect(page.locator(".windows")).toBeVisible();
+  await expect(page.locator(".headlights")).toBeVisible();
   expect(await globe.boundingBox()).toEqual(initial);
 
   await page.getByRole("button", { name: "Start Game" }).click();
   await page.getByRole("textbox").fill("1864000");
   await light.click();
+  await expect(page.locator(".night-light:visible")).toHaveCount(0);
+  await expect(footprints).toHaveCSS("mix-blend-mode", "normal");
   await expect(page.getByRole("textbox")).toHaveValue("1,864,000");
   await expect.poll(() => activity(page)).toBe(day);
   await expect(page.locator(".globe-surface")).toHaveCSS("filter", "none");
