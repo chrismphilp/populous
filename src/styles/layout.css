@@ -97,6 +97,6 @@
 
   @media (max-height: 350px) and (min-width: 568px) {
     .summary-panel { @apply grid grid-cols-2 items-baseline; }
-    .summary-panel > :is(table, div) { @apply col-span-full; }
+    .summary-panel > table { @apply col-span-full; }
   }
 }

@@ -1,6 +1,9 @@
+import { preload } from "react-dom";
 import { Footprints } from "./Footprints";
 
 export function Sky() {
+  preload("/art/cloudscape.png", { as: "image", fetchPriority: "high" });
+
   return (
     <div
       className="sky pixel-art pointer-events-none absolute inset-0 -z-1 overflow-hidden

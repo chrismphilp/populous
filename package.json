@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lighthouse": "npm run build && tsx scripts/lighthouse.ts",
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "lighthouse": "^13.9.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"

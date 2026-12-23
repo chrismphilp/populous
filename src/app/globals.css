@@ -7,8 +7,8 @@
 
 @theme {
   --font-sans: "Space Grotesk Variable", sans-serif;
-  --font-pixel: "Jersey 10", monospace;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-pixel: var(--jersey), monospace;
+  --font-mono: var(--plex-mono), monospace;
   --color-cream: #f5f6e9;
   --color-snow: #c4d9d4;
   --color-gold: #d6a03e;

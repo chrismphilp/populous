@@ -16,6 +16,6 @@ test("sharing keeps the quiz date and round order without exposing guesses or an
   }));
   assert.equal(
     formatShareText(day, results),
-    "🌍 Populous · Dec 23, 2026\n🟩🟥🟨🟧⬜\n2,399 / 5,000 points",
+    "🌍 Populous · Dec 23, 2026\n🟩🟥🟨🟧⬜\n2,399 / 5,000 points\nhttps://populous.fun",
   );
 });

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { nextQuizAt, quizDay } from "../src/quiz/daily";
 import { QuizRules } from "../src/quiz/rules";
+import { completeQuiz } from "./completeQuiz";
 
 test.use({ timezoneId: "America/Los_Angeles" });
 
@@ -36,16 +37,22 @@ test("midnight leaves the current question and its 30-second timer alone", async
   await expect(page.locator("time")).toHaveAttribute("datetime", day);
 });
 
+test("home offers completed results until London midnight unlocks the new quiz", async ({ page }) => {
+  const midnight = nextQuizAt(quizDay());
+  await completeQuiz(page);
+  await page.getByRole("button", { name: "Back to home" }).click();
+  await page.clock.pauseAt(new Date(midnight - 1000));
+  await expect(page.getByRole("button", { name: "View Results" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start Game" })).toHaveCount(0);
+  await page.clock.fastForward(1000);
+  await expect(page.getByRole("button", { name: "Start Game" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "View Results" })).toHaveCount(0);
+});
+
 test("results count down to London midnight and keep the completed quiz date", async ({ page }) => {
   const day = quizDay();
   const midnight = nextQuizAt(day);
-  await page.getByRole("button", { name: "Start Game" }).click();
-  for (let round = 1; round <= QuizRules.QuestionsPerDay; round++) {
-    await page.getByRole("button", { name: "Lock In" }).click();
-    if (round === QuizRules.QuestionsPerDay) break;
-    await page.getByRole("button", { name: "Next Question" }).click();
-  }
-
+  await completeQuiz(page);
   const countdown = page.getByRole("timer", { name: "Time until next quiz" });
   await expect(countdown).toBeInViewport({ ratio: 1 });
   await page.clock.pauseAt(new Date(midnight - 2000));
@@ -58,4 +65,5 @@ test("results count down to London midnight and keep the completed quiz date", a
   await expect(page.locator("tbody tr")).toHaveCount(QuizRules.QuestionsPerDay);
   await page.getByRole("button", { name: "Back to home" }).click();
   await expect(page.locator("time")).toHaveAttribute("datetime", quizDay(new Date(midnight)));
+  await expect(page.getByRole("button", { name: "Start Game" })).toBeVisible();
 });

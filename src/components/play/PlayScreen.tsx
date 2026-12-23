@@ -49,7 +49,7 @@ export function PlayScreen({ state, onEdit, onContinue }: PlayScreenProps) {
           )}
           {result && <Feedback result={result} />}
         </div>
-        <GameButton type="submit" disabled={!result && !validEntry(entry)}>
+        <GameButton type="submit" tabIndex={0} disabled={!result && !validEntry(entry)}>
           {control.label}
           <PixelIcon name={IconName.Arrow} />
         </GameButton>

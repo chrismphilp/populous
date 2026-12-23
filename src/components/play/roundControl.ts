@@ -1,9 +1,11 @@
 import { ActionType, GamePhase, type RoundState } from "@/quiz/model";
 import { GameSound } from "@/quiz/sounds";
+import { allQuestionsAnswered } from "@/quiz/state";
 
 enum RoundButton {
   LockIn = "Lock In",
   NextQuestion = "Next Question",
+  ShowResults = "Show Results",
 }
 
 export type RoundControl = {
@@ -13,11 +15,13 @@ export type RoundControl = {
 };
 
 export function roundControl(state: RoundState): RoundControl {
-  if (state.phase === GamePhase.Reveal) {
-    return { label: RoundButton.NextQuestion, sound: GameSound.Next, action: ActionType.Next };
+  if (state.phase === GamePhase.Guess) {
+    return { label: RoundButton.LockIn, sound: GameSound.Reveal, action: ActionType.Submit };
   }
 
-  let sound = GameSound.Reveal;
-  if (state.index === state.questions.length - 1) sound = GameSound.Finish;
-  return { label: RoundButton.LockIn, sound, action: ActionType.Submit };
+  if (allQuestionsAnswered(state)) {
+    return { label: RoundButton.ShowResults, sound: GameSound.Finish, action: ActionType.Next };
+  }
+
+  return { label: RoundButton.NextQuestion, sound: GameSound.Next, action: ActionType.Next };
 }

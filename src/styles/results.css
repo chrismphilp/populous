@@ -8,11 +8,10 @@
   .answer-scale span { @apply absolute top-1/2 w-3 -translate-1/2 ring-2 ring-ink; }
 
   .summary-actions {
-    @apply mx-auto grid w-[min(89vw,560px)] grid-cols-2 gap-[clamp(16px,4vw,24px)];
-    @apply phone-landscape:w-full phone-landscape:grid-cols-1 phone-landscape:self-end;
+    @apply mx-auto grid w-[min(84vw,304px)] phone-landscape:w-full phone-landscape:self-end;
   }
   .summary-actions .game-button {
-    @apply text-[clamp(20px,6.3vw,38px)] phone-landscape:text-[25px];
+    @apply text-[clamp(30px,9vw,38px)] phone-landscape:text-[25px];
   }
   .summary-actions .game-button span {
     @apply min-w-0 gap-[.28em] px-1;

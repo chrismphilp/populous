@@ -13,7 +13,7 @@ export function HelpDialog({ ref }: HelpDialogProps) {
 
   return (
     <dialog
-      className="pointer-events-auto m-auto w-[min(450px,92vw)] bg-transparent text-ink
+      className="pointer-events-auto m-auto w-[min(450px,92vw)] bg-transparent font-sans text-ink
         backdrop:bg-[#163a48a3]"
       ref={ref}
       aria-labelledby="instructions"

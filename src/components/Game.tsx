@@ -34,13 +34,23 @@ export function Game({ day }: GameProps) {
   }
 
   return (
-    <main className="game relative isolate grid grid-rows-1 place-items-center" data-phase={state.phase}>
+    <main
+      className="game relative isolate grid grid-rows-1 place-items-center data-[phase=landing]:font-mono"
+      data-phase={state.phase}
+    >
       <Sky />
       <Toolbar day={state.day} muted={muted} toggleSound={toggleSound} />
       {state.phase !== GamePhase.Summary && (
         <div className="stage grid w-full place-items-center">
           <Scene state={state} />
-          {state.phase === GamePhase.Landing && <Landing pending={pending} onStart={requestQuiz} />}
+          {state.phase === GamePhase.Landing && (
+            <Landing
+              completed={Boolean(state.summary)}
+              pending={pending}
+              onStart={requestQuiz}
+              onViewResults={() => dispatch({ type: ActionType.ViewResults })}
+            />
+          )}
           {state.phase !== GamePhase.Landing && (
             <PlayScreen
               state={state}
@@ -54,13 +64,11 @@ export function Game({ day }: GameProps) {
         <Summary
           day={state.day}
           results={state.results}
-          pending={pending}
-          onReplay={requestQuiz}
           onHome={() => dispatch({ type: ActionType.Home, day: quizDay() })}
         />
       )}
       {error && (
-        <p className="absolute bottom-2 bg-cream px-3 text-ink" role="alert">
+        <p className="absolute bottom-2 bg-cream px-3 font-sans text-ink" role="alert">
           {error}
         </p>
       )}

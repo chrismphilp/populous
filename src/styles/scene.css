@@ -111,14 +111,14 @@
   }
 
   .globe {
-    background: url(/art/globe.png) center / contain no-repeat;
-    mask: url(/art/globe.png) center / contain no-repeat;
+    background: url(/art/globe.webp) center / contain no-repeat;
+    mask: url(/art/globe.webp) center / contain no-repeat;
   }
 
   .globe::after {
     content: "";
     @apply absolute inset-0;
-    background: url(/art/atmosphere.png) center / contain no-repeat;
+    background: url(/art/atmosphere.webp) center / contain no-repeat;
   }
 
   .population-line::after {

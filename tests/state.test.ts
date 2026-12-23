@@ -79,7 +79,7 @@ test("untouched, cleared and out-of-range guesses expire without earning points"
   }
 });
 
-test("five perfect rounds score 5,000 and replay clears the session", () => {
+test("all five answers are revealed before advancing, including the last perfect score", () => {
   let state: GameState = started;
   for (const [index, question] of state.questions.entries()) {
     assert.equal(state.phase, GamePhase.Guess);
@@ -87,14 +87,21 @@ test("five perfect rounds score 5,000 and replay clears the session", () => {
     assert.equal(state.entry, String(PopulationScale.Minimum));
     state = gameReducer(state, { type: ActionType.Edit, value: String(question.answer) });
     state = gameReducer(state, { type: ActionType.Submit });
-    if (state.phase === GamePhase.Summary) break;
     assert.equal(state.phase, GamePhase.Reveal);
+    assert.equal(globePopulation(state), question.answer);
     assert.equal(totalPoints(state.results), Scoring.PointsPerQuestion * (index + 1));
+    assert.equal(gameReducer(state, { type: ActionType.Timeout }), state);
     state = gameReducer(state, { type: ActionType.Next });
   }
 
   assert.equal(state.phase, GamePhase.Summary);
   assert.equal(totalPoints(state.results), 5000);
-  assert.deepEqual(gameReducer(state, { type: ActionType.Start, quiz }), started);
-  assert.deepEqual(gameReducer(state, { type: ActionType.Home, day }), initial);
+  assert.equal(gameReducer(state, { type: ActionType.Next }), state);
+  assert.equal(gameReducer(state, { type: ActionType.Start, quiz }), state);
+  const home = gameReducer(state, { type: ActionType.Home, day });
+  assert.equal(home.phase, GamePhase.Landing);
+  assert.equal(gameReducer(home, { type: ActionType.Start, quiz }), home);
+  assert.equal(gameReducer(home, { type: ActionType.ViewResults }), state);
+  const tomorrow = gameReducer(home, { type: ActionType.Home, day: "2026-12-24" });
+  assert.deepEqual(tomorrow, newGame("2026-12-24"));
 });

@@ -1,3 +1,4 @@
+import site from "../../package.json" with { type: "json" };
 import type { QuizDay } from "./daily";
 import { formatDay, formatNumber } from "./format";
 import type { RoundResult } from "./model";
@@ -20,5 +21,6 @@ export function formatShareText(day: QuizDay, results: readonly RoundResult[]) {
     `🌍 Populous · ${formatDay(day)}`,
     results.map(roundSquare).join(""),
     `${score} / ${maximum} points`,
+    site.homepage,
   ].join("\n");
 }

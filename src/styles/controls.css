@@ -25,6 +25,7 @@
   }
 
   .slider-track {
+    container-type: inline-size;
     inset-inline: calc(var(--thumb) / 2);
     box-shadow: 0 0 0 3px #214957, 0 3px 0 3px #adcbc1;
   }
@@ -40,15 +41,19 @@
 
   .slider-tick {
     --anchor: 50%;
-    min-width: min(40px, 10%);
+    min-width: clamp(24px, 10%, 40px);
     transform: translateX(calc(-1 * var(--anchor)));
   }
   /* Keep the 8B and 8.3B labels apart without moving their lines. */
   .slider-tick:nth-last-of-type(2) {
     --anchor: 80%;
-    min-width: min(28px, 7%);
+    min-width: clamp(24px, 7%, 28px);
   }
   .slider-tick:last-of-type { --anchor: 20%; }
+  @container (width < 312px) {
+    .slider-tick:nth-last-of-type(2) { --anchor: 66%; }
+    .slider-tick:last-of-type { --anchor: 0%; }
+  }
   .slider-tick::before {
     content: "";
     @apply pointer-events-none absolute -top-6 h-5 w-[3px] bg-[#dfecda] ring-1 ring-[#294e56];
@@ -62,6 +67,6 @@
     content: "";
     @apply mx-auto my-2 block h-3 w-1 box-content border-x-[3px] border-[#765028];
   }
-  .slider:has(:focus-visible) .slider-thumb { @apply outline-3 outline-offset-0 outline-teal; }
+  .slider input:focus-visible + .slider-track .slider-thumb { @apply outline-3 outline-offset-0 outline-teal; }
   .slider:hover .slider-thumb { @apply brightness-112; }
 }

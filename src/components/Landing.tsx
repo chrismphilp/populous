@@ -3,11 +3,13 @@ import { GameButton } from "./shared/GameButton";
 import { IconName, PixelIcon } from "./shared/PixelIcon";
 
 type LandingProps = {
+  completed: boolean;
   pending: boolean;
   onStart: () => void;
+  onViewResults: () => void;
 };
 
-export function Landing({ pending, onStart }: LandingProps) {
+export function Landing({ completed, pending, onStart, onViewResults }: LandingProps) {
   return (
     <section className="landing contents">
       <header className="grid justify-items-center">
@@ -34,10 +36,18 @@ export function Landing({ pending, onStart }: LandingProps) {
           <PixelIcon name={IconName.Star} size={14} />
         </p>
       </header>
-      <GameButton onClick={onStart} disabled={pending} aria-busy={pending}>
-        <PixelIcon name={IconName.Play} />
-        Start Game
-      </GameButton>
+      {completed && (
+        <GameButton autoFocus onClick={onViewResults}>
+          <PixelIcon name={IconName.Trophy} />
+          View Results
+        </GameButton>
+      )}
+      {!completed && (
+        <GameButton onClick={onStart} disabled={pending} aria-busy={pending}>
+          <PixelIcon name={IconName.Play} />
+          Start Game
+        </GameButton>
+      )}
     </section>
   );
 }

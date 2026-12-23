@@ -17,13 +17,14 @@ Open [localhost:3000](http://localhost:3000).
 ## How a game works
 
 - Each quiz has one question from each of five topics. The next quiz starts at midnight in London (`Europe/London`, GMT in winter and BST in summer). Results count down to that same midnight.
-- Starting a game or replay asks the server for today's quiz. Games in progress, results and shared scores keep their original date across midnight.
+- Starting a game asks the server for today's quiz. Once the quiz is complete, the home screen offers **View Results** until London midnight. Games in progress, results and shared scores keep their original date across midnight.
 - Each guess gets 30 seconds. Lock it in early or let the timer submit your current guess. Leaving the controls untouched until time runs out, clearing the entry or exceeding the limit earns zero. You can deliberately submit a guess of zero.
 - The slider moves in steps of 10 million. Tap a label to jump to a marked value, or type an exact number below the slider. Commas appear as you type. The globe fills by height.
-- The first four rounds wait for you to read the answer and fact before you continue. The fifth answer opens the results immediately, with its fact below the scores.
-- Share Results copies the quiz date, five squares in round order and the total score. Guesses and answers stay private. A green square means at least 900 points, yellow at least 700, orange at least 400 and red fewer than 400. White means no valid guess. If the browser blocks clipboard access, players can copy the selected text manually.
+- With a keyboard, Tab moves from the question to the slider, the shortcuts, manual entry and Lock In. On the shortcuts, use Left, Right, Home or End to move focus and Enter or Space to choose a value.
+- Every round shows your guess, the answer, your points and a fact. Choose **Next Question** after the first four rounds and **Show Results** after the fifth.
+- Share Results copies the quiz date, five squares in round order, the total score and a link to [Populous](https://populous.fun). Guesses and answers stay private. A green square means at least 900 points, yellow at least 700, orange at least 400 and red fewer than 400. White means no valid guess. If the browser blocks clipboard access, players can copy the selected text manually.
 - The scale uses the [UN's 2026 world population projection](https://population.un.org/dataportal/data/indicators/49/locations/900/start/2026/end/2026/table) of 8,300,678,396, rounded to 8.3 billion. This baseline stays fixed. Each question uses the figure for its stated year from the linked publication.
-- The globe turns once every 64 seconds. It samples the full-resolution map one row at a time and blends adjacent columns as it rotates. The lighting and fill line stay still. Reduced motion pauses the globe, flag and chimney smoke.
+- The globe turns once every 64 seconds. It samples the full-resolution map one row at a time and blends adjacent columns as it rotates. The lighting and fill line stay still. Reduced motion pauses the globe, flag and chimney smoke. With reduced motion enabled at startup, the static first frame replaces the rotating map download.
 - Each question is worth up to 1,000 points. The game divides the absolute error by the full population scale, subtracts that fraction from one and raises the result to the fourth power. It multiplies by 1,000 and rounds to the nearest point.
 - Scores and sound preferences live in memory. Reloading starts a fresh session.
 
@@ -84,6 +85,15 @@ npm run test:e2e
 ```
 
 Playwright runs the browser tests on port 3131 and starts its own server when needed. Stop any development server running on a different port in this checkout before starting those tests.
+
+### Local Lighthouse audit
+
+```sh
+npx playwright install chromium
+npm run lighthouse
+```
+
+This builds the production app, starts a temporary server on localhost and audits the homepage once each with the mobile and desktop profiles. Each run replaces the HTML and JSON reports in `.lighthouse/`. For performance comparisons, repeat the audit and compare the median timings. The homepage scores cover the landing screen only.
 
 ## Credits
 

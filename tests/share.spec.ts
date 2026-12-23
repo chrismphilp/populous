@@ -1,19 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { QuizRules } from "../src/quiz/rules";
+import { completeQuiz } from "./completeQuiz";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Start Game" }).click();
-  for (let round = 1; round <= QuizRules.QuestionsPerDay; round++) {
-    await page.getByRole("button", { name: "Lock In" }).click();
-    if (round < QuizRules.QuestionsPerDay) {
-      await page.getByRole("button", { name: "Next Question" }).click();
-    }
-  }
+  await completeQuiz(page);
   await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
 });
 
-test("Share Results copies the displayed date and score with one square per guess", async ({ page }) => {
+test("Share Results copies the date, squares, score and public game link", async ({ page }) => {
   await page.evaluate(() => {
     let clipboard = "";
     Object.defineProperty(navigator, "clipboard", {
@@ -38,6 +32,7 @@ test("Share Results copies the displayed date and score with one square per gues
     `🌍 Populous · ${day}`,
     expect.stringMatching(/^[🟩🟨🟧🟥]{5}$/u),
     points,
+    "https://populous.fun",
   ]);
 });
 
@@ -51,7 +46,8 @@ test("blocked clipboard access offers selected text and keeps results intact", a
   const dialog = page.getByRole("dialog", { name: "Copy results" });
   const text = dialog.getByRole("textbox");
   await expect(text).toBeFocused();
-  await expect(text).toHaveValue(/🌍 Populous .*\n.+\n.+ \/ 5,000 points/);
+  await expect(text).toHaveValue(/🌍 Populous .*\n.+\n.+ \/ 5,000 points\nhttps:\/\/populous\.fun$/);
+  expect(await text.evaluate((field) => field.scrollHeight <= field.clientHeight)).toBe(true);
   expect(await text.evaluate((field: HTMLTextAreaElement) =>
     field.selectionStart === 0 && field.selectionEnd === field.value.length
   )).toBe(true);

@@ -58,6 +58,61 @@ test("billion labels jump to exact values independent of screen resolution", asy
   }
 });
 
+test("one Tab stop covers all shortcuts between the slider and manual entry", async ({ page }) => {
+  const shortcuts = page.getByRole("toolbar", { name: "Population shortcuts" }).getByRole("button");
+  const entry = page.getByRole("textbox");
+  await expect(page.getByRole("heading")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("slider")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(shortcuts.first()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(entry).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Lock In" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("ArrowLeft");
+  await expect(shortcuts.last()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(shortcuts.first()).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(shortcuts.last()).toBeFocused();
+  await expect(entry).toHaveValue("0");
+  await page.keyboard.press("Enter");
+  await expect(entry).toHaveValue("8,300,000,000");
+  await page.keyboard.press("Tab");
+  await expect(entry).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(shortcuts.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(shortcuts.first()).toBeFocused();
+});
+
+test("slider shortcuts include their visible names and keep separate touch targets", async ({ page }) => {
+  const buttons = page.getByRole("toolbar", { name: "Population shortcuts" }).getByRole("button");
+  await expect(buttons).toHaveCount(10);
+  for (const button of await buttons.all()) {
+    const label = await button.innerText();
+    expect((await button.getAttribute("aria-label"))?.split(" ")[0]).toBe(label);
+  }
+
+  for (const width of [320, 375, 412, 1350]) {
+    await page.setViewportSize({ width, height: 823 });
+    const boxes = await buttons.evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect().toJSON())
+    );
+    let right = 0;
+    for (const box of boxes) {
+      expect(box.width).toBeGreaterThanOrEqual(24);
+      expect(box.height).toBeGreaterThanOrEqual(24);
+      expect(box.left).toBeGreaterThanOrEqual(right);
+      expect(box.right).toBeLessThanOrEqual(width);
+      right = box.right;
+    }
+  }
+});
+
 test("the field below the slider groups digits while typing and preserves edits", async ({ page }) => {
   const entry = page.getByRole("textbox");
   const slider = page.getByRole("slider");
@@ -89,7 +144,8 @@ test("the field below the slider groups digits while typing and preserves edits"
   await expect(entry).toHaveValue("145");
 });
 
-test("five guesses lead to the summary and a fresh replay", async ({ page }) => {
+test("the fifth answer stays visible until Show Results opens the summary", async ({ page }) => {
+  const feedback = page.getByRole("status");
   for (let round = 1; round <= 5; round++) {
     await expect(page.getByRole("heading")).toContainText(new RegExp(`question ${round} of 5`, "i"));
     await expect(page.getByRole("textbox")).toHaveValue("0");
@@ -97,18 +153,33 @@ test("five guesses lead to the summary and a fresh replay", async ({ page }) => 
     const lock = page.getByRole("button", { name: "Lock In" });
     await expect(lock).toBeInViewport({ ratio: 1 });
     await lock.click();
-    await expect(page.getByText("Did you know?")).toBeVisible();
+    await expect(feedback).toContainText("Did you know?");
+    await expect(feedback.getByRole("link")).toHaveAttribute("href", /^https:/);
     await expect(page.getByRole("timer", { name: "Time remaining" })).toHaveCount(0);
     if (round === 5) break;
-    await expect(page.getByRole("status").getByRole("link")).toHaveAttribute("href", /^https:/);
     await page.getByRole("button", { name: "Next Question" }).click();
   }
 
+  await expect(feedback).toContainText("Your guess");
+  await expect(feedback).toContainText("Answer");
+  await expect(feedback).toContainText("Points");
+  await expect(page.getByRole("table")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Next Question" })).toHaveCount(0);
+  const showResults = page.getByRole("button", { name: "Show Results" });
+  await expect(showResults).toBeInViewport({ ratio: 1 });
+  await showResults.click();
   await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
   await expect(page.getByRole("heading")).toBeFocused();
   await expect(page.locator("tbody tr")).toHaveCount(5);
-  await page.getByRole("button", { name: "Play Again" }).click();
-  await expect(page.getByRole("meter")).toHaveAttribute("aria-valuenow", "0");
+  await expect(page.getByText("Did you know?")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Play Again" })).toHaveCount(0);
+  const rows = await page.locator("tbody tr").allTextContents();
+  await page.getByRole("button", { name: "Back to home" }).click();
+  await expect(page.getByRole("button", { name: "Start Game" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "View Results" })).toBeFocused();
+  await page.getByRole("button", { name: "View Results" }).click();
+  await expect(page.locator("tbody tr")).toHaveText(rows);
+  await expect(page.getByRole("button", { name: "Share Results" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "Start Game" })).toBeVisible();
 });

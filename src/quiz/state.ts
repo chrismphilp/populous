@@ -41,8 +41,12 @@ export function totalPoints(results: readonly RoundResult[]) {
   return results.reduce((total, result) => total + result.points, 0);
 }
 
-function finishRound(state: RoundState, timedOut: boolean): GameState {
-  const { day, questions, index, entry } = state;
+export function allQuestionsAnswered(state: RoundState) {
+  return state.results.length === state.questions.length;
+}
+
+function finishRound(state: RoundState, timedOut: boolean): RoundState {
+  const { questions, index, entry } = state;
   const question = questions[index];
   let guess: number | null = null;
   let points = 0;
@@ -54,18 +58,22 @@ function finishRound(state: RoundState, timedOut: boolean): GameState {
   }
 
   const results = [...state.results, { question, guess, points, timedOut }];
-  if (results.length === questions.length) {
-    return { day, questions, results, phase: GamePhase.Summary };
-  }
   return { ...state, phase: GamePhase.Reveal, results };
 }
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case ActionType.Home:
-      return newGame(action.day);
+      if (state.day !== action.day) return newGame(action.day);
+      if (state.phase !== GamePhase.Summary) return state;
+      return { ...newGame(action.day), summary: state };
+
+    case ActionType.ViewResults:
+      if (state.phase !== GamePhase.Landing) return state;
+      return state.summary ?? state;
 
     case ActionType.Start:
+      if (state.phase !== GamePhase.Landing || state.summary) return state;
       return beginRound(action.quiz, []);
 
     case ActionType.Edit: {
@@ -81,8 +89,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (action.type === ActionType.Submit && !validEntry(state.entry)) return state;
       return finishRound(state, action.type === ActionType.Timeout);
 
-    case ActionType.Next:
+    case ActionType.Next: {
       if (state.phase !== GamePhase.Reveal) return state;
-      return beginRound(state, state.results);
+      if (!allQuestionsAnswered(state)) return beginRound(state, state.results);
+      const { day, questions, results } = state;
+      return { day, questions, results, phase: GamePhase.Summary };
+    }
   }
 }

@@ -14,13 +14,14 @@ export enum ActionType {
   Submit = "submit",
   Timeout = "timeout",
   Next = "next",
+  ViewResults = "viewResults",
   Home = "home",
 }
 
 export type GameAction =
   | { type: ActionType.Start; quiz: DailyQuiz }
   | { type: ActionType.Edit; value: string }
-  | { type: ActionType.Submit | ActionType.Timeout | ActionType.Next }
+  | { type: ActionType.Submit | ActionType.Timeout | ActionType.Next | ActionType.ViewResults }
   | { type: ActionType.Home; day: QuizDay };
 
 export type RoundResult = Readonly<{
@@ -38,6 +39,7 @@ export type DailyQuiz = Readonly<{
 export type LandingState = Readonly<{
   day: QuizDay;
   phase: GamePhase.Landing;
+  summary?: SummaryState;
 }>;
 
 export type RoundState = DailyQuiz & Readonly<{

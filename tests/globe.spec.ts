@@ -27,13 +27,16 @@ test("the home screen shows the winter outpost, waving flag and surveyor", async
     performance.getEntriesByType("resource").map((resource) => new URL(resource.name).pathname)
   );
   expect(resources).toEqual(expect.arrayContaining([
-    "/art/globe.png",
+    "/art/globe.webp",
+    "/art/atmosphere.webp",
     "/art/cloudscape.png",
     "/art/surveyor.png",
     "/art/outpost.png",
     "/art/snowman-and-hat.png",
     "/art/flag.png",
   ]));
+  expect(resources.filter((path) => path === "/art/cloudscape.png")).toHaveLength(1);
+  expect(resources).not.toContain("/art/world.webp");
 });
 
 test("the globe keeps its home position as each countdown appears and disappears", async ({ page }) => {
@@ -55,16 +58,17 @@ test("the globe keeps its home position as each countdown appears and disappears
     expect(await timer.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThan(home.y);
     await page.getByRole("button", { name: "Lock In" }).click();
     await expect(timer).toHaveCount(0);
-    if (round === QuizRules.QuestionsPerDay) break;
     await expect(page.getByRole("status")).toBeVisible();
     expect(await globe.boundingBox()).toEqual(home);
+    if (round === QuizRules.QuestionsPerDay) break;
     await page.getByRole("button", { name: "Next Question" }).click();
   }
 
+  await page.getByRole("button", { name: "Show Results" }).click();
   await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
   expect(await scenery()).toEqual(duringPlay);
-  await page.getByRole("button", { name: "Play Again" }).click();
-  await expect(timer).toBeVisible();
+  await page.getByRole("button", { name: "Back to home" }).click();
+  await expect(page.getByRole("button", { name: "View Results" })).toBeVisible();
   expect(await globe.boundingBox()).toEqual(home);
 });
 

@@ -27,19 +27,23 @@ test("the timer below the question locks in the latest guess and waits for Next"
   await expect(page.getByRole("textbox")).toHaveValue("0");
 });
 
-test("an expired fifth round opens results and replay starts a fresh timer", async ({ page }) => {
+test("an expired fifth round waits for Show Results and completes the daily quiz", async ({ page }) => {
   for (let round = 1; round <= 5; round++) {
     await expect(page.getByRole("timer")).toBeVisible();
     await page.clock.fastForward(30_000);
-    if (round === 5) break;
     await expect(page.getByRole("status")).toContainText("No guess");
+    if (round === 5) break;
     await page.getByRole("button", { name: "Next Question" }).click();
   }
 
+  await page.clock.fastForward(60_000);
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("Time’s up");
+  await expect(page.getByRole("status")).toContainText("Did you know?");
+  await page.getByRole("button", { name: "Show Results" }).click();
   await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
-  await expect(page.getByText("Did you know?")).toBeVisible();
   await expect(page.locator("tbody tr")).toHaveCount(5);
   await expect(page.locator("tbody td:last-child")).toHaveText(["0", "0", "0", "0", "0"]);
-  await page.getByRole("button", { name: "Play Again" }).click();
-  await expect(page.getByRole("timer")).toHaveText("0:30");
+  await expect(page.getByRole("button", { name: "Play Again" })).toHaveCount(0);
+  await expect(page.getByRole("timer", { name: "Time remaining" })).toHaveCount(0);
 });
