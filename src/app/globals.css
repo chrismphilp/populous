@@ -1,78 +1,61 @@
-:root {
-  color-scheme: light;
-  --cream: #f5f6e9;
-  --gold: #d6a03e;
-  --ochre: #854f11;
-  --teal: #116962;
-  --muted: #45646a;
-  --line: #abc5bc;
-  --ink: #204654;
-  --panel: #ecf2e7;
-  --pixel: "Jersey 10", monospace;
-  --mono: "IBM Plex Mono", monospace;
-  --cut: polygon(
-    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
-    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
-    calc(100% - 4px) 8px, 100% 8px,
-    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px),
-    calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px),
-    4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
-  );
+@import "tailwindcss" source("../");
+@import "../styles/pixels.css";
+@import "../styles/scene.css";
+@import "../styles/controls.css";
+@import "../styles/layout.css";
+@import "../styles/results.css";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", sans-serif;
+  --font-pixel: "Jersey 10", monospace;
+  --font-mono: "IBM Plex Mono", monospace;
+  --color-cream: #f5f6e9;
+  --color-snow: #c4d9d4;
+  --color-gold: #d6a03e;
+  --color-ochre: #854f11;
+  --color-teal: #116962;
+  --color-muted: #45646a;
+  --color-line: #abc5bc;
+  --color-ink: #204654;
+  --color-panel: #ecf2e7;
+  --color-accent: #af7626;
 }
 
-* { box-sizing: border-box; }
+@custom-variant small-field { @media (max-width: 520px), (max-height: 520px) { @slot; } }
+@custom-variant small-meter { @media (max-width: 700px), (max-height: 520px) { @slot; } }
+@custom-variant small-results { @media (max-width: 600px), (max-height: 890px) { @slot; } }
+@custom-variant low-results (@media (max-height: 760px));
+@custom-variant small-toolbar { @media (max-width: 700px), (max-height: 640px) { @slot; } }
+@custom-variant small-scene { @media (max-width: 920px), (max-height: 520px) { @slot; } }
+@custom-variant tall (@media (max-aspect-ratio: 4/5));
+@custom-variant compact (@media (max-height: 800px));
+@custom-variant low (@media (max-height: 720px));
+@custom-variant short (@media (max-height: 655px));
+@custom-variant tiny (@media (max-height: 600px));
+@custom-variant shallow (@media (max-height: 520px));
+@custom-variant phone-landscape (@media (max-height: 520px) and (min-width: 568px));
 
-body {
-  margin: 0;
-  background: #c4d9d4;
-  color: var(--ink);
-  font-family: "Space Grotesk Variable", sans-serif;
-  -webkit-font-smoothing: antialiased;
+@utility pixel-art {
+  image-rendering: pixelated;
 }
 
-h1, h2, h3, p, ol { margin: 0; }
-button, input { font: inherit; color: inherit; }
-button {
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  background: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
+@layer base {
+  body {
+    @apply bg-snow font-sans text-ink antialiased;
+    color-scheme: light;
+    line-height: normal;
+  }
 
-a { color: inherit; }
-button:disabled { cursor: default; }
+  button {
+    @apply cursor-pointer touch-manipulation select-none disabled:cursor-default;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 5px;
-}
+  :focus-visible {
+    @apply outline-3 outline-offset-5 outline-teal;
+  }
 
-[tabindex="-1"]:focus { outline: none; }
-
-.panel {
-  position: relative;
-  isolation: isolate;
-  filter: drop-shadow(0 4px 0 #3057612e);
-}
-
-.panel::before,
-.panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  clip-path: var(--cut);
-  background: #325963;
-}
-
-.panel::after {
-  inset: 3px;
-  background: var(--panel);
-  box-shadow: inset 0 0 0 2px #adc9c0, inset 0 5px 0 #fffff5, inset 0 -5px #c4d9cd;
+  [tabindex="-1"]:focus { outline: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

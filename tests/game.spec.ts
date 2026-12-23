@@ -58,6 +58,37 @@ test("billion labels jump to exact values independent of screen resolution", asy
   }
 });
 
+test("the field below the slider groups digits while typing and preserves edits", async ({ page }) => {
+  const entry = page.getByRole("textbox");
+  const slider = page.getByRole("slider");
+  const bottom = await slider.evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(await entry.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(bottom);
+  await entry.click();
+  await entry.pressSequentially("1234");
+  await expect(entry).toHaveValue("1,234");
+  await entry.pressSequentially("567890");
+  await expect(entry).toHaveValue("1,234,567,890");
+  await expect(entry).toBeFocused();
+  await entry.press("Backspace");
+  await expect(entry).toHaveValue("123,456,789");
+  await entry.evaluate((input: HTMLInputElement) => input.setSelectionRange(5, 6));
+  await entry.pressSequentially("10");
+  await expect(entry).toHaveValue("1,234,106,789");
+  await entry.press("Backspace");
+  await expect(entry).toHaveValue("123,416,789");
+  await entry.clear();
+  await expect(entry).toHaveValue("");
+  await entry.fill("8000000");
+  await expect(entry).toHaveValue("8,000,000");
+  await entry.fill("12345");
+  await entry.evaluate((input: HTMLInputElement) => input.setSelectionRange(3, 3));
+  await entry.press("Backspace");
+  await expect(entry).toHaveValue("1,345");
+  await entry.evaluate((input: HTMLInputElement) => input.setSelectionRange(1, 1));
+  await entry.press("Delete");
+  await expect(entry).toHaveValue("145");
+});
+
 test("five guesses lead to the summary and a fresh replay", async ({ page }) => {
   for (let round = 1; round <= 5; round++) {
     await expect(page.getByRole("heading")).toContainText(new RegExp(`question ${round} of 5`, "i"));
@@ -66,11 +97,15 @@ test("five guesses lead to the summary and a fresh replay", async ({ page }) => 
     const lock = page.getByRole("button", { name: "Lock In" });
     await expect(lock).toBeInViewport({ ratio: 1 });
     await lock.click();
+    await expect(page.getByText("Did you know?")).toBeVisible();
+    await expect(page.getByRole("timer")).toHaveCount(0);
+    if (round === 5) break;
     await expect(page.getByRole("status").getByRole("link")).toHaveAttribute("href", /^https:/);
-    await page.getByRole("button", { name: /Next Question|See Results/ }).click();
+    await page.getByRole("button", { name: "Next Question" }).click();
   }
 
   await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
+  await expect(page.getByRole("heading")).toBeFocused();
   await expect(page.locator("tbody tr")).toHaveCount(5);
   await page.getByRole("button", { name: "Play Again" }).click();
   await expect(page.getByRole("meter")).toHaveAttribute("aria-valuenow", "0");

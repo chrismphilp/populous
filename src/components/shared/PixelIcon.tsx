@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 export enum IconName {
   Calendar = "calendar",
+  Clock = "clock",
   Sound = "sound",
   Mute = "mute",
   Help = "help",
@@ -19,6 +20,13 @@ type PixelIconProps = {
 };
 
 const icons: Readonly<Record<IconName, ReactElement>> = {
+  [IconName.Clock]: (
+    <>
+      <path d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z" />
+      <path fill="#f5f6e9" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z" />
+      <path d="M7 4h2v3h3v2H7z" />
+    </>
+  ),
   [IconName.Calendar]: (
     <>
       <path fill="#235261" d="M1 3h14v12H1z" />

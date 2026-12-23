@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-25",
+  "questions": [
+    {
+      "key": "school-students-2024",
+      "question": "How many students were enrolled in school in 2024?",
+      "answer": 1400000000,
+      "fact": "Schools enrolled 327 million more students in 2024 than in 2000.",
+      "label": "School students",
+      "topic": "Culture",
+      "source": {
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/reports/gem-report/en/2026"
+      }
+    },
+    {
+      "key": "cooking-2023",
+      "question": "How many people used polluting fuels or stoves to cook in 2023?",
+      "answer": 2100000000,
+      "fact": "In 2023, over three times as many people lacked clean cooking as lacked electricity.",
+      "label": "Cooking",
+      "topic": "Resources",
+      "source": {
+        "publisher": "World Bank",
+        "url": "https://documents1.worldbank.org/curated/en/099062425150569718/pdf/P506480-18d1d759-4f4e-4d39-8964-e920ab287c2a.pdf#page=14"
+      }
+    },
+    {
+      "key": "ages-65-and-up-2022",
+      "question": "How many people were aged 65 or older in 2022?",
+      "answer": 771000000,
+      "fact": "The world’s 65-and-over population roughly tripled between 1980 and 2022.",
+      "label": "Ages 65 and up",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "UN",
+        "url": "https://digitallibrary.un.org/record/3989515/files/wpp2022_summary_of_results.pdf?ln=en#page=18"
+      }
+    },
+    {
+      "key": "mobile-subscribers-2023",
+      "question": "How many people had a mobile phone subscription in 2023?",
+      "answer": 5600000000,
+      "fact": "The world added an average of six new mobile subscribers a second from 2015 to 2023.",
+      "label": "Mobile subscribers",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "GSMA",
+        "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2024/02/260224-The-Mobile-Economy-2024.pdf#page=4"
+      }
+    },
+    {
+      "key": "africa-2023",
+      "question": "How many people lived in Africa in 2023?",
+      "answer": 1481000000,
+      "fact": "In 2023, Africa had almost twice as many residents as Europe.",
+      "label": "Africa",
+      "topic": "Geography",
+      "source": {
+        "publisher": "UN",
+        "url": "https://desapublications.un.org/file/21005/download#page=7"
+      }
+    }
+  ]
+}

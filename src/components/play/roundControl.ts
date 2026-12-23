@@ -4,23 +4,20 @@ import { GameSound } from "@/quiz/sounds";
 enum RoundButton {
   LockIn = "Lock In",
   NextQuestion = "Next Question",
-  SeeResults = "See Results",
 }
 
 export type RoundControl = {
   label: RoundButton;
   sound: GameSound;
-  action: ActionType.Submit | ActionType.Next;
+  action: ActionType.Submit | ActionType.Next | ActionType.Timeout;
 };
 
 export function roundControl(state: RoundState): RoundControl {
-  if (state.phase === GamePhase.Guess) {
-    return { label: RoundButton.LockIn, sound: GameSound.Reveal, action: ActionType.Submit };
+  if (state.phase === GamePhase.Reveal) {
+    return { label: RoundButton.NextQuestion, sound: GameSound.Next, action: ActionType.Next };
   }
 
-  if (state.results.length === state.questions.length) {
-    return { label: RoundButton.SeeResults, sound: GameSound.Finish, action: ActionType.Next };
-  }
-
-  return { label: RoundButton.NextQuestion, sound: GameSound.Next, action: ActionType.Next };
+  let sound = GameSound.Reveal;
+  if (state.index === state.questions.length - 1) sound = GameSound.Finish;
+  return { label: RoundButton.LockIn, sound, action: ActionType.Submit };
 }

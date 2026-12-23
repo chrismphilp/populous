@@ -1,11 +1,12 @@
-import { formatNumber, formatCompact } from "@/quiz/format";
+import { formatNumber, formatCompact, formatGuess } from "@/quiz/format";
 import { populationPercent } from "@/quiz/rules";
 import type { RoundResult } from "@/quiz/model";
-import styles from "./Feedback.module.css";
+import { QuestionFact } from "../shared/QuestionFact";
 
 type FeedbackProps = { result: RoundResult };
 
-function describeDifference(guess: number, answer: number) {
+function describeDifference(guess: number | null, answer: number) {
+  if (guess === null) return "No guess";
   const difference = formatCompact(Math.abs(guess - answer));
   if (guess === answer) return "Exactly right!";
   if (guess > answer) return `${difference} too high`;
@@ -15,21 +16,49 @@ function describeDifference(guess: number, answer: number) {
 export function Feedback({ result }: FeedbackProps) {
   const { question, guess, points } = result;
   return (
-    <div className={styles.feedback} role="status">
-      <div className={styles.comparison}>
-        <p>Your guess<strong title={formatNumber(guess)}>{formatCompact(guess)}</strong></p>
-        <p>Answer<strong>{formatCompact(question.answer)}</strong></p>
-        <p>Points<strong>+{formatNumber(points)}</strong></p>
+    <div
+      className="font-mono text-[14px] leading-none font-medium text-muted
+        small-field:text-[clamp(12px,3.25vw,14px)] short:text-xs short:leading-none"
+      role="status"
+    >
+      <div className="answer-comparison grid grid-cols-3 text-center">
+        <p>
+          {result.timedOut && "Time’s up"}
+          {!result.timedOut && "Your guess"}
+          <strong className="text-ochre" title={formatGuess(guess, formatNumber)}>
+            {formatGuess(guess)}
+          </strong>
+        </p>
+        <p>
+          Answer<strong className="text-teal">{formatCompact(question.answer)}</strong>
+        </p>
+        <p>
+          Points<strong className="text-ink">+{formatNumber(points)}</strong>
+        </p>
       </div>
-      <div className={styles.scale} aria-hidden="true">
-        <span style={{ left: `${populationPercent(guess)}%` }} />
-        <span style={{ left: `${populationPercent(question.answer)}%` }} />
+      <div
+        className="answer-scale relative mx-3 my-[11px] h-2 bg-[#9fbfb7] shadow-[0_2px_#dae6da]
+          phone-landscape:my-[9px]"
+        aria-hidden="true"
+      >
+        {guess !== null && (
+          <span className="h-[19px] bg-gold" style={{ left: `${populationPercent(guess)}%` }} />
+        )}
+        <span className="h-[26px] bg-teal" style={{ left: `${populationPercent(question.answer)}%` }} />
       </div>
-      <div className={styles.notes}>
+      <div className="flex justify-between px-[7px]">
         <span>{describeDifference(guess, question.answer)}</span>
-        <a href={question.source.url} target="_blank" rel="noreferrer">
+        <a
+          className="underline underline-offset-[.2em] hover:text-teal"
+          href={question.source.url}
+          target="_blank"
+          rel="noreferrer"
+        >
           {question.source.publisher} ↗
         </a>
+      </div>
+      <div className="mt-1.5 border-t-2 border-line pt-1">
+        <QuestionFact question={question} />
       </div>
     </div>
   );

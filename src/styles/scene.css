@@ -1,0 +1,114 @@
+@layer components {
+  .sky {
+    --ground: 27%;
+    --side: calc((100vw - var(--panel-width)) / 2);
+    --outpost-width: min(var(--side), 42svh);
+    --surveyor-width: min(var(--side) * .78, 28svh);
+    background: linear-gradient(
+      to top, #ebf1e6 var(--ground), #cedfd4 var(--ground),
+      #c8ded8 53%, #b6ced1 82%, #b4ccd0 100%
+    );
+  }
+
+  .stratosphere {
+    background: linear-gradient(
+      #787da2 0 16%, #838aac 16% 20%, #757ea1 20% 23%,
+      #939cb7 23% 34%, #8995ae 34% 38%, #9daec1 38% 55%,
+      #92a3b7 55% 58%, #a6bdc6 58% 75%, #90a7b9 75% 79%,
+      transparent 79% 90%, #a1b5c1 90% 94%, transparent 94%
+    );
+  }
+  .stratosphere::before {
+    content: "";
+    @apply absolute inset-0;
+    background:
+      radial-gradient(#e5dfdf 1px, transparent 1.5px) 0 12% / 157px 3px repeat-x,
+      radial-gradient(#dfdcde 1px, transparent 1.5px) 32px 44% / 279px 3px repeat-x;
+  }
+
+  .surveyor {
+    @apply aspect-[114/65] w-(--surveyor-width);
+    right: calc((var(--side) - var(--surveyor-width)) / 2);
+    bottom: calc(var(--ground) - var(--surveyor-width) * .26);
+    background: url(/art/surveyor.png) center / contain no-repeat;
+  }
+
+  .outpost {
+    @apply aspect-[185/102] w-(--outpost-width);
+    /* The pole and snowman's outer twig sit at columns 17 and 181. */
+    left: calc(var(--side) / 2 - var(--outpost-width) * 99 / 185);
+    bottom: calc(var(--ground) - var(--outpost-width) * .2);
+    /* Both layers use the same 185 × 102 grid so the hat sits on the parka hood. */
+    background:
+      url(/art/snowman-and-hat.png) center / contain no-repeat,
+      url(/art/outpost.png) center / contain no-repeat;
+  }
+
+  /* Attach the ten-frame flag strip to the pole on the 185 × 102 outpost. */
+  .outpost::before {
+    content: "";
+    @apply absolute;
+    left: calc(106 / 185 * 100%);
+    top: calc(12 / 102 * 100%);
+    width: calc(28 / 185 * 100%);
+    height: calc(14 / 102 * 100%);
+    background: url(/art/flag.png) left / 1000% 100% no-repeat;
+    animation: flutter 1.05s steps(10, jump-none) infinite;
+  }
+
+  @keyframes flutter {
+    to { background-position-x: 100%; }
+  }
+
+  .smoke {
+    @apply absolute aspect-square w-[6%] origin-bottom opacity-0;
+    bottom: calc(65 / 102 * 100%);
+    left: calc(75 / 185 * 100% - 3%);
+    clip-path: polygon(
+      0 40%, 20% 40%, 20% 20%, 40% 20%, 40% 0, 80% 0, 80% 20%, 100% 20%,
+      100% 70%, 80% 70%, 80% 90%, 60% 90%, 60% 100%, 20% 100%, 20% 80%, 0 80%
+    );
+    background: linear-gradient(#e6eeee 25%, #b5c9cf 25% 65%, #8ca5b2 65%);
+    animation: rise 3.9s linear infinite;
+  }
+  .smoke:nth-child(2) { animation-delay: -1.3s; }
+  .smoke:nth-child(3) { animation-delay: -2.6s; }
+
+  @keyframes rise {
+    0%   { transform: translate(0, 4%) scale(.38); }
+    12%  { opacity: .8; transform: translate(0, -46%) scale(.55); }
+    40%  { opacity: .7; transform: translate(35%, -145%) scale(1); }
+    70%  { opacity: .38; transform: translate(120%, -245%) scale(1.4); }
+    100% { opacity: 0; transform: translate(250%, -320%) scale(1.8); }
+  }
+
+  @variant small-scene {
+    .sky { --side: min(47vw, 29svh, max(185px, 36vw)); }
+    main:not([data-phase="landing"]) :is(.outpost, .surveyor) { @apply hidden; }
+  }
+
+  @variant phone-landscape {
+    .sky { --side: 39svh; }
+    .outpost { left: 34vw; }
+  }
+
+  .globe {
+    background: url(/art/globe.png) center / contain no-repeat;
+    mask: url(/art/globe.png) center / contain no-repeat;
+  }
+
+  .globe::after {
+    content: "";
+    @apply absolute inset-0;
+    background: url(/art/atmosphere.png) center / contain no-repeat;
+  }
+
+  .population-line::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-3 box-content border-b-[3px] border-[#ffdf89];
+    background: linear-gradient(transparent, #ffdd8173);
+  }
+
+  [data-phase="reveal"] .population-line { transition: bottom .55s ease-in-out; }
+  [data-phase="reveal"] .population-line::after { border-color: #bde7d5; }
+}

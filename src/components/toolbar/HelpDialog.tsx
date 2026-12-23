@@ -1,9 +1,8 @@
 import type { RefObject } from "react";
 import { formatNumber, formatPopulation } from "@/quiz/format";
-import { PopulationScale, Scoring } from "@/quiz/rules";
-import { sources } from "@/quiz/sources";
+import { PopulationScale, TurnTime, Scoring } from "@/quiz/rules";
+import { worldPopulationUrl } from "@/quiz/sources";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
-import styles from "./HelpDialog.module.css";
 
 type HelpDialogProps = { ref: RefObject<HTMLDialogElement | null> };
 
@@ -14,30 +13,49 @@ export function HelpDialog({ ref }: HelpDialogProps) {
 
   return (
     <dialog
-      className={styles.dialog}
+      className="pointer-events-auto m-auto w-[min(450px,92vw)] bg-transparent text-ink
+        backdrop:bg-[#163a48a3]"
       ref={ref}
       aria-labelledby="instructions"
       onClick={(event) => {
         if (event.target === event.currentTarget) ref.current?.close();
       }}
     >
-      <div className={`panel ${styles.content}`}>
+      <div className="panel p-8 leading-normal">
         <form method="dialog">
-          <button aria-label="Close instructions"><PixelIcon name={IconName.Close} /></button>
+          <button
+            className="absolute top-[18px] right-[18px] grid size-[42px] place-items-center
+              hover:text-ochre"
+            aria-label="Close instructions"
+          >
+            <PixelIcon name={IconName.Close} />
+          </button>
         </form>
-        <h2 id="instructions">How to play</h2>
-        <ol>
+        <h2 id="instructions" className="font-pixel text-[42px] leading-none">
+          How to play
+        </h2>
+        <ol
+          className="mt-5 mb-6 list-decimal pl-[1.25em] [&_li]:my-3.5 [&_li]:pl-[.4em]
+            marker:font-pixel marker:text-[25px] marker:text-ochre"
+        >
           <li>Guess the worldwide count for the year in each question.</li>
           <li>{`Drag in steps of ${step}, or tap the number to enter an exact count.`}</li>
-          <li>{`Lock in your guess to see the published estimate. The closer you get, the more you earn, up to ${points} points per question.`}</li>
+          <li>
+            You have {TurnTime.SecondsPerGuess} seconds. When time runs out, your current
+            guess locks in. Skipped or invalid guesses earn zero.
+          </li>
+          <li>Each answer reveals a fact. The closer you get, the more you earn, up to {points} points.</li>
         </ol>
-        <p>
+        <p className="text-sm leading-normal text-muted">
           A full globe represents {limit} people, the rounded{" "}
-          <a href={sources.worldPopulation.url} target="_blank" rel="noreferrer">
+          <a className="underline" href={worldPopulationUrl} target="_blank" rel="noreferrer">
             UN world population projection for 2026
-          </a>.
+          </a>
+          .
         </p>
-        <p>New questions at midnight UTC. Plays are not saved.</p>
+        <p className="mt-3 text-sm leading-normal text-muted">
+          New questions at midnight UTC. Plays are not saved.
+        </p>
       </div>
     </dialog>
   );

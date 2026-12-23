@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-26",
+  "questions": [
+    {
+      "key": "food-security-2023",
+      "question": "How many people faced moderate or severe food insecurity in 2023?",
+      "answer": 2330000000,
+      "fact": "In 2023, food insecurity affected 58% of people in Africa, double the global rate.",
+      "label": "Food security",
+      "topic": "Resources",
+      "source": {
+        "publisher": "FAO",
+        "url": "https://www.fao.org/americas/news/news-detail/sofi-2024/en"
+      }
+    },
+    {
+      "key": "adults-underweight-2022",
+      "question": "How many adults were underweight in 2022?",
+      "answer": 390000000,
+      "fact": "The WHO counts both underweight and overweight as forms of malnutrition.",
+      "label": "Adults underweight",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "WHO",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
+      }
+    },
+    {
+      "key": "spotify-listeners-2024",
+      "question": "How many people used Spotify monthly at the end of 2024?",
+      "answer": 675000000,
+      "fact": "Only about two in five of Spotify’s monthly listeners had a paid subscription.",
+      "label": "Spotify listeners",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Spotify",
+        "url": "https://newsroom.spotify.com/2025-02-04/spotify-reports-fourth-quarter-2024-earnings/"
+      }
+    },
+    {
+      "key": "urban-areas-2018",
+      "question": "How many people lived in urban areas in 2018?",
+      "answer": 4200000000,
+      "fact": "In 1950, just three in ten people lived in urban areas. By 2018, over half did.",
+      "label": "Urban areas",
+      "topic": "Geography",
+      "source": {
+        "publisher": "UN",
+        "url": "https://population.un.org/wup/assets/WUP2018-Highlights.pdf#page=11"
+      }
+    },
+    {
+      "key": "olympics-fans-2024",
+      "question": "How many people followed the Paris 2024 Olympics on TV or online?",
+      "answer": 5000000000,
+      "fact": "Watching all the TV and online coverage of Paris 2024 in a row would take over 55 years.",
+      "label": "Olympics fans",
+      "topic": "Culture",
+      "source": {
+        "publisher": "IOC",
+        "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Paris-2024/2024-12-IOC-final-report-on-Paris-2024.pdf#page=10"
+      }
+    }
+  ]
+}

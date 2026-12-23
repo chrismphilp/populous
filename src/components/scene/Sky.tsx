@@ -1,14 +1,25 @@
-import styles from "./Sky.module.css";
-
 export function Sky() {
   return (
-    <div className={styles.sky} aria-hidden="true">
-      <div className={styles.stratosphere} />
-      <div className={styles.clouds} />
-      <div className={styles.ship} />
-      <div className={styles.horizon} />
-      <div className={styles.outpost} />
-      <div className={styles.surveyor} />
+    <div
+      className="sky pixel-art pointer-events-none absolute inset-0 -z-1 overflow-hidden
+        tall:[--ground:30%] phone-landscape:[--ground:12%] [&>div]:absolute"
+      aria-hidden="true"
+    >
+      <div className="stratosphere inset-x-0 top-0 h-[min(4svh,42px)] max-[701px]:h-5" />
+      <div
+        className="bottom-(--ground) h-[min(42%,29vw)] w-full bg-[url('/art/cloudscape.png')]
+          bg-size-[100%_100%] bg-bottom bg-no-repeat tall:h-[min(27%,37vw)]"
+      />
+      <div
+        className="bottom-(--ground) h-[min(13%,11vw)] w-full bg-[url('/art/horizon.png')]
+          bg-size-[auto_100%] bg-bottom bg-repeat-x tall:h-[9%]"
+      />
+      <div className="outpost">
+        <span className="smoke" />
+        <span className="smoke" />
+        <span className="smoke" />
+      </div>
+      <div className="surveyor" />
     </div>
   );
 }

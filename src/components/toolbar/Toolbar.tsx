@@ -3,7 +3,6 @@ import type { UtcDay } from "@/quiz/daily";
 import { formatDay } from "@/quiz/format";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 import { HelpDialog } from "./HelpDialog";
-import styles from "./Toolbar.module.css";
 
 type ToolbarProps = {
   day: UtcDay;
@@ -17,14 +16,23 @@ export function Toolbar({ day, muted, toggleSound }: ToolbarProps) {
   if (muted) speaker = IconName.Mute;
 
   return (
-    <header className={styles.toolbar}>
-      <time dateTime={day}>
+    <header
+      className="pointer-events-none absolute inset-x-[clamp(18px,3.2vw,64px)]
+        top-[clamp(18px,3.7svh,42px)] z-2 flex items-center justify-between small-toolbar:top-4
+        shallow:inset-x-[13px]"
+    >
+      <time
+        dateTime={day}
+        className="pointer-events-auto flex items-center gap-3 font-mono text-[clamp(15px,1.8svh,20px)]
+          leading-none font-medium tracking-[-.03em] text-[#173c4c] small-toolbar:gap-2
+          small-toolbar:text-sm small-toolbar:leading-none shallow:text-[13px]"
+      >
         <PixelIcon name={IconName.Calendar} size={23} />
         {formatDay(day)}
       </time>
-      <div className={styles.actions}>
+      <div className="pointer-events-auto flex items-center gap-3 small-toolbar:gap-2">
         <button
-          className={styles.control}
+          className="toolbar-button"
           onClick={toggleSound}
           aria-label="Sound"
           aria-pressed={!muted}
@@ -32,7 +40,7 @@ export function Toolbar({ day, muted, toggleSound }: ToolbarProps) {
           <PixelIcon name={speaker} />
         </button>
         <button
-          className={styles.control}
+          className="toolbar-button"
           aria-label="How to play"
           onClick={() => help.current?.showModal()}
         >

@@ -1,8 +1,6 @@
 import type { FormEvent } from "react";
-import type { RoundState } from "@/quiz/model";
-import { PopulationScale } from "@/quiz/rules";
-import { totalPoints, validEntry } from "@/quiz/state";
-import { Globe } from "../scene/Globe";
+import { ActionType, type RoundState } from "@/quiz/model";
+import { globePopulation, validEntry } from "@/quiz/state";
 import { GameButton } from "../shared/GameButton";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 import { Feedback } from "./Feedback";
@@ -10,9 +8,8 @@ import { GuessField } from "./GuessField";
 import { PopulationSlider } from "./PopulationSlider";
 import { QuestionBanner } from "./QuestionBanner";
 import { roundControl, type RoundControl } from "./roundControl";
-import { ScoreMeter } from "./ScoreMeter";
+import { RoundTimer } from "./RoundTimer";
 import type { EditGuess } from "./types";
-import styles from "./PlayScreen.module.css";
 
 type PlayScreenProps = {
   state: RoundState;
@@ -24,7 +21,6 @@ export function PlayScreen({ state, onEdit, onContinue }: PlayScreenProps) {
   const { questions, index, entry, results } = state;
   const control = roundControl(state);
   const result = results[index];
-  const guess = Math.min(Number(entry), PopulationScale.Maximum);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -32,27 +28,28 @@ export function PlayScreen({ state, onEdit, onContinue }: PlayScreenProps) {
   }
 
   return (
-    <section className={styles.play}>
-      <QuestionBanner
-        number={index + 1}
-        count={questions.length}
-        prompt={questions[index].prompt}
-      />
-      <div className={styles.scene}>
-        <Globe phase={state.phase} people={result?.question.answer ?? guess} />
-        <ScoreMeter score={totalPoints(results)} count={questions.length} />
+    <section className="round contents">
+      <div className="round-heading grid justify-items-center">
+        <QuestionBanner number={index + 1} count={questions.length} prompt={questions[index].question} />
+        {!result && (
+          <RoundTimer onExpire={() => onContinue({ ...control, action: ActionType.Timeout })} />
+        )}
       </div>
-      <form className={styles.controls} onSubmit={submit}>
-        <div className={`panel ${styles.dashboard}`}>
+      <form className="round-controls flex flex-col items-center" onSubmit={submit}>
+        <div
+          className="panel flex min-h-[168px] w-full flex-col justify-center px-[30px] py-3
+            max-[701px]:px-3.5 compact:min-h-40 compact:py-[11px] short:min-h-[150px]
+            phone-landscape:min-h-[142px] phone-landscape:px-3 phone-landscape:py-2"
+        >
           {!result && (
             <>
+              <PopulationSlider value={globePopulation(state)} onEdit={onEdit} />
               <GuessField entry={entry} onEdit={onEdit} />
-              <PopulationSlider value={guess} onEdit={onEdit} />
             </>
           )}
           {result && <Feedback result={result} />}
         </div>
-        <GameButton type="submit" disabled={!validEntry(entry)}>
+        <GameButton type="submit" disabled={!result && !validEntry(entry)}>
           {control.label}
           <PixelIcon name={IconName.Arrow} />
         </GameButton>

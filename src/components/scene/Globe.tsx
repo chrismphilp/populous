@@ -1,23 +1,27 @@
-import { GamePhase, type RoundState } from "@/quiz/model";
-import { PopulationScale, populationPercent } from "@/quiz/rules";
+import { populationPercent } from "@/quiz/rules";
 import { Earth } from "./projection";
 import { useGlobeRotation } from "./useGlobeRotation";
-import styles from "./Globe.module.css";
 
-type GlobeProps =
-  | { phase: GamePhase.Landing; people?: never }
-  | { phase: RoundState["phase"]; people: number };
+type GlobeProps = { people: number };
 
-export function Globe({ people = PopulationScale.Maximum, phase }: GlobeProps) {
+export function Globe({ people }: GlobeProps) {
   const canvas = useGlobeRotation();
-  const level = populationPercent(people);
 
   return (
-    <div aria-hidden="true" className={styles.globe}>
-      <canvas ref={canvas} width={Earth.Diameter} height={Earth.Diameter} />
-      {phase !== GamePhase.Landing && (
-        <div className={styles.unfilled} style={{ bottom: `${level}%` }} />
-      )}
+    <div
+      aria-hidden="true"
+      className="globe pixel-art pointer-events-none relative aspect-square w-(--globe)"
+    >
+      <canvas
+        className="absolute inset-0 size-full"
+        ref={canvas}
+        width={Earth.Diameter}
+        height={Earth.Diameter}
+      />
+      <div
+        className="population-line absolute inset-0 overflow-hidden bg-[#163e50a8]"
+        style={{ bottom: `${populationPercent(people)}%` }}
+      />
     </div>
   );
 }

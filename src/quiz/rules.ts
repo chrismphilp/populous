@@ -1,3 +1,12 @@
+export enum QuizRules {
+  QuestionsPerDay = 5,
+}
+
+export enum TurnTime {
+  SecondsPerGuess = 30,
+  WarningSeconds = 5,
+}
+
 export enum PopulationScale {
   Minimum = 0,
   // UN 2026 world population projection (8,300,678,396), rounded to one step.

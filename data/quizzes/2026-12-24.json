@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-24",
+  "questions": [
+    {
+      "key": "rural-communities-2018",
+      "question": "How many people lived in rural areas in 2018?",
+      "answer": 3400000000,
+      "fact": "Nearly nine in ten rural residents worldwide lived in Asia or Africa in 2018.",
+      "label": "Rural communities",
+      "topic": "Geography",
+      "source": {
+        "publisher": "UN",
+        "url": "https://population.un.org/wup/assets/WUP2018-Highlights.pdf#page=11"
+      }
+    },
+    {
+      "key": "world-cup-viewers-2018",
+      "question": "How many people watched any of the 2018 FIFA World Cup?",
+      "answer": 3572000000,
+      "fact": "The average match at the 2018 World Cup drew 191 million live viewers.",
+      "label": "World Cup viewers",
+      "topic": "Culture",
+      "source": {
+        "publisher": "FIFA",
+        "url": "https://inside.fifa.com/tournaments/mens/worldcup/2018russia/media-releases/more-than-half-the-world-watched-record-breaking-2018-world-cup"
+      }
+    },
+    {
+      "key": "electricity-2023",
+      "question": "How many people lived without electricity in 2023?",
+      "answer": 666000000,
+      "fact": "Nearly seven in eight people without electricity in 2023 lived in sub-Saharan Africa.",
+      "label": "Electricity",
+      "topic": "Resources",
+      "source": {
+        "publisher": "World Bank",
+        "url": "https://data360.worldbank.org/en/atlas/electricity-access/"
+      }
+    },
+    {
+      "key": "children-2024",
+      "question": "How many people were under 18 in 2024?",
+      "answer": 2300000000,
+      "fact": "UNICEF expects roughly as many children in the 2050s as there were in 2024.",
+      "label": "Children",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "UNICEF",
+        "url": "https://digitallibrary.un.org/record/4068184/files/SOWC-2024-full-report-EN.pdf#page=12"
+      }
+    },
+    {
+      "key": "internet-users-2024",
+      "question": "How many people used the internet in 2024?",
+      "answer": 5500000000,
+      "fact": "In 2024, 83% of city dwellers used the internet, compared with 48% of rural residents.",
+      "label": "Internet users",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "ITU",
+        "url": "https://www.itu.int/en/mediacentre/Pages/PR-2024-11-27-facts-and-figures.aspx"
+      }
+    }
+  ]
+}

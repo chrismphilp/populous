@@ -1,15 +1,32 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ActionType, GamePhase } from "../src/quiz/model";
+import { ActionType, GamePhase, type GameState } from "../src/quiz/model";
 import { PopulationScale, Scoring } from "../src/quiz/rules";
-import { gameReducer, newGame, totalPoints, validEntry } from "../src/quiz/state";
+import { jsonQuizRepository } from "../src/quiz/server/jsonQuizRepository";
+import { loadDailyQuiz } from "../src/quiz/server/loadDailyQuiz";
+import { gameReducer, globePopulation, newGame, totalPoints, validEntry } from "../src/quiz/state";
 
 const day = "2026-12-23";
+const quiz = await loadDailyQuiz(day, jsonQuizRepository);
 const initial = newGame(day);
-const started = gameReducer(initial, { type: ActionType.Start, day });
+const started = gameReducer(initial, { type: ActionType.Start, quiz });
+assert.equal(started.phase, GamePhase.Guess);
 
-test("a new game after midnight loads the next daily questions", () => {
-  const tomorrow = gameReducer(initial, { type: ActionType.Start, day: "2026-12-24" });
+test("the globe shows the full world, the current guess, then the answer", () => {
+  assert.equal(globePopulation(initial), PopulationScale.Maximum);
+  assert.equal(globePopulation(started), PopulationScale.Minimum);
+  const edited = gameReducer(started, { type: ActionType.Edit, value: "2,000,000" });
+  assert.equal(edited.phase, GamePhase.Guess);
+  assert.equal(globePopulation(edited), 2_000_000);
+  const result = gameReducer(edited, { type: ActionType.Timeout });
+  assert.equal(result.phase, GamePhase.Reveal);
+  assert.equal(globePopulation(result), quiz.questions[0].answer);
+});
+
+test("a new game after midnight loads the next daily questions", async () => {
+  const nextQuiz = await loadDailyQuiz("2026-12-24", jsonQuizRepository);
+  const tomorrow = gameReducer(initial, { type: ActionType.Start, quiz: nextQuiz });
+  assert.equal(tomorrow.phase, GamePhase.Guess);
   assert.notDeepEqual(started.questions, tomorrow.questions);
   assert.equal(tomorrow.day, "2026-12-24");
 });
@@ -30,17 +47,47 @@ test("manual input keeps single-person precision and locks only once", () => {
   assert.equal(revealed.phase, GamePhase.Reveal);
   assert.equal(revealed.results[0].guess, 3_210_987_654);
   assert.equal(gameReducer(revealed, { type: ActionType.Submit }), revealed);
+  assert.equal(gameReducer(revealed, { type: ActionType.Timeout }), revealed);
   assert.equal(gameReducer(revealed, { type: ActionType.Edit, value: "0" }), revealed);
 });
 
+test("a timeout scores the latest entry once, including a deliberate zero", () => {
+  const answer = String(quiz.questions[0].answer);
+  for (const value of ["0", answer]) {
+    const edited = gameReducer(started, { type: ActionType.Edit, value });
+    const revealed = gameReducer(edited, { type: ActionType.Timeout });
+    assert.equal(revealed.phase, GamePhase.Reveal);
+    const result = revealed.results[0];
+    assert.equal(result.guess, Number(value));
+    assert.equal(result.timedOut, true);
+    assert.ok(result.points > 0);
+    assert.equal(gameReducer(revealed, { type: ActionType.Submit }), revealed);
+  }
+});
+
+test("untouched, cleared and out-of-range guesses expire without earning points", () => {
+  for (const round of [
+    started,
+    gameReducer(started, { type: ActionType.Edit, value: "" }),
+    gameReducer(started, { type: ActionType.Edit, value: "8,300,000,001" }),
+  ]) {
+    const revealed = gameReducer(round, { type: ActionType.Timeout });
+    assert.equal(revealed.phase, GamePhase.Reveal);
+    assert.equal(revealed.results[0].guess, null);
+    assert.equal(revealed.results[0].points, 0);
+    assert.equal(gameReducer(revealed, { type: ActionType.Next }).phase, GamePhase.Guess);
+  }
+});
+
 test("five perfect rounds score 5,000 and replay clears the session", () => {
-  let state = started;
+  let state: GameState = started;
   for (const [index, question] of state.questions.entries()) {
     assert.equal(state.phase, GamePhase.Guess);
     assert.equal(state.index, index);
     assert.equal(state.entry, String(PopulationScale.Minimum));
     state = gameReducer(state, { type: ActionType.Edit, value: String(question.answer) });
     state = gameReducer(state, { type: ActionType.Submit });
+    if (state.phase === GamePhase.Summary) break;
     assert.equal(state.phase, GamePhase.Reveal);
     assert.equal(totalPoints(state.results), Scoring.PointsPerQuestion * (index + 1));
     state = gameReducer(state, { type: ActionType.Next });
@@ -48,6 +95,6 @@ test("five perfect rounds score 5,000 and replay clears the session", () => {
 
   assert.equal(state.phase, GamePhase.Summary);
   assert.equal(totalPoints(state.results), 5000);
-  assert.deepEqual(gameReducer(state, { type: ActionType.Start, day }), started);
+  assert.deepEqual(gameReducer(state, { type: ActionType.Start, quiz }), started);
   assert.deepEqual(gameReducer(state, { type: ActionType.Home, day }), initial);
 });

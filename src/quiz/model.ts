@@ -12,34 +12,39 @@ export enum ActionType {
   Start = "start",
   Edit = "edit",
   Submit = "submit",
+  Timeout = "timeout",
   Next = "next",
   Home = "home",
 }
 
 export type GameAction =
-  | { type: ActionType.Start; day: UtcDay }
+  | { type: ActionType.Start; quiz: DailyQuiz }
   | { type: ActionType.Edit; value: string }
-  | { type: ActionType.Submit }
-  | { type: ActionType.Next }
+  | { type: ActionType.Submit | ActionType.Timeout | ActionType.Next }
   | { type: ActionType.Home; day: UtcDay };
 
 export type RoundResult = Readonly<{
   question: Question;
-  guess: number;
+  guess: number | null;
   points: number;
+  timedOut: boolean;
 }>;
 
-type DailyQuiz = Readonly<{
+export type DailyQuiz = Readonly<{
   day: UtcDay;
   questions: readonly Question[];
 }>;
 
-export type LandingState = DailyQuiz & { readonly phase: GamePhase.Landing };
+export type LandingState = Readonly<{
+  day: UtcDay;
+  phase: GamePhase.Landing;
+}>;
 
 export type RoundState = DailyQuiz & Readonly<{
   phase: GamePhase.Guess | GamePhase.Reveal;
   index: number;
   entry: string;
+  edited: boolean;
   results: readonly RoundResult[];
 }>;
 

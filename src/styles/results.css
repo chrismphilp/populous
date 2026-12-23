@@ -1,0 +1,25 @@
+@layer components {
+  .answer-comparison p + p { @apply border-l-2 border-line; }
+  .answer-comparison strong {
+    @apply mt-[3px] block font-pixel text-[34px] leading-[.9] font-normal;
+    @apply small-field:text-[clamp(22px,7.5vw,28px)] phone-landscape:text-[23px];
+  }
+
+  .answer-scale span { @apply absolute top-1/2 w-3 -translate-1/2 ring-2 ring-ink; }
+
+  .results {
+    @apply small-results:text-[clamp(11px,3.4vw,14px)] phone-landscape:text-[clamp(11px,1.5vw,14px)];
+  }
+  .results th { @apply font-medium first:text-left; }
+  .results thead, .results td {
+    @apply font-mono text-[15px] font-medium small-results:text-[length:inherit];
+  }
+  .results th, .results td {
+    @apply px-1 py-3 small-results:px-[3px] small-results:py-2.5;
+    @apply low-results:py-[6px] phone-landscape:py-[3px];
+  }
+
+  @media (max-height: 600px) {
+    .results th, .results td { @apply py-1 shallow:py-0.5; }
+  }
+}

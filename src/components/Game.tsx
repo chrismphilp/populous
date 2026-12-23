@@ -6,23 +6,27 @@ import { ActionType, GamePhase } from "@/quiz/model";
 import { GameSound } from "@/quiz/sounds";
 import { gameReducer, newGame } from "@/quiz/state";
 import { useSound } from "@/quiz/useSound";
+import { useStartQuiz } from "@/quiz/useStartQuiz";
 import { Landing } from "./Landing";
 import { PlayScreen } from "./play/PlayScreen";
 import type { RoundControl } from "./play/roundControl";
+import { Scene } from "./scene/Scene";
 import { Sky } from "./scene/Sky";
 import { Summary } from "./Summary";
 import { Toolbar } from "./toolbar/Toolbar";
-import styles from "./Game.module.css";
 
 type GameProps = { day: UtcDay };
 
 export function Game({ day }: GameProps) {
   const [state, dispatch] = useReducer(gameReducer, day, newGame);
   const { muted, toggleSound, play } = useSound();
+  const { start, pending, error } = useStartQuiz((quiz) => {
+    dispatch({ type: ActionType.Start, quiz });
+  });
 
-  function start() {
+  function requestQuiz() {
     play(GameSound.Start);
-    dispatch({ type: ActionType.Start, day: utcDay() });
+    start();
   }
 
   function advance(control: RoundControl) {
@@ -31,25 +35,38 @@ export function Game({ day }: GameProps) {
   }
 
   return (
-    <main className={styles.game} data-phase={state.phase}>
+    <main
+      className="game relative isolate grid min-h-svh place-items-center
+        [--panel-max:740px] data-[phase=summary]:[--panel-max:640px]"
+      data-phase={state.phase}
+    >
       <Sky />
       <Toolbar day={state.day} muted={muted} toggleSound={toggleSound} />
-      {state.phase === GamePhase.Landing && (
-        <Landing count={state.questions.length} onStart={start} />
-      )}
-      {(state.phase === GamePhase.Guess || state.phase === GamePhase.Reveal) && (
-        <PlayScreen
-          state={state}
-          onEdit={(value) => dispatch({ type: ActionType.Edit, value })}
-          onContinue={advance}
-        />
+      {state.phase !== GamePhase.Summary && (
+        <div className="stage grid w-full place-items-center">
+          <Scene state={state} />
+          {state.phase === GamePhase.Landing && <Landing pending={pending} onStart={requestQuiz} />}
+          {state.phase !== GamePhase.Landing && (
+            <PlayScreen
+              state={state}
+              onEdit={(value) => dispatch({ type: ActionType.Edit, value })}
+              onContinue={advance}
+            />
+          )}
+        </div>
       )}
       {state.phase === GamePhase.Summary && (
         <Summary
           results={state.results}
-          onReplay={start}
+          pending={pending}
+          onReplay={requestQuiz}
           onHome={() => dispatch({ type: ActionType.Home, day: utcDay() })}
         />
+      )}
+      {error && (
+        <p className="absolute bottom-2 bg-cream px-3 text-ink" role="alert">
+          {error}
+        </p>
       )}
     </main>
   );
