@@ -31,6 +31,18 @@ test("a new game after midnight loads the next daily questions", async () => {
   assert.equal(tomorrow.day, "2026-12-24");
 });
 
+test("going home keeps the pending guess and its original deadline", () => {
+  const edited = gameReducer(started, { type: ActionType.Edit, value: "32000" });
+  const home = gameReducer(edited, { type: ActionType.Home, day });
+  assert.equal(home.phase, GamePhase.Landing);
+  assert.equal(gameReducer(home, { type: ActionType.Start, now: 5_000, quiz }), home);
+  assert.equal(gameReducer(home, { type: ActionType.Resume, now: started.deadline - 1 }), edited);
+  const expired = gameReducer(home, { type: ActionType.Resume, now: started.deadline });
+  assert.equal(expired.phase, GamePhase.Reveal);
+  assert.equal(expired.results[0].timedOut, true);
+  assert.equal(expired.results[0].guess, 32000);
+});
+
 test("accepts either endpoint and rejects empty, negative or out-of-range entries", () => {
   assert.ok(validEntry("0"));
   assert.ok(validEntry(String(PopulationScale.Maximum)));
@@ -101,7 +113,7 @@ test("all five answers are revealed before advancing, including the last perfect
   const home = gameReducer(state, { type: ActionType.Home, day });
   assert.equal(home.phase, GamePhase.Landing);
   assert.equal(gameReducer(home, { type: ActionType.Start, now: 0, quiz }), home);
-  assert.equal(gameReducer(home, { type: ActionType.ViewResults }), state);
+  assert.equal(gameReducer(home, { type: ActionType.Resume, now: 0 }), state);
   const tomorrow = gameReducer(home, { type: ActionType.Home, day: "2026-12-24" });
   assert.deepEqual(tomorrow, newGame("2026-12-24"));
 });

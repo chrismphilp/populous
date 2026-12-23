@@ -1,7 +1,7 @@
 @layer components {
   .answer-comparison p + p { @apply border-l-2 border-line; }
   .answer-comparison strong {
-    @apply mt-[3px] block font-pixel text-[34px] leading-[.9] font-normal;
+    @apply mt-[3px] block font-pixel text-[34px] leading-none font-normal short:mt-0.5;
     @apply small-field:text-[clamp(22px,7.5vw,28px)] phone-landscape:text-[23px];
   }
 

@@ -52,7 +52,7 @@ export function Summary({ day, results, onHome }: SummaryProps) {
       </div>
       <footer
         className="mt-[18px] flex items-center justify-center gap-x-5 font-mono text-[15px] font-medium
-          low-results:mt-2.5 max-[401px]:gap-x-3 max-[401px]:text-[13px]
+          low-results:mt-2.5 max-[401px]:gap-x-3 max-[401px]:text-[13px] max-[320px]:flex-col
           phone-landscape:mt-4 phone-landscape:flex-col phone-landscape:self-start
           phone-landscape:text-[13px]"
       >

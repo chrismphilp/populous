@@ -44,11 +44,11 @@
   }
 
   @media (max-width: 700px) {
-    .stage { --controls: clamp(270px, 184px + 14svh, 324px); }
+    .stage { --controls: clamp(280px, 184px + 14svh, 324px); }
   }
 
   @media (max-height: 655px) {
-    .stage { --controls: 254px; }
+    .stage { --controls: 266px; }
     .round-heading { @apply gap-2.5 pb-2.5; }
   }
 
@@ -57,7 +57,7 @@
   }
 
   @media (max-height: 600px) {
-    .stage { --controls: 242px; }
+    .stage { --controls: 258px; }
   }
 
   @variant phone-landscape {
@@ -72,11 +72,15 @@
     .landing .game-button { @apply col-start-2 self-start -translate-y-[9svh]; }
     .round-heading { @apply col-span-full row-start-1 gap-2 pb-1; }
     .round-controls { @apply col-start-2 row-span-2 row-start-2 w-[min(100%,640px)] gap-3; }
+    /* The timer's space is free for a second source line after locking in. */
+    [data-phase="reveal"] .round-controls { @apply -mt-5; }
   }
 
   @container (height < 150px) {
     .scene aside > svg { @apply hidden; }
   }
+
+  dialog { @apply max-h-[calc(100dvh-1rem)]; }
 
   .summary {
     @apply max-h-full w-full overflow-y-auto;

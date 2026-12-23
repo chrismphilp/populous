@@ -6,6 +6,33 @@ import { completeQuiz } from "./completeQuiz";
 
 const key = StorageKey.Play + quizDay();
 
+test("the calendar returns home without restarting a question or skipping its answer", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  const calendar = page.getByRole("button", { name: /^Home,/ });
+  const resume = page.getByRole("button", { name: "Resume Game" });
+  await page.getByRole("button", { name: "Start Game" }).click();
+  await page.getByRole("textbox").fill("123456789");
+  await calendar.locator("svg").click();
+  await expect(resume).toBeFocused();
+  await page.clock.fastForward(10_000);
+  await resume.click();
+  await expect(page.getByRole("textbox")).toHaveValue("123,456,789");
+  await expect(page.getByRole("timer")).toHaveText(/0:(20|19|18)/);
+  await calendar.press("Enter");
+  await page.clock.fastForward(30_000);
+  await resume.click();
+  const status = page.getByRole("status");
+  await expect(status).toContainText("Time’s up");
+  await expect(status).toContainText("123.457M");
+  const answer = await status.innerText();
+  await calendar.click();
+  await resume.click();
+  expect(await status.innerText()).toBe(answer);
+  await page.getByRole("button", { name: "Next Question" }).click();
+  await expect(page.getByRole("heading")).toContainText("Question 2");
+});
+
 test("a refresh resumes the original guess and deadline, even after timeout", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
@@ -46,11 +73,15 @@ test("the fifth reveal persists before viewing results and the day is only count
   await expect(page.getByRole("status")).toContainText("5B");
   await show.click();
   const points = await page.locator(".summary-panel > p strong").innerText();
+  await page.getByRole("button", { name: /^Home,/ }).click();
+  await expect(page.getByRole("button", { name: "View Results" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Start Game" })).toHaveCount(0);
   await page.reload();
   await page.getByRole("button", { name: "View Results" }).click();
   await expect(page.locator(".summary-panel > p strong")).toHaveText(points);
   await page.getByRole("button", { name: "Statistics" }).click();
   const stats = page.getByRole("dialog", { name: "Statistics" });
+  await expect(stats).not.toContainText("Scores are saved in this browser");
   await expect(stats.locator("dd")).toHaveText(["1", "1", "1"]);
   await expect(stats.getByRole("listitem")).toHaveCount(1);
   await expect(stats).toContainText(formatDay(quizDay()));
@@ -97,6 +128,12 @@ test("play still works when local storage is blocked", async ({ page }) => {
     });
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Start Game" }).click();
+  await page.getByRole("textbox").fill("123");
+  await page.getByRole("button", { name: /^Home,/ }).click();
+  await page.getByRole("button", { name: "Resume Game" }).click();
+  await expect(page.getByRole("textbox")).toHaveValue("123");
+  await page.reload();
   await completeQuiz(page);
   await page.getByRole("button", { name: "Statistics" }).click();
   await expect(page.getByRole("dialog")).toContainText("Browser storage is unavailable");

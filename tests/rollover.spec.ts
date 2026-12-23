@@ -35,6 +35,9 @@ test("midnight leaves the current question and its 30-second timer alone", async
   await expect(timer).toHaveText("0:25");
   await expect(heading).toHaveText(question, { useInnerText: true });
   await expect(page.locator("time")).toHaveAttribute("datetime", day);
+  await page.getByRole("button", { name: /^Home,/ }).click();
+  await expect(page.locator("time")).toHaveAttribute("datetime", quizDay(new Date(nextQuizAt(day))));
+  await expect(page.getByRole("button", { name: "Start Game" })).toBeVisible();
 });
 
 test("home offers completed results until London midnight unlocks the new quiz", async ({ page }) => {

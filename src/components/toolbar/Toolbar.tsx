@@ -12,6 +12,7 @@ type ToolbarProps = {
   day: QuizDay;
   ready: boolean;
   muted: boolean;
+  onHome: () => void;
   toggleSound: () => void;
   scores: readonly DailyScore[];
   available: boolean;
@@ -19,7 +20,7 @@ type ToolbarProps = {
 };
 
 export function Toolbar({
-  day, ready, muted, toggleSound, scores, available, phase,
+  day, ready, muted, onHome, toggleSound, scores, available, phase,
 }: ToolbarProps) {
   const help = useRef<HTMLDialogElement>(null);
   const stats = useRef<HTMLDialogElement>(null);
@@ -34,16 +35,25 @@ export function Toolbar({
         top-[clamp(18px,3.7svh,42px)] z-2 flex items-center justify-between small-toolbar:top-4 max-[961px]:top-4
         shallow:inset-x-[13px] max-[396px]:inset-x-[13px]"
     >
-      <time
-        dateTime={day}
-        className="pointer-events-auto flex items-center gap-3 font-mono text-[clamp(15px,1.8svh,20px)]
-          leading-none font-medium tracking-[-.03em] text-[#173c4c] small-toolbar:gap-2
-          small-toolbar:text-[clamp(12px,3.6vw,14px)] small-toolbar:leading-none shallow:text-[13px]
-          whitespace-nowrap max-[396px]:[&_svg]:hidden"
+      <button
+        type="button"
+        className="pointer-events-auto min-h-10 underline-offset-4 enabled:hover:underline"
+        disabled={!ready || phase === GamePhase.Landing}
+        onClick={onHome}
+        title="Go home"
       >
-        <PixelIcon name={IconName.Calendar} size={23} />
-        {formatDay(day)}
-      </time>
+        <span className="sr-only">Home, </span>
+        <time
+          dateTime={day}
+          className="flex items-center gap-3 font-mono text-[clamp(15px,1.8svh,20px)]
+            font-medium tracking-[-.03em] text-[#173c4c] small-toolbar:gap-2
+            small-toolbar:text-[clamp(12px,3.6vw,14px)] shallow:text-[13px]
+            whitespace-nowrap max-[396px]:[&_svg]:size-[18px] max-[320px]:gap-1"
+        >
+          <PixelIcon name={IconName.Calendar} size={23} />
+          {formatDay(day)}
+        </time>
+      </button>
       <fieldset
         aria-label="Game controls"
         disabled={!ready}

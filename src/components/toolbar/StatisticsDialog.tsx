@@ -26,7 +26,7 @@ export function StatisticsDialog({ ref, day, scores, available }: StatisticsDial
         if (event.target === event.currentTarget) ref.current?.close();
       }}
     >
-      <div className="panel p-7 small-toolbar:p-5 phone-landscape:py-3">
+      <div className="panel flex max-h-[inherit] flex-col p-7 small-toolbar:p-5 shallow:py-3">
         <form method="dialog">
           <button
             className="absolute top-4 right-4 grid size-[42px] place-items-center hover:text-ochre"
@@ -37,7 +37,7 @@ export function StatisticsDialog({ ref, day, scores, available }: StatisticsDial
         </form>
         <h2 id="statistics" className="font-pixel text-[42px] leading-none">Statistics</h2>
         <dl className="my-5 grid grid-cols-3 divide-x-2 divide-line border-y-2 border-line py-3
-          text-center phone-landscape:my-2 phone-landscape:py-1">
+          text-center shallow:my-2 shallow:py-1">
           {[
             { label: "Played", value: days.length },
             { label: "Current streak", value: current },
@@ -59,10 +59,11 @@ export function StatisticsDialog({ ref, day, scores, available }: StatisticsDial
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-sm leading-normal text-muted phone-landscape:mt-1.5">
-          {available && "Scores are saved in this browser. Finish a quiz each London day to keep your streak."}
-          {!available && "Browser storage is unavailable. New scores will only last until you close or refresh this page."}
-        </p>
+        {!available && (
+          <p className="mt-4 text-sm leading-normal text-muted shallow:mt-1.5">
+            Browser storage is unavailable. New scores will only last until you close or refresh this page.
+          </p>
+        )}
       </div>
     </dialog>
   );

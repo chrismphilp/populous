@@ -23,9 +23,13 @@ export function Game({ day }: GameProps) {
     dispatch({ type: ActionType.Start, quiz, now: Date.now() });
   });
 
+  function goHome() {
+    dispatch({ type: ActionType.Home, day: quizDay() });
+  }
+
   function requestQuiz() {
-    if (state.phase === GamePhase.Landing && state.summary) {
-      dispatch({ type: ActionType.ViewResults });
+    if (state.phase === GamePhase.Landing && state.play) {
+      dispatch({ type: ActionType.Resume, now: Date.now() });
       return;
     }
     play(GameSound.Start);
@@ -48,6 +52,7 @@ export function Game({ day }: GameProps) {
         ready={ready}
         muted={muted}
         phase={state.phase}
+        onHome={goHome}
         toggleSound={toggleSound}
         scores={scores}
         available={available}
@@ -57,8 +62,8 @@ export function Game({ day }: GameProps) {
           <Scene state={state} />
           {state.phase === GamePhase.Landing && (
             <Landing
-              completed={Boolean(state.summary) || saved?.phase === GamePhase.Summary}
-              started={Boolean(saved)}
+              completed={state.play?.phase === GamePhase.Summary || saved?.phase === GamePhase.Summary}
+              started={Boolean(state.play || saved)}
               pending={pending || !ready}
               onStart={requestQuiz}
             />
@@ -76,7 +81,7 @@ export function Game({ day }: GameProps) {
         <Summary
           day={state.day}
           results={state.results}
-          onHome={() => dispatch({ type: ActionType.Home, day: quizDay() })}
+          onHome={goHome}
         />
       )}
       {error && (

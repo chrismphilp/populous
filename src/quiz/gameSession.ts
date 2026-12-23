@@ -66,11 +66,11 @@ export function createGameSession(initialDay: QuizDay) {
     const { state } = current;
     const now = Date.now();
     let next = gameReducer(state, action);
+    if (next.phase === GamePhase.Landing) return publish(next);
     if (state.phase === GamePhase.Guess && state.deadline <= now) {
       next = finishRound(state, true);
     }
     if (next === state) return;
-    if (next.phase === GamePhase.Landing) return publish(next);
 
     let available = current.available;
     if (available) {

@@ -16,7 +16,11 @@
   }
 
   /* Match the invisible native thumb to the visible pixel-art handle. */
-  .slider { --thumb: 34px; }
+  .slider {
+    --thumb: 34px;
+    /* Allow the rightmost label to extend past the end of the track. */
+    @apply min-[340px]:max-[701px]:mx-2 phone-landscape:mx-2;
+  }
   .slider input::-webkit-slider-thumb {
     @apply size-(--thumb) appearance-none;
   }
@@ -53,6 +57,9 @@
   @container (width < 312px) {
     .slider-tick:nth-last-of-type(2) { --anchor: 66%; }
     .slider-tick:last-of-type { --anchor: 0%; }
+  }
+  @container (width < 232px) {
+    .slider-tick:not(:last-of-type) { --anchor: 71%; }
   }
   .slider-tick::before {
     content: "";

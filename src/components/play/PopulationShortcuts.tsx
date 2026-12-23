@@ -49,7 +49,7 @@ export function PopulationShortcuts({ onEdit }: PopulationShortcutsProps) {
           className="slider-tick pointer-events-auto absolute top-0 z-2 py-2 font-mono
             text-[clamp(13px,1.7svh,17px)] leading-none font-medium hover:text-ochre
             max-[521px]:text-[clamp(10px,3.1vw,13px)] max-[521px]:tracking-[-.055em]
-            shallow:max-[701px]:text-[11px]"
+            phone-landscape:max-[701px]:text-[11px]"
           style={{ left: `${populationPercent(mark)}%` }}
           tabIndex={tabIndex(mark)}
           onFocus={() => setActive(mark)}

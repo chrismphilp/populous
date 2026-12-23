@@ -66,15 +66,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case ActionType.Home:
       if (state.day !== action.day) return newGame(action.day);
-      if (state.phase !== GamePhase.Summary) return state;
-      return { ...newGame(action.day), summary: state };
+      if (state.phase === GamePhase.Landing) return state;
+      return { ...newGame(action.day), play: state };
 
-    case ActionType.ViewResults:
-      if (state.phase !== GamePhase.Landing) return state;
-      return state.summary ?? state;
+    case ActionType.Resume:
+      if (state.phase !== GamePhase.Landing || !state.play) return state;
+      if (state.play.phase === GamePhase.Guess && state.play.deadline <= action.now) {
+        return finishRound(state.play, true);
+      }
+      return state.play;
 
     case ActionType.Start:
-      if (state.phase !== GamePhase.Landing || state.summary) return state;
+      if (state.phase !== GamePhase.Landing || state.play) return state;
       return beginRound(action.quiz, [], action.now);
 
     case ActionType.Edit: {

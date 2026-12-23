@@ -45,7 +45,7 @@ export function Landing({ completed, started, pending, onStart }: LandingProps) 
         </GameButton>
       )}
       {!completed && (
-        <GameButton onClick={onStart} disabled={pending} aria-busy={pending}>
+        <GameButton autoFocus={started} onClick={onStart} disabled={pending} aria-busy={pending}>
           <PixelIcon name={IconName.Play} />
           {label}
         </GameButton>

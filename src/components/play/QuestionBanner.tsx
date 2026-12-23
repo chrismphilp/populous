@@ -31,7 +31,8 @@ export function QuestionBanner({ number, count, prompt }: QuestionBannerProps) {
           className="mb-2.5 flex items-center justify-center gap-3.5 font-mono font-medium
             text-[clamp(13px,1.65svh,16px)] leading-[1.1] tracking-[.09em] text-ochre uppercase
             before:h-0.5 before:w-11 before:bg-line after:h-0.5 after:w-11 after:bg-line
-            max-[521px]:text-[12px] short:mb-[5px] phone-landscape:text-[11px]"
+            max-[521px]:text-[12px] max-[321px]:gap-2 max-[321px]:before:w-7 max-[321px]:after:w-7
+            short:mb-[5px] phone-landscape:text-[11px]"
         >
           Question {number} of {count}
         </span>

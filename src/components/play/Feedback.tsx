@@ -17,8 +17,8 @@ export function Feedback({ result }: FeedbackProps) {
   const { question, guess, points } = result;
   return (
     <div
-      className="font-mono text-[14px] leading-none font-medium text-muted
-        small-field:text-[clamp(12px,3.25vw,14px)] short:text-xs short:leading-none"
+      className="font-mono text-[14px] leading-tight font-medium text-muted
+        small-field:text-[clamp(12px,3.25vw,14px)] short:text-xs short:leading-tight"
       role="status"
     >
       <div className="answer-comparison grid grid-cols-3 text-center">
@@ -40,29 +40,29 @@ export function Feedback({ result }: FeedbackProps) {
         </p>
       </div>
       <div
-        className="answer-scale relative mx-3 my-[11px] h-2 bg-[#9fbfb7] shadow-[0_2px_#dae6da]
-          phone-landscape:my-[9px]"
+        className="answer-scale relative mx-3 mt-3 mb-[11px] h-2 bg-[#9fbfb7] shadow-[0_2px_#dae6da]
+          short:my-2"
         aria-hidden="true"
       >
         {guess !== null && (
-          <span className="h-[19px] bg-gold" style={{ left: `${populationPercent(guess)}%` }} />
+          <span className="h-[19px] bg-gold short:h-3.5" style={{ left: `${populationPercent(guess)}%` }} />
         )}
-        <span className="h-[26px] bg-teal" style={{ left: `${populationPercent(question.answer)}%` }} />
+        <span className="h-[26px] bg-teal short:h-5" style={{ left: `${populationPercent(question.answer)}%` }} />
       </div>
-      <div className="flex justify-between gap-2 px-[7px]">
-        <span className="shrink-0">{describeDifference(guess, question.answer)}</span>
+      <div className="flex items-center justify-between gap-2 px-[7px] leading-snug small-field:px-1">
+        <span className="text-balance">{describeDifference(guess, question.answer)}</span>
         <a
-          className="flex min-w-0 gap-1 hover:text-teal"
+          className="flex min-h-6 min-w-0 items-center gap-1 text-right hover:text-teal"
           href={question.source.url}
           title={question.source.publisher}
           target="_blank"
           rel="noreferrer"
         >
-          <span className="truncate underline underline-offset-[.2em]">{question.source.publisher}</span>
+          <span className="text-balance wrap-anywhere underline underline-offset-2">{question.source.publisher}</span>
           ↗
         </a>
       </div>
-      <div className="mt-1.5 border-t-2 border-line pt-1">
+      <div className="mt-0.5 border-t-2 border-line pt-1">
         <QuestionFact question={question} />
       </div>
     </div>

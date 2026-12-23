@@ -25,13 +25,13 @@ export function ShareResults({ text }: ShareResultsProps) {
         aria-labelledby="copy-title"
         className="m-auto w-[min(400px,92vw)] bg-transparent text-ink backdrop:bg-[#163a48a3]"
       >
-        <div className="panel p-6 phone-landscape:py-4">
+        <div className="panel p-6 shallow:py-4">
           <h2 id="copy-title" className="font-pixel text-[34px] leading-none">Copy results</h2>
           <p className="mt-2 text-sm">Automatic copying is unavailable. Copy the text below.</p>
           <textarea
             aria-label="Results to copy"
             className="my-4 block w-full resize-none border-2 border-line bg-cream p-2 font-mono
-              text-[clamp(13px,4vw,16px)] leading-normal phone-landscape:my-3"
+              text-[clamp(13px,4vw,16px)] leading-normal shallow:my-3"
             value={text}
             rows={4}
             readOnly
