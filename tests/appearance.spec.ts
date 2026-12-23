@@ -78,11 +78,16 @@ test("the night scene survives a reload and switching modes preserves the guess"
   expect(await globe.boundingBox()).toEqual(initial);
 });
 
-test("night footprints use three-pixel marks along the trail to the outpost", async ({ page }) => {
+test("night footprints use three-pixel marks from the first frame", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Dark mode" });
   const trail = page.locator(".footprints");
-  await toggle.click();
+  await expect(toggle).toBeEnabled();
+  const firstFrame = await toggle.evaluate(async (button: HTMLButtonElement) => {
+    button.click();
+    await new Promise(requestAnimationFrame);
+    return document.querySelector<HTMLCanvasElement>(".footprints")!.toDataURL();
+  });
   const robot = page.locator(".surveyor .night-sprite");
   await expect(trail).toHaveCSS("filter", await robot.evaluate((el) => getComputedStyle(el).filter));
   await expect.poll(() => trail.evaluate((canvas: HTMLCanvasElement) => {
@@ -103,6 +108,7 @@ test("night footprints use three-pixel marks along the trail to the outpost", as
     }
     return [...lengths];
   })).toEqual([3]);
+  expect(await trail.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())).toBe(firstFrame);
   await toggle.click();
   await expect(trail).toHaveCSS("opacity", "0.3");
 });

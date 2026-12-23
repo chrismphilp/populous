@@ -2,12 +2,12 @@ import { useSyncExternalStore } from "react";
 import { StorageKey } from "./storageKey";
 import { Theme } from "./theme";
 
-function currentTheme() {
+export function currentTheme() {
   if (document.documentElement.dataset.theme === Theme.Dark) return Theme.Dark;
   return Theme.Light;
 }
 
-function subscribe(listener: () => void) {
+export function subscribeToTheme(listener: () => void) {
   function sync(event: StorageEvent) {
     if (event.key && event.key !== StorageKey.Theme) return;
     document.documentElement.dataset.theme = event.newValue ?? Theme.Light;
@@ -33,6 +33,6 @@ function setTheme(theme: Theme) {
 }
 
 export function useTheme() {
-  const theme = useSyncExternalStore(subscribe, currentTheme, () => Theme.Light);
+  const theme = useSyncExternalStore(subscribeToTheme, currentTheme, () => Theme.Light);
   return { theme, setTheme };
 }
