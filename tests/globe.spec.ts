@@ -127,6 +127,45 @@ test("only the pole light blinks at night and reduced motion keeps it steady", a
   await expect(beacon).toHaveCSS("animation-name", "none");
 });
 
+test("the wolf howls only at night and stays still with reduced motion", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  const wolf = page.locator(".howling-wolf");
+  const animations = () => wolf.evaluate((el) =>
+    el.getAnimations({ subtree: true }).map((a) => (a as CSSAnimation).animationName).sort()
+  );
+  await expect(wolf).toBeHidden();
+  await toggle.click();
+  await expect(wolf).toBeVisible();
+  expect(await animations()).toEqual([]);
+  await expect(wolf.locator(".wolf-breath")).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(animations).toEqual(["breath", "howl"]);
+  await toggle.click();
+  await expect(wolf).toBeHidden();
+  await expect.poll(animations).toEqual([]);
+  await toggle.click();
+  await page.getByRole("button", { name: "Start Game" }).click();
+  await expect(page.getByRole("slider")).toBeVisible();
+  await expect(wolf).toBeVisible({ visible: !isMobile });
+});
+
+test("the wolf sits on the snowline facing up and left towards the globe", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  for (const [width, height] of [[1440, 960], [1024, 768], [390, 844], [563, 320], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    const wolf = await page.locator(".howling-wolf").boundingBox();
+    const globe = await page.locator(".globe").boundingBox();
+    const trees = await page.locator(".horizon").boundingBox();
+    if (!wolf || !globe || !trees) throw new Error("Missing night scenery");
+    expect(wolf.x).toBeGreaterThan(globe.x + globe.width / 2);
+    expect(wolf.y).toBeGreaterThan(globe.y + globe.height / 2);
+    expect(wolf.x + wolf.width).toBeLessThanOrEqual(width);
+    expect(wolf.y + wolf.height * 33 / 36).toBeCloseTo(trees.y + trees.height, 0);
+  }
+});
+
 test("the footprints lead from the lower left to the boots as the scene resizes", async ({ page }) => {
   await page.goto("/");
   const trail = page.locator(".footprints");

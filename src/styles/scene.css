@@ -37,6 +37,14 @@
       radial-gradient(#dfdcde 1px, transparent 1.5px) 32px 44% / 279px 3px repeat-x;
   }
 
+  :root:not([data-theme="dark"]) .howling-wolf { @apply hidden; }
+  .howling-wolf {
+    --wolf-width: clamp(42px, min(6.5svh, var(--side) * .27), 76px);
+    width: var(--wolf-width);
+    right: min(var(--side) * .9, var(--side) - var(--wolf-width) / 2);
+    bottom: calc(var(--ground) - var(--wolf-width) * 3 / 56);
+  }
+
   .surveyor {
     @apply aspect-[114/65] w-(--surveyor-width);
     right: calc((var(--side) - var(--surveyor-width)) / 2);
@@ -109,7 +117,8 @@
     .sky { --side: min(47vw, 29svh, max(185px, 36vw)); }
     /* Curve around the left edge of the Start Game button. */
     .footprints { --bend: -.225; }
-    main:not([data-phase="landing"]) :is(.outpost, .footprints, .surveyor) { @apply hidden; }
+    .howling-wolf { right: max(var(--side) * .18, var(--wolf-width) * .6); }
+    main:not([data-phase="landing"]) :is(.outpost, .footprints, .surveyor, .howling-wolf) { @apply hidden; }
   }
 
   @variant phone-landscape {
@@ -120,6 +129,7 @@
       --boots-x: 33;
     }
     .outpost { @apply -scale-x-100; }
+    .howling-wolf { --wolf-width: 34px; }
     .footprints { --bend: 0; }
   }
 

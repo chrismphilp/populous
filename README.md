@@ -28,6 +28,7 @@ Open [localhost:3000](http://localhost:3000).
 - The question mark opens **How to play** on the home screen. During the quiz, the toolbar shows only Sound and the theme toggle.
 - Tap the moon beside Sound to switch to night or the sun to return to daylight. The browser saves the choice under `populous:theme`.
 - At night, small city lights turn with the globe and fade towards the horizon. They stay the same at every score. The robot's pole light blinks every 2.8 seconds while its headlights and windows stay lit. Reduced motion keeps the beacon steady.
+- A small [wolf](src/components/scene/HowlingWolf.tsx) howls towards Earth from the snowline at night. Its breath drifts upwards every six seconds. With reduced motion enabled, it holds a still pose.
 - Each question is worth up to 1,000 points. The game divides the absolute error by the full population scale, subtracts that fraction from one and raises the result to the fourth power. It multiplies by 1,000 and rounds to the nearest point.
 - **Resume Game** continues an unfinished quiz. The timer keeps the original deadline across reloads. A guess that expires while the page is closed is scored on resume.
 - **Statistics** on the home and results screens lists past scores, the number of completed days, and current and best streaks. The fifth locked guess completes a day even if time ran out. A missed London day breaks the streak.

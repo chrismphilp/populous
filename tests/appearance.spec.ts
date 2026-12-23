@@ -65,6 +65,7 @@ test("the night scene survives a reload and switching modes preserves the guess"
   await expect(page.locator(".surveyor .night-sprite")).toHaveCSS("background-image", /surveyor\.png/);
   await expect(page.locator(".windows")).toBeVisible();
   await expect(page.locator(".headlights")).toBeVisible();
+  await expect(page.locator(".howling-wolf")).toBeVisible();
   expect(await globe.boundingBox()).toEqual(initial);
 
   await page.getByRole("button", { name: "Start Game" }).click();

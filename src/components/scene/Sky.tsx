@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { preload } from "react-dom";
 import { Footprints } from "./Footprints";
+import { HowlingWolf } from "./HowlingWolf";
 import { Moonlight } from "./Moonlight";
 import { OutpostLights } from "./OutpostLights";
 import { Stars } from "./Stars";
@@ -27,6 +28,7 @@ export const Sky = memo(function Sky() {
         className="horizon bottom-(--ground) h-[min(13%,11vw)] w-full bg-[url('/art/horizon.png')]
           bg-size-[auto_100%] bg-bottom bg-repeat-x tall:h-[9%]"
       />
+      <HowlingWolf />
       <Footprints />
       <div className="outpost">
         <span className="smoke" />
