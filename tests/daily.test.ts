@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readdir } from "node:fs/promises";
 import test from "node:test";
-import { utcDay } from "../src/quiz/daily";
+import { nextQuizAt, quizDay } from "../src/quiz/daily";
+import { formatCountdown, formatDay } from "../src/quiz/format";
 import { dailyQuizSchema } from "../src/quiz/questions";
 import { PopulationScale, QuizRules } from "../src/quiz/rules";
 import { jsonQuizRepository } from "../src/quiz/server/jsonQuizRepository";
@@ -11,10 +12,44 @@ const date = "2026-12-23";
 const example = await jsonQuizRepository.findByDate(date);
 assert.ok(example);
 
-test("each JSON file matches its UTC date and includes five distinct questions", async () => {
+test("London midnight changes the quiz and countdown together in GMT and BST", () => {
+  for (const [day, midnight, tomorrow] of [
+    ["2026-12-31", "2027-01-01T00:00:00Z", "2027-01-01"],
+    ["2027-03-28", "2027-03-28T23:00:00Z", "2027-03-29"],
+    ["2027-06-30", "2027-06-30T23:00:00Z", "2027-07-01"],
+    ["2027-10-31", "2027-11-01T00:00:00Z", "2027-11-01"],
+  ] as const) {
+    const reset = Date.parse(midnight);
+    assert.equal(nextQuizAt(day), reset);
+    assert.equal(quizDay(new Date(reset - 1)), day);
+    assert.equal(quizDay(new Date(reset)), tomorrow);
+  }
+  assert.equal(formatDay(quizDay(new Date("2027-06-30T23:00:00Z"))), "Jul 1, 2027");
+});
+
+test("the countdown shows every hour of the short and long London quiz days", () => {
+  const spring = nextQuizAt("2027-03-28") - nextQuizAt("2027-03-27");
+  const autumn = nextQuizAt("2027-10-31") - nextQuizAt("2027-10-30");
+  assert.equal(formatCountdown(spring / 1000), "23:00:00");
+  assert.equal(formatCountdown(autumn / 1000), "25:00:00");
+  assert.equal(formatCountdown(3661), "01:01:01");
+  assert.equal(formatCountdown(1), "00:00:01");
+});
+
+test("scheduled and fallback quizzes load without a project directory in the Worker", async (t) => {
+  t.mock.method(process, "cwd", () => "/bundle");
+  const scheduled = await jsonQuizRepository.findByDate("2026-12-24");
+  assert.ok(scheduled);
+  assert.equal(scheduled.date, "2026-12-24");
+
+  const nextWeek = await loadDailyQuiz("2026-12-31", jsonQuizRepository);
+  assert.deepEqual(nextWeek.questions[0], scheduled.questions[2]);
+});
+
+test("each JSON file matches its London date and includes five distinct questions", async () => {
   const files = await readdir("data/quizzes");
   for (const name of files.filter((file) => file.endsWith(".json"))) {
-    const day = utcDay(new Date(name.slice(0, -5)));
+    const day = quizDay(new Date(name.slice(0, -5)));
     assert.equal(name, day + ".json");
     const record = await jsonQuizRepository.findByDate(day);
     assert.ok(record);
@@ -35,10 +70,10 @@ test("the first quiz is on 23 December and earlier dates cannot borrow future an
 test("the first seven quizzes repeat on their weekdays across the year boundary", async () => {
   const seen = new Set<string>();
   for (let offset = 0; offset < 7; offset++) {
-    const originalDay = utcDay(new Date(Date.UTC(2026, 11, 23 + offset)));
+    const originalDay = quizDay(new Date(Date.UTC(2026, 11, 23 + offset)));
     const original = await jsonQuizRepository.findByDate(originalDay);
     assert.ok(original, originalDay);
-    const day = utcDay(new Date(Date.UTC(2026, 11, 30 + offset)));
+    const day = quizDay(new Date(Date.UTC(2026, 11, 30 + offset)));
     const quiz = await loadDailyQuiz(day, jsonQuizRepository);
     assert.equal(quiz.day, day);
     assert.deepEqual(quiz.questions, [

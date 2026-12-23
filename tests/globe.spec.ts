@@ -41,7 +41,7 @@ test("the globe keeps its home position as each countdown appears and disappears
   const globe = page.locator(".globe canvas");
   const home = await globe.boundingBox();
   if (!home) throw new Error("Home globe is missing");
-  const timer = page.getByRole("timer");
+  const timer = page.getByRole("timer", { name: "Time remaining" });
   await page.getByRole("button", { name: "Start Game" }).click();
   await expect(timer).toBeVisible();
   const scenery = () => page.locator(".sky, .outpost, .footprints, .surveyor").evaluateAll(

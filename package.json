@@ -2,6 +2,7 @@
   "name": "populous",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://populous.fun",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

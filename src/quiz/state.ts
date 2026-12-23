@@ -1,4 +1,4 @@
-import type { UtcDay } from "./daily";
+import type { QuizDay } from "./daily";
 import {
   ActionType,
   GamePhase,
@@ -11,7 +11,7 @@ import {
 } from "./model";
 import { PopulationScale, scoreGuess } from "./rules";
 
-export function newGame(day: UtcDay): LandingState {
+export function newGame(day: QuizDay): LandingState {
   return { day, phase: GamePhase.Landing };
 }
 

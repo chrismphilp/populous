@@ -1,6 +1,6 @@
 # Populous
 
-A daily population quiz built with Next.js, TypeScript and Tailwind CSS. Estimate five counts about our world by filling a pixel globe. Each answer includes a related fact and a link to the source.
+[Populous](https://populous.fun) is a daily population quiz built with Next.js, TypeScript and Tailwind CSS. Estimate five counts about our world by filling a pixel globe. Each answer includes a related fact and a link to the source.
 
 ## Run locally
 
@@ -16,7 +16,8 @@ Open [localhost:3000](http://localhost:3000).
 
 ## How a game works
 
-- Each UTC day uses one question from each of five topics. Starting a game or replay asks the server for today's quiz. The date and questions stay fixed until the game ends.
+- Each quiz has one question from each of five topics. The next quiz starts at midnight in London (`Europe/London`, GMT in winter and BST in summer). Results count down to that same midnight.
+- Starting a game or replay asks the server for today's quiz. Games in progress, results and shared scores keep their original date across midnight.
 - Each guess gets 30 seconds. Lock it in early or let the timer submit your current guess. Leaving the controls untouched until time runs out, clearing the entry or exceeding the limit earns zero. You can deliberately submit a guess of zero.
 - The slider moves in steps of 10 million. Tap a label to jump to a marked value, or type an exact number below the slider. Commas appear as you type. The globe fills by height.
 - The first four rounds wait for you to read the answer and fact before you continue. The fifth answer opens the results immediately, with its fact below the scores.
@@ -28,9 +29,9 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Schedule a quiz
 
-1. Copy [an existing daily file](data/quizzes/2026-12-23.json) to `data/quizzes/YYYY-MM-DD.json`. Set its `date` to the same UTC date.
+1. Copy [an existing daily file](data/quizzes/2026-12-23.json) to `data/quizzes/YYYY-MM-DD.json`. Set its `date` to the same London calendar date.
 2. Put five entries in `questions` in the desired order. Choose five different [topics](src/quiz/questions.ts).
-3. Run `npm test` to check the files before deploying.
+3. Run `npm test` to check the files, then rebuild and deploy. Next.js bundles the JSON files into the server code so Cloudflare Workers can load them without access to the project directory. Only the active quiz is sent to the player.
 
 | Field | Meaning |
 | --- | --- |
@@ -57,10 +58,10 @@ Implement `findByDate(day)` on the server. Select the row for the requested date
 | Area | Files |
 | --- | --- |
 | Questions, answers and sources | [Daily files](data/quizzes/) and [validation](src/quiz/questions.ts) |
-| Daily question selection | [Schedule](src/quiz/server/loadDailyQuiz.ts) and [JSON repository](src/quiz/server/jsonQuizRepository.ts) |
+| Daily question selection | [London calendar](src/quiz/daily.ts), [schedule](src/quiz/server/loadDailyQuiz.ts) and [JSON repository](src/quiz/server/jsonQuizRepository.ts) |
 | Game phases, actions and state types | [model.ts](src/quiz/model.ts) |
-| State transitions | [state.ts](src/quiz/state.ts) |
-| Timing, range and scoring | [rules.ts](src/quiz/rules.ts) and [useRoundTimer.ts](src/quiz/useRoundTimer.ts) |
+| State transitions | [state.ts](src/quiz/state.ts) and [useGameState.ts](src/quiz/useGameState.ts) |
+| Timing, range and scoring | [rules.ts](src/quiz/rules.ts) and [useCountdown.ts](src/quiz/useCountdown.ts) |
 | Sound cues and playback | [sounds.ts](src/quiz/sounds.ts) and [useSound.ts](src/quiz/useSound.ts) |
 | Interaction and feedback | [play](src/components/play/) |
 | Result sharing | [share.ts](src/quiz/share.ts), [useCopyResults.ts](src/quiz/useCopyResults.ts) and [ShareResults.tsx](src/components/ShareResults.tsx) |

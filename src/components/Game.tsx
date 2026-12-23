@@ -1,10 +1,9 @@
 "use client";
 
-import { useReducer } from "react";
-import { utcDay, type UtcDay } from "@/quiz/daily";
+import { quizDay, type QuizDay } from "@/quiz/daily";
 import { ActionType, GamePhase } from "@/quiz/model";
 import { GameSound } from "@/quiz/sounds";
-import { gameReducer, newGame } from "@/quiz/state";
+import { useGameState } from "@/quiz/useGameState";
 import { useSound } from "@/quiz/useSound";
 import { useStartQuiz } from "@/quiz/useStartQuiz";
 import { Landing } from "./Landing";
@@ -15,10 +14,10 @@ import { Sky } from "./scene/Sky";
 import { Summary } from "./Summary";
 import { Toolbar } from "./toolbar/Toolbar";
 
-type GameProps = { day: UtcDay };
+type GameProps = { day: QuizDay };
 
 export function Game({ day }: GameProps) {
-  const [state, dispatch] = useReducer(gameReducer, day, newGame);
+  const [state, dispatch] = useGameState(day);
   const { muted, toggleSound, play } = useSound();
   const { start, pending, error } = useStartQuiz((quiz) => {
     dispatch({ type: ActionType.Start, quiz });
@@ -57,7 +56,7 @@ export function Game({ day }: GameProps) {
           results={state.results}
           pending={pending}
           onReplay={requestQuiz}
-          onHome={() => dispatch({ type: ActionType.Home, day: utcDay() })}
+          onHome={() => dispatch({ type: ActionType.Home, day: quizDay() })}
         />
       )}
       {error && (

@@ -1,4 +1,4 @@
-import type { UtcDay } from "./daily";
+import type { QuizDay } from "./daily";
 import type { Question } from "./questions";
 
 export enum GamePhase {
@@ -21,7 +21,7 @@ export type GameAction =
   | { type: ActionType.Start; quiz: DailyQuiz }
   | { type: ActionType.Edit; value: string }
   | { type: ActionType.Submit | ActionType.Timeout | ActionType.Next }
-  | { type: ActionType.Home; day: UtcDay };
+  | { type: ActionType.Home; day: QuizDay };
 
 export type RoundResult = Readonly<{
   question: Question;
@@ -31,12 +31,12 @@ export type RoundResult = Readonly<{
 }>;
 
 export type DailyQuiz = Readonly<{
-  day: UtcDay;
+  day: QuizDay;
   questions: readonly Question[];
 }>;
 
 export type LandingState = Readonly<{
-  day: UtcDay;
+  day: QuizDay;
   phase: GamePhase.Landing;
 }>;
 

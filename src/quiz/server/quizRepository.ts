@@ -1,6 +1,6 @@
-import type { UtcDay } from "../daily";
+import type { QuizDay } from "../daily";
 import type { QuizRecord } from "../questions";
 
 export interface QuizRepository {
-  findByDate(day: UtcDay): Promise<QuizRecord | null>;
+  findByDate(day: QuizDay): Promise<QuizRecord | null>;
 }

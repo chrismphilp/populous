@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
-import type { UtcDay } from "@/quiz/daily";
+import type { QuizDay } from "@/quiz/daily";
 import { formatNumber } from "@/quiz/format";
 import type { RoundResult } from "@/quiz/model";
 import { maximumScore } from "@/quiz/rules";
 import { formatShareText } from "@/quiz/share";
 import { totalPoints } from "@/quiz/state";
+import { NextQuizCountdown } from "./NextQuizCountdown";
 import { ResultsTable } from "./ResultsTable";
 import { ShareResults } from "./ShareResults";
 import { IconName, PixelIcon } from "./shared/PixelIcon";
@@ -12,7 +13,7 @@ import { GameButton } from "./shared/GameButton";
 import { QuestionFact } from "./shared/QuestionFact";
 
 type SummaryProps = {
-  day: UtcDay;
+  day: QuizDay;
   pending: boolean;
   results: readonly RoundResult[];
   onReplay: () => void;
@@ -60,15 +61,21 @@ export function Summary({ day, results, pending, onReplay, onHome }: SummaryProp
           <PixelIcon name={IconName.Play} /> Play Again
         </GameButton>
       </div>
-      <button
-        className="mx-auto mt-[18px] block px-3 py-1.5 font-mono text-[15px] font-medium underline
-          underline-offset-4 hover:text-ochre low-results:mt-2.5 phone-landscape:mt-[22px]
-          phone-landscape:self-start"
-        onClick={onHome}
-        disabled={pending}
+      <footer
+        className="mt-[18px] flex items-center justify-center gap-x-5 font-mono text-[15px] font-medium
+          low-results:mt-2.5 max-[401px]:gap-x-3 max-[401px]:text-[13px]
+          phone-landscape:mt-4 phone-landscape:flex-col phone-landscape:self-start
+          phone-landscape:text-[13px]"
       >
-        Back to home
-      </button>
+        <NextQuizCountdown day={day} />
+        <button
+          className="py-1.5 underline underline-offset-4 hover:text-ochre"
+          onClick={onHome}
+          disabled={pending}
+        >
+          Back to home
+        </button>
+      </footer>
     </section>
   );
 }

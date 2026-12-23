@@ -1,9 +1,9 @@
 "use server";
 
-import { utcDay } from "@/quiz/daily";
+import { quizDay } from "@/quiz/daily";
 import { jsonQuizRepository } from "@/quiz/server/jsonQuizRepository";
 import { loadDailyQuiz } from "@/quiz/server/loadDailyQuiz";
 
 export async function getTodaysQuiz() {
-  return loadDailyQuiz(utcDay(), jsonQuizRepository);
+  return loadDailyQuiz(quizDay(), jsonQuizRepository);
 }

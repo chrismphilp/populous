@@ -1,11 +1,11 @@
 import { useRef } from "react";
-import type { UtcDay } from "@/quiz/daily";
+import type { QuizDay } from "@/quiz/daily";
 import { formatDay } from "@/quiz/format";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 import { HelpDialog } from "./HelpDialog";
 
 type ToolbarProps = {
-  day: UtcDay;
+  day: QuizDay;
   muted: boolean;
   toggleSound: () => void;
 };

@@ -1,4 +1,4 @@
-import type { UtcDay } from "./daily";
+import type { QuizDay } from "./daily";
 import { formatDay, formatNumber } from "./format";
 import type { RoundResult } from "./model";
 import { maximumScore, Scoring } from "./rules";
@@ -13,7 +13,7 @@ function roundSquare({ guess, points }: RoundResult) {
   return "🟥";
 }
 
-export function formatShareText(day: UtcDay, results: readonly RoundResult[]) {
+export function formatShareText(day: QuizDay, results: readonly RoundResult[]) {
   const score = formatNumber(totalPoints(results));
   const maximum = formatNumber(maximumScore(results.length));
   return [

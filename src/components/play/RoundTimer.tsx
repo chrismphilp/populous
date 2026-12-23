@@ -1,5 +1,5 @@
 import { TurnTime } from "@/quiz/rules";
-import { useRoundTimer } from "@/quiz/useRoundTimer";
+import { useRoundTimer } from "@/quiz/useCountdown";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 
 type RoundTimerProps = { onExpire: () => void };

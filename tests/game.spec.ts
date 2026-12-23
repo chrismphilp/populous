@@ -98,7 +98,7 @@ test("five guesses lead to the summary and a fresh replay", async ({ page }) => 
     await expect(lock).toBeInViewport({ ratio: 1 });
     await lock.click();
     await expect(page.getByText("Did you know?")).toBeVisible();
-    await expect(page.getByRole("timer")).toHaveCount(0);
+    await expect(page.getByRole("timer", { name: "Time remaining" })).toHaveCount(0);
     if (round === 5) break;
     await expect(page.getByRole("status").getByRole("link")).toHaveAttribute("href", /^https:/);
     await page.getByRole("button", { name: "Next Question" }).click();

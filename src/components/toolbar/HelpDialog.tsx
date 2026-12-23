@@ -54,7 +54,7 @@ export function HelpDialog({ ref }: HelpDialogProps) {
           .
         </p>
         <p className="mt-3 text-sm leading-normal text-muted">
-          New questions at midnight UTC. Plays are not saved.
+          New questions at midnight London time (GMT or BST). Plays are not saved.
         </p>
       </div>
     </dialog>

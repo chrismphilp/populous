@@ -1,14 +1,21 @@
-import type { UtcDay } from "./daily";
+import { QuizSchedule, type QuizDay } from "./daily";
 
 const calendar = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   month: "short",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: QuizSchedule.TimeZone,
 });
 
-export function formatDay(day: UtcDay) {
+export function formatDay(day: QuizDay) {
   return calendar.format(new Date(day));
+}
+
+export function formatCountdown(seconds: number | null) {
+  if (seconds === null) return "--:--:--";
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return [hours, minutes, seconds % 60].map((value) => String(value).padStart(2, "0")).join(":");
 }
 
 export const formatNumber = new Intl.NumberFormat("en-US").format;
