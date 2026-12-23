@@ -25,8 +25,8 @@ Open [localhost:3000](http://localhost:3000).
 - Share Results copies the quiz date, five squares in round order, the total score and a link to [Populous](https://populous.fun). Guesses and answers stay private. A green square means at least 900 points, yellow at least 700, orange at least 400 and red fewer than 400. White means no valid guess. If the browser blocks clipboard access, players can copy the selected text manually.
 - The scale uses the [UN's 2026 world population projection](https://population.un.org/dataportal/data/indicators/49/locations/900/start/2026/end/2026/table) of 8,300,678,396, rounded to 8.3 billion. This baseline stays fixed. Each question uses the figure for its stated year from the linked publication.
 - The globe turns once every 64 seconds. It samples the full-resolution map one row at a time and blends adjacent columns as it rotates. The lighting and fill line stay still. Reduced motion pauses the globe, flag and chimney smoke. With reduced motion enabled at startup, the static first frame replaces the rotating map download.
-- The sun and moon buttons beside Sound switch between day and night. Night adds stars, lights on the globe, lit cabin windows and headlights on the snow. The browser saves the choice under `populous:theme`.
-- The first points add cities. Shipping lanes open at 500 points, flights at 1,000, satellites at 1,750 and fireworks at 2,500. Another satellite joins at 3,500 and the fireworks intensify at 4,500. These are illustrated routes. The effects follow the day's score, including on the home screen, and stay still with reduced motion.
+- The question mark opens **How to play** on the home screen. During the quiz, the toolbar shows only Sound and the theme toggle.
+- Tap the moon beside Sound to switch to night or the sun to return to daylight. At night, the sky fills with stars, the cabin windows glow and headlights shine on the snow. The browser saves the choice under `populous:theme`.
 - Each question is worth up to 1,000 points. The game divides the absolute error by the full population scale, subtracts that fraction from one and raises the result to the fourth power. It multiplies by 1,000 and rounds to the nearest point.
 - **Resume Game** continues an unfinished quiz. The timer keeps the original deadline across reloads. A guess that expires while the page is closed is scored on resume.
 - **Statistics** on the home and results screens lists past scores, the number of completed days, and current and best streaks. The fifth locked guess completes a day even if time ran out. A missed London day breaks the streak.
@@ -77,7 +77,6 @@ Implement `findByDate(day)` on the server. Select the row for the requested date
 | Interaction and feedback | [play](src/components/play/) |
 | Result sharing | [share.ts](src/quiz/share.ts), [useCopyResults.ts](src/quiz/useCopyResults.ts) and [ShareResults.tsx](src/components/ShareResults.tsx) |
 | Globe projection and rotation | [projection.ts](src/components/scene/projection.ts) and [useGlobeRotation.ts](src/components/scene/useGlobeRotation.ts) |
-| Score effects | [Milestones and coordinates](src/components/scene/activity/geography.ts) and [drawing order](src/components/scene/activity/render.ts) |
 | Day and night | [Theme selection](src/quiz/useTheme.ts), [lighting](src/components/scene/Moonlight.tsx) and [night styles](src/styles/night.css) |
 | Shared globe and screen layout | [Scene.tsx](src/components/scene/Scene.tsx) and [layout.css](src/styles/layout.css) |
 | Tailwind theme and responsive styles | [globals.css](src/app/globals.css) and [styles](src/styles/) |

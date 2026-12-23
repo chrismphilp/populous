@@ -8,13 +8,10 @@ export enum Profile {
   Desktop = "desktop",
 }
 
-const buttons: Record<Theme, string> = {
-  [Theme.Light]: 'button[aria-label="Light mode"]',
-  [Theme.Dark]: 'button[aria-label="Dark mode"]',
-};
+const toggle = 'button[aria-label="Dark mode"]';
 
 async function verifyTheme(page: Page, theme: Theme) {
-  await page.waitForSelector(`${buttons[theme]}:enabled[aria-pressed="true"]`, { timeout: 5000 });
+  await page.waitForSelector(`${toggle}:enabled[aria-pressed="${theme === Theme.Dark}"]`, { timeout: 5000 });
   const active = await page.evaluate(() => document.documentElement.dataset.theme);
   if ((active ?? Theme.Light) !== theme) throw new Error(`Expected ${theme} mode`);
 }
@@ -31,8 +28,8 @@ async function loadHome(flow: UserFlow, page: Page, url: string, theme: Theme) {
 }
 
 async function switchMode(page: Page, profile: Profile, theme: Theme) {
-  if (profile === Profile.Mobile) await page.tap(buttons[theme]);
-  else await page.click(buttons[theme]);
+  if (profile === Profile.Mobile) await page.tap(toggle);
+  else await page.click(toggle);
   await verifyTheme(page, theme);
 }
 

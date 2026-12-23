@@ -32,24 +32,13 @@ test("dragging the thumb updates the estimate and reaches both ends", async ({ p
   await expect(entry).toHaveValue("10,000,000");
 });
 
-test("manual entries respect the limit and survive help and sound toggles", async ({ page }) => {
+test("manual entries respect the limit and survive toggling sound", async ({ page }) => {
   const entry = page.getByRole("textbox");
   await entry.fill("8,300,000,001");
   await expect(page.getByRole("button", { name: "Lock In" })).toBeDisabled();
   await entry.fill("1,234,567,890");
   await page.getByRole("button", { name: "Sound" }).click();
   await expect(page.getByRole("button", { name: "Sound" })).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("button", { name: "How to play" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByRole("dialog").getByRole("listitem")).toHaveText([
-    "Estimate the number asked for in each question.",
-    "Drag in steps of 10 million, or tap the number to enter an exact count. The closer you get, the more you earn, up to 1,000 points.",
-    "You have 30 seconds. When time runs out, your current guess locks in. Skipped guesses earn zero.",
-  ]);
-  await expect(page.getByRole("dialog")).not.toContainText("Plays are not saved");
-  await expect(page.getByRole("dialog")).toContainText("8.3 billion");
-  await expect(page.getByRole("dialog").getByRole("link")).toHaveAttribute("href", /^https:\/\/population\.un\.org\//);
-  await page.getByRole("button", { name: "Close instructions" }).click();
   await expect(entry).toHaveValue("1,234,567,890");
   await entry.click();
   await entry.pressSequentially("43210");

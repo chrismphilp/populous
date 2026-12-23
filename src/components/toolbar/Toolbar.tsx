@@ -2,10 +2,11 @@ import { useRef } from "react";
 import type { QuizDay } from "@/quiz/daily";
 import { formatDay } from "@/quiz/format";
 import type { DailyScore } from "@/quiz/history";
+import { GamePhase } from "@/quiz/model";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 import { HelpDialog } from "./HelpDialog";
 import { StatisticsDialog } from "./StatisticsDialog";
-import { ThemeButtons, type ThemeControls } from "./ThemeButtons";
+import { ThemeToggle } from "./ThemeToggle";
 
 type ToolbarProps = {
   day: QuizDay;
@@ -14,15 +15,16 @@ type ToolbarProps = {
   toggleSound: () => void;
   scores: readonly DailyScore[];
   available: boolean;
-  showStats: boolean;
-  appearance: ThemeControls;
+  phase: GamePhase;
 };
 
 export function Toolbar({
-  day, ready, muted, toggleSound, scores, available, showStats, appearance,
+  day, ready, muted, toggleSound, scores, available, phase,
 }: ToolbarProps) {
   const help = useRef<HTMLDialogElement>(null);
   const stats = useRef<HTMLDialogElement>(null);
+  const showHelp = phase === GamePhase.Landing;
+  const showStats = phase === GamePhase.Landing || phase === GamePhase.Summary;
   let speaker = IconName.Sound;
   if (muted) speaker = IconName.Mute;
 
@@ -67,16 +69,19 @@ export function Toolbar({
         >
           <PixelIcon name={speaker} />
         </button>
-        <ThemeButtons {...appearance} />
-        <button
-          className="toolbar-button"
-          aria-label="How to play"
-          onClick={() => help.current?.showModal()}
-        >
-          <PixelIcon name={IconName.Help} />
-        </button>
+        <ThemeToggle />
+        {showHelp && (
+          <button
+            className="toolbar-button"
+            aria-label="How to play"
+            aria-haspopup="dialog"
+            onClick={() => help.current?.showModal()}
+          >
+            <PixelIcon name={IconName.Help} />
+          </button>
+        )}
       </fieldset>
-      <HelpDialog ref={help} />
+      {showHelp && <HelpDialog ref={help} />}
       {showStats && <StatisticsDialog ref={stats} day={day} scores={scores} available={available} />}
     </header>
   );

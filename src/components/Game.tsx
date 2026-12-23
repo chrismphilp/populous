@@ -3,11 +3,9 @@
 import { quizDay, type QuizDay } from "@/quiz/daily";
 import { ActionType, GamePhase } from "@/quiz/model";
 import { GameSound } from "@/quiz/sounds";
-import { totalPoints } from "@/quiz/state";
 import { useGameState } from "@/quiz/useGameState";
 import { useSound } from "@/quiz/useSound";
 import { useStartQuiz } from "@/quiz/useStartQuiz";
-import { useTheme } from "@/quiz/useTheme";
 import { Landing } from "./Landing";
 import { PlayScreen } from "./play/PlayScreen";
 import type { RoundControl } from "./play/roundControl";
@@ -21,7 +19,6 @@ type GameProps = { day: QuizDay };
 export function Game({ day }: GameProps) {
   const { state, dispatch, ready, saved, scores, available } = useGameState(day);
   const { muted, toggleSound, play } = useSound();
-  const appearance = useTheme();
   const { start, pending, error } = useStartQuiz((quiz) => {
     dispatch({ type: ActionType.Start, quiz, now: Date.now() });
   });
@@ -50,15 +47,14 @@ export function Game({ day }: GameProps) {
         day={state.day}
         ready={ready}
         muted={muted}
-        appearance={appearance}
+        phase={state.phase}
         toggleSound={toggleSound}
         scores={scores}
         available={available}
-        showStats={state.phase === GamePhase.Landing || state.phase === GamePhase.Summary}
       />
       {state.phase !== GamePhase.Summary && (
         <div className="stage grid w-full place-items-center">
-          <Scene state={state} score={totalPoints(saved?.results ?? [])} theme={appearance.theme} />
+          <Scene state={state} />
           {state.phase === GamePhase.Landing && (
             <Landing
               completed={Boolean(state.summary) || saved?.phase === GamePhase.Summary}

@@ -1,3 +1,10 @@
+/* Resolve the sprite width in pixels for the footprint canvas. */
+@property --surveyor-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 114px;
+}
+
 @layer components {
   .sky {
     --ground: 27%;

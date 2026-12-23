@@ -18,8 +18,7 @@
   .stratosphere { filter: url(#twilight) brightness(.45); }
   .cloudscape { filter: url(#dusk); }
   .horizon { filter: url(#moonlight) brightness(.75); }
-  /* Recess the prints into the snow without lighting up the pale rims. */
-  .footprints { @apply mix-blend-multiply; }
+  .footprints { @apply opacity-100; }
 
   /* Only the base sprite receives moonlight. The lamps keep their warm colours. */
   .outpost, .surveyor { @apply isolate bg-none; }
@@ -30,7 +29,7 @@
   .night-light { @apply block; }
   .smoke, .outpost::before { @apply z-1; }
   .outpost::before { filter: saturate(.8) brightness(.85); }
-  .smoke { filter: url(#twilight); }
+  .smoke, .footprints { filter: url(#twilight); }
 
   .globe-surface { filter: url(#moonlight); }
   .globe::after { filter: hue-rotate(30deg) brightness(.9); }

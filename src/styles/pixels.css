@@ -42,12 +42,6 @@
   }
   .toolbar-button:hover::after { background: var(--button-hover, #f3f5eb); }
 
-  .theme-buttons [aria-pressed="true"] { color: #173c4c; }
-  .theme-buttons [aria-pressed="true"]::after {
-    background: #edc35b;
-    box-shadow: inset 0 3px #ffe6a0, inset 0 -4px #b57c36;
-  }
-
   .game-button {
     @apply text-[clamp(33px,4.6svh,44px)] tiny:text-[29px];
     filter: drop-shadow(0 5px 0 #30576133);
@@ -88,13 +82,7 @@
     .toolbar .toolbar-button svg { @apply w-5; }
   }
 
-  @media (max-width: 395px) {
-    .toolbar .toolbar-button { @apply size-[34px]; }
-  }
-
-  @variant phone-landscape {
-    .game:is([data-phase="guess"], [data-phase="reveal"]) .toolbar-button {
-      @apply size-[29px] [&_svg]:w-4;
-    }
+  @media (max-width: 350px) {
+    .toolbar .toolbar-button { @apply size-9; }
   }
 }
