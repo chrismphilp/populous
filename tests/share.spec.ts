@@ -7,6 +7,19 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
 });
 
+test("source links remain easy to tap on short results screens", async ({ page }) => {
+  const links = page.locator("tbody").getByRole("link");
+  await expect(links).toHaveCount(5);
+  for (const [width, height] of [[756, 469], [568, 320], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    const heights = await links.evaluateAll((items) =>
+      items.map((link) => link.getBoundingClientRect().height)
+    );
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(24);
+    await expect(page.getByRole("button", { name: "Share Results" })).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("Share Results copies the date, squares, score and public game link", async ({ page }) => {
   await page.evaluate(() => {
     let clipboard = "";

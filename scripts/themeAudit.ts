@@ -1,4 +1,5 @@
 import { desktopConfig, startFlow, type UserFlow } from "lighthouse";
+import { screenEmulationMetrics } from "lighthouse/core/config/constants.js";
 import type { Page } from "puppeteer-core";
 import { Theme } from "../src/quiz/theme";
 
@@ -36,6 +37,11 @@ async function switchMode(page: Page, profile: Profile, theme: Theme) {
 }
 
 export async function auditThemes(page: Page, url: string, profile: Profile) {
+  const viewport = screenEmulationMetrics[profile];
+  if (!viewport) throw new Error(`Missing Lighthouse viewport for ${profile}`);
+  const { width, height, deviceScaleFactor, mobile } = viewport;
+  const screen = { width, height, deviceScaleFactor, isMobile: mobile, hasTouch: mobile };
+  await page.setViewport(screen);
   const options: UserFlow.Options = { name: `Populous themes on ${profile}` };
   if (profile === Profile.Desktop) options.config = desktopConfig;
   const flow = await startFlow(page, options);
@@ -47,6 +53,10 @@ export async function auditThemes(page: Page, url: string, profile: Profile) {
     await switchMode(page, profile, to);
     await page.waitForNetworkIdle({ idleTime: 500 });
     await flow.endTimespan();
+    // Lighthouse releases its device emulation at the end of a timespan.
+    // The accessibility snapshot uses the current browser viewport.
+    await page.setViewport(screen);
+    await verifyTheme(page, to);
     await flow.snapshot({ name: `After switching to ${to}`, onlyCategories: ["accessibility"] });
   }
 

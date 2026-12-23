@@ -32,4 +32,7 @@
   @media (max-height: 600px) {
     .results th, .results td { @apply py-1 shallow:py-0.5; }
   }
+
+  /* Keep each source link tappable without adding padding to its 24px target. */
+  .results tbody th { @apply py-0; }
 }

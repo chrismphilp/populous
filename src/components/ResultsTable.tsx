@@ -19,7 +19,7 @@ export function ResultsTable({ results }: ResultsTableProps) {
           <tr className="border-t-2 border-line" key={question.key}>
             <th scope="row">
               <a
-                className="hover:underline"
+                className="flex min-h-6 items-center hover:underline"
                 href={question.source.url}
                 target="_blank"
                 rel="noreferrer"
