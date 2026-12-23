@@ -2,6 +2,7 @@ import { chromium } from "@playwright/test";
 import { previewImages } from "../src/app/metadata";
 import { StorageKey } from "../src/quiz/storageKey";
 import { Theme } from "../src/quiz/theme";
+import { renderIcons } from "./renderIcons";
 
 // Reframe the actual landing scene. Keep the logo and Earth inside the
 // central square even when a messaging app crops the wide card itself.
@@ -48,6 +49,7 @@ try {
     await page.setViewportSize({ width, height });
     await page.locator(".game").screenshot({ path: `public${url}` });
   }
+  await renderIcons(page);
 } finally {
   await browser.close();
 }

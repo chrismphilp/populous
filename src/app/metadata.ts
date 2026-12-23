@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.homepage),
   title: "Populous",
   description: "Five daily questions about our world. How close can you get to 5,000 points?",
-  icons: { icon: "/art/earth.webp" },
   alternates: { canonical: "/" },
   openGraph: {
     ...preview,

@@ -3,6 +3,20 @@ import site from "../package.json" with { type: "json" };
 
 test.use({ javaScriptEnabled: false });
 
+test("the browser and home screen icons load without starting the game", async ({ page }) => {
+  await page.goto("/");
+  const icons = await page.locator('head link[rel$="icon"]').evaluateAll((links: HTMLLinkElement[]) =>
+    Promise.all(links.map(async ({ rel, href }) => {
+      const image = new Image();
+      image.src = href;
+      await image.decode();
+      return [rel, new URL(href).pathname, image.naturalWidth, image.naturalHeight];
+    }))
+  );
+  expect(icons).toContainEqual(["icon", "/favicon.ico", 48, 48]);
+  expect(icons).toContainEqual(["apple-touch-icon", "/apple-icon.png", 180, 180]);
+});
+
 test("shared links expose the wide and square artwork without loading it for players", async ({
   page, request,
 }) => {
