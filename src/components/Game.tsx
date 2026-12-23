@@ -48,6 +48,7 @@ export function Game({ day }: GameProps) {
       <Sky />
       <Toolbar
         day={state.day}
+        ready={ready}
         muted={muted}
         appearance={appearance}
         toggleSound={toggleSound}

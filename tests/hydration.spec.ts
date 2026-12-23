@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("the toolbar waits for event handlers on a slow first visit", async ({ page }) => {
+  const scripts = Promise.withResolvers<void>();
+  await page.route("**/_next/static/chunks/*.js*", async (route) => {
+    await scripts.promise;
+    await route.continue();
+  });
+  const moon = page.getByRole("button", { name: "Dark mode" });
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(moon).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Start Game" })).toBeDisabled();
+  } finally {
+    scripts.resolve();
+  }
+  await moon.click();
+  await expect(moon).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
 test("a Cerby marker added before hydration stays intact without warnings", async ({ page }) => {
   const marker = "data-cerby-auto-m-f-a-enablement-listener-registered";
   const errors: string[] = [];

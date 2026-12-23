@@ -9,6 +9,7 @@ import { ThemeButtons, type ThemeControls } from "./ThemeButtons";
 
 type ToolbarProps = {
   day: QuizDay;
+  ready: boolean;
   muted: boolean;
   toggleSound: () => void;
   scores: readonly DailyScore[];
@@ -18,7 +19,7 @@ type ToolbarProps = {
 };
 
 export function Toolbar({
-  day, muted, toggleSound, scores, available, showStats, appearance,
+  day, ready, muted, toggleSound, scores, available, showStats, appearance,
 }: ToolbarProps) {
   const help = useRef<HTMLDialogElement>(null);
   const stats = useRef<HTMLDialogElement>(null);
@@ -41,8 +42,12 @@ export function Toolbar({
         <PixelIcon name={IconName.Calendar} size={23} />
         {formatDay(day)}
       </time>
-      <div className="pointer-events-auto flex items-center gap-3 max-[1381px]:gap-2
-        max-[396px]:gap-1 phone-landscape:gap-[3px]">
+      <fieldset
+        aria-label="Game controls"
+        disabled={!ready}
+        className="pointer-events-auto flex items-center gap-3 disabled:opacity-60
+          max-[1381px]:gap-2 max-[396px]:gap-1 phone-landscape:gap-[3px]"
+      >
         {showStats && (
           <button
             className="toolbar-button"
@@ -70,7 +75,7 @@ export function Toolbar({
         >
           <PixelIcon name={IconName.Help} />
         </button>
-      </div>
+      </fieldset>
       <HelpDialog ref={help} />
       {showStats && <StatisticsDialog ref={stats} day={day} scores={scores} available={available} />}
     </header>
