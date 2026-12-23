@@ -150,19 +150,24 @@ test("the wolf howls only at night and stays still with reduced motion", async (
   await expect(wolf).toBeVisible({ visible: !isMobile });
 });
 
-test("the wolf sits on the snowline facing up and left towards the globe", async ({ page }) => {
+test("the wolf shares the surveyor's night colours and pixel scale at the snowline", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Dark mode" }).click();
+  const wolfSprite = page.locator(".howling-wolf");
+  const surveyor = page.locator(".surveyor .night-sprite");
+  await expect(wolfSprite).toHaveCSS("filter", await surveyor.evaluate((el) => getComputedStyle(el).filter));
   for (const [width, height] of [[1440, 960], [1024, 768], [390, 844], [563, 320], [568, 320]]) {
     await page.setViewportSize({ width, height });
-    const wolf = await page.locator(".howling-wolf").boundingBox();
+    const wolf = await wolfSprite.boundingBox();
+    const robot = await surveyor.boundingBox();
     const globe = await page.locator(".globe").boundingBox();
     const trees = await page.locator(".horizon").boundingBox();
-    if (!wolf || !globe || !trees) throw new Error("Missing night scenery");
+    if (!wolf || !robot || !globe || !trees) throw new Error("Missing night scenery");
+    expect(wolf.width / 28).toBeCloseTo(Math.max(1, robot.width / 114), 2);
     expect(wolf.x).toBeGreaterThan(globe.x + globe.width / 2);
     expect(wolf.y).toBeGreaterThan(globe.y + globe.height / 2);
     expect(wolf.x + wolf.width).toBeLessThanOrEqual(width);
-    expect(wolf.y + wolf.height * 33 / 36).toBeCloseTo(trees.y + trees.height, 0);
+    expect(wolf.y + wolf.height * 15 / 20).toBeCloseTo(trees.y + trees.height, 0);
   }
 });
 

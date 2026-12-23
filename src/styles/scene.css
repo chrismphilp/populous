@@ -39,10 +39,11 @@
 
   :root:not([data-theme="dark"]) .howling-wolf { @apply hidden; }
   .howling-wolf {
-    --wolf-width: clamp(42px, min(6.5svh, var(--side) * .27), 76px);
+    /* One wolf pixel matches a pixel of the 114-column surveyor. */
+    --wolf-width: clamp(28px, var(--surveyor-width) * 28 / 114, 76px);
     width: var(--wolf-width);
     right: min(var(--side) * .9, var(--side) - var(--wolf-width) / 2);
-    bottom: calc(var(--ground) - var(--wolf-width) * 3 / 56);
+    bottom: calc(var(--ground) - var(--wolf-width) * 5 / 28);
   }
 
   .surveyor {
@@ -129,7 +130,6 @@
       --boots-x: 33;
     }
     .outpost { @apply -scale-x-100; }
-    .howling-wolf { --wolf-width: 34px; }
     .footprints { --bend: 0; }
   }
 

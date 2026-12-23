@@ -29,11 +29,11 @@
   .night-light { @apply block; }
   .smoke, .outpost::before { @apply z-1; }
   .outpost::before { filter: saturate(.8) brightness(.85); }
-  .smoke, .footprints { filter: url(#twilight); }
+  .smoke, .footprints, .howling-wolf { filter: url(#twilight); }
   .surveyor-beacon { animation: beacon 2.8s steps(3) infinite; }
   .howling-wolf { --howl-duration: 6s; }
   .wolf-jaw { animation: howl var(--howl-duration) step-end infinite; }
-  .wolf-breath { animation: breath var(--howl-duration) steps(4) infinite; }
+  .wolf-breath { animation: breath var(--howl-duration) steps(2) infinite; }
 
   .globe-surface { filter: url(#moonlight); }
   .city-lights { mask-image: radial-gradient(circle closest-side, #000 68%, transparent 98%); }
@@ -84,7 +84,7 @@
 }
 
 @keyframes breath {
-  0%, 15% { opacity: 0; transform: translate(1px, 1px); }
-  23% { opacity: .45; transform: translate(-1px, 0); }
-  38%, 100% { opacity: 0; transform: translate(-5px, -4px); }
+  0%, 15% { opacity: 0; transform: translate(2px, 2px); }
+  23% { opacity: .55; transform: translate(0, 0); }
+  38%, 100% { opacity: 0; transform: translate(-2px, -2px); }
 }
