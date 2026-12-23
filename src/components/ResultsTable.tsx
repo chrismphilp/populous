@@ -29,7 +29,9 @@ export function ResultsTable({ results }: ResultsTableProps) {
               </a>
             </th>
             <td title={formatGuess(guess, formatNumber)}>{formatGuess(guess)}</td>
-            <td className="text-teal">{formatCompact(question.answer)}</td>
+            <td className="text-teal" title={formatNumber(question.answer)}>
+              {formatCompact(question.answer)}
+            </td>
             <td className="text-ochre">{formatNumber(points)}</td>
           </tr>
         ))}

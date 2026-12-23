@@ -1,3 +1,5 @@
+import { Footprints } from "./Footprints";
+
 export function Sky() {
   return (
     <div
@@ -14,6 +16,7 @@ export function Sky() {
         className="bottom-(--ground) h-[min(13%,11vw)] w-full bg-[url('/art/horizon.png')]
           bg-size-[auto_100%] bg-bottom bg-repeat-x tall:h-[9%]"
       />
+      <Footprints />
       <div className="outpost">
         <span className="smoke" />
         <span className="smoke" />

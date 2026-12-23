@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-29",
+  "questions": [
+    {
+      "key": "ages-60-plus-2026",
+      "question": "How many people worldwide were 60 or older in 2026?",
+      "answer": 1260000000,
+      "fact": "About 174 million people had already celebrated their 80th birthday.",
+      "label": "Ages 60+",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "World Population Pyramid",
+        "url": "https://worldpopulationpyramid.com/world/population-by-age/"
+      }
+    },
+    {
+      "key": "mobile-money-accounts-2025",
+      "question": "How many mobile money accounts were registered by late 2025?",
+      "answer": 2300000000,
+      "fact": "Only about one in four accounts was active in a 30-day period.",
+      "label": "Mobile money",
+      "topic": "Resources",
+      "source": {
+        "publisher": "GSMA",
+        "url": "https://www.gsma.com/sotir/wp-content/plugins/plugin_gsma_sotir/reports/The-State-of-the-Industry-Report-2026_English.pdf#page=10"
+      }
+    },
+    {
+      "key": "southeast-asia-2026",
+      "question": "How many people lived in Southeast Asia in mid-2026?",
+      "answer": 704755916,
+      "fact": "Indonesia alone accounted for more than two in five people in the region.",
+      "label": "Southeast Asia",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/south-eastern-asia-population/"
+      }
+    },
+    {
+      "key": "world-cup-final-us-2026",
+      "question": "How many US viewers watched the 2026 World Cup final on average?",
+      "answer": 63000000,
+      "fact": "It was the most watched football match in US history.",
+      "label": "World Cup final",
+      "topic": "Culture",
+      "source": {
+        "publisher": "FIFA",
+        "url": "https://inside.fifa.com/organisation/media-releases/tender-process-media-rights-world-cup-2030-2034-united-states-puerto-rico"
+      }
+    },
+    {
+      "key": "video-game-players-2026",
+      "question": "How many people were expected to play video games in 2026?",
+      "answer": 3700000000,
+      "fact": "The Asia-Pacific region was home to over half of all players.",
+      "label": "Video game players",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Newzoo",
+        "url": "https://newzoo.com/key-numbers"
+      }
+    }
+  ]
+}

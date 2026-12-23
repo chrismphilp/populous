@@ -7,6 +7,8 @@ export enum Topic {
   Culture = "Culture",
   Resources = "Resources",
   Demographics = "Demographics",
+  Travel = "Travel",
+  Nature = "Nature",
 }
 
 const text = z.string().trim().min(1);
@@ -35,7 +37,7 @@ export const dailyQuizSchema = z.object({
     )
     .refine(
       (items) => new Set(items.map((item) => item.topic)).size === items.length,
-      "Use each topic once per day",
+      "Question topics must be unique within a day",
     ),
 });
 

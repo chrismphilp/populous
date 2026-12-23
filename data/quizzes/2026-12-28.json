@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-28",
+  "questions": [
+    {
+      "key": "water-2025",
+      "question": "How many people did UNICEF reach with emergency water in 2025?",
+      "answer": 36200000,
+      "fact": "That’s about four times the number reached with emergency education.",
+      "label": "Drinking water",
+      "topic": "Resources",
+      "source": {
+        "publisher": "UNICEF",
+        "url": "https://www.unicef.org/reports/global-annual-results-2025-humanitarian-action"
+      }
+    },
+    {
+      "key": "tourism-2025",
+      "question": "How many international tourist arrivals were recorded in 2025?",
+      "answer": 1520000000,
+      "fact": "Europe alone recorded 793 million arrivals, over half the world total.",
+      "label": "Tourist arrivals",
+      "topic": "Travel",
+      "source": {
+        "publisher": "UN Tourism",
+        "url": "https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world"
+      }
+    },
+    {
+      "key": "mobile-internet-2025",
+      "question": "How many people used mobile internet on their own device in 2025?",
+      "answer": 4800000000,
+      "fact": "Around 160 million people started using it on their own device that year.",
+      "label": "Mobile internet",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "GSMA",
+        "url": "https://www.gsma.com/somic/wp-content/uploads/2026/09/The-State-of-Mobile-Internet-Connectivity-2026.pdf#page=7"
+      }
+    },
+    {
+      "key": "india-2026",
+      "question": "How many people lived in India in mid-2026?",
+      "answer": 1476625576,
+      "fact": "India alone was home to nearly 18% of the world’s population.",
+      "label": "India",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/india-population/"
+      }
+    },
+    {
+      "key": "religion-2026",
+      "question": "How many people were estimated to be nonreligious in 2026?",
+      "answer": 911969000,
+      "fact": "This count includes roughly five agnostics for every atheist.",
+      "label": "No religion",
+      "topic": "Culture",
+      "source": {
+        "publisher": "World Christian Database",
+        "url": "https://www.worldchristiandatabase.org/static/downloads/Status-of-Global-Christianity-2026.2b54be19fc0c.pdf#page=1"
+      }
+    }
+  ]
+}

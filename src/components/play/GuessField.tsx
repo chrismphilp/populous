@@ -33,7 +33,6 @@ export function GuessField({ entry, onEdit }: GuessFieldProps) {
           type="text"
           inputMode="numeric"
           autoComplete="off"
-          aria-label="Your guess in people"
           aria-invalid={tooHigh}
           maxLength={maximum.length}
           placeholder={String(PopulationScale.Minimum)}

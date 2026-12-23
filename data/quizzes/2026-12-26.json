@@ -2,63 +2,63 @@
   "date": "2026-12-26",
   "questions": [
     {
-      "key": "food-security-2023",
-      "question": "How many people faced moderate or severe food insecurity in 2023?",
-      "answer": 2330000000,
-      "fact": "In 2023, food insecurity affected 58% of people in Africa, double the global rate.",
-      "label": "Food security",
+      "key": "food-security-2025",
+      "question": "How many people faced moderate or severe food insecurity in 2025?",
+      "answer": 2100000000,
+      "fact": "The figure fell by nearly 86 million in a single year.",
+      "label": "Food insecurity",
       "topic": "Resources",
       "source": {
         "publisher": "FAO",
-        "url": "https://www.fao.org/americas/news/news-detail/sofi-2024/en"
+        "url": "https://www.fao.org/director-general/speeches/details/launch-of-the-state-of-food-security-and-nutrition-in-the-world-(sofi)-2026-report-statement/"
       }
     },
     {
-      "key": "adults-underweight-2022",
-      "question": "How many adults were underweight in 2022?",
-      "answer": 390000000,
-      "fact": "The WHO counts both underweight and overweight as forms of malnutrition.",
-      "label": "Adults underweight",
+      "key": "teenagers-2026",
+      "question": "How many teenagers aged 13 to 19 were there in 2026?",
+      "answer": 942000000,
+      "fact": "Roughly one in nine people on Earth was a teenager.",
+      "label": "Teenagers",
       "topic": "Demographics",
       "source": {
-        "publisher": "WHO",
-        "url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
+        "publisher": "World Population Pyramid",
+        "url": "https://worldpopulationpyramid.com/world/population-by-age/"
       }
     },
     {
-      "key": "spotify-listeners-2024",
-      "question": "How many people used Spotify monthly at the end of 2024?",
-      "answer": 675000000,
-      "fact": "Only about two in five of Spotify’s monthly listeners had a paid subscription.",
-      "label": "Spotify listeners",
+      "key": "spotify-listeners-2025",
+      "question": "How many people used Spotify monthly at the end of 2025?",
+      "answer": 751000000,
+      "fact": "Fans shared Spotify Wrapped over 630 million times on social media.",
+      "label": "Spotify users",
       "topic": "Everyday life",
       "source": {
         "publisher": "Spotify",
-        "url": "https://newsroom.spotify.com/2025-02-04/spotify-reports-fourth-quarter-2024-earnings/"
+        "url": "https://newsroom.spotify.com/2026-02-10/spotify-q4-2025-earnings/"
       }
     },
     {
-      "key": "urban-areas-2018",
-      "question": "How many people lived in urban areas in 2018?",
-      "answer": 4200000000,
-      "fact": "In 1950, just three in ten people lived in urban areas. By 2018, over half did.",
-      "label": "Urban areas",
+      "key": "cities-2026",
+      "question": "How many people lived in cities worldwide in 2026?",
+      "answer": 3730103319,
+      "fact": "The UN counts towns separately. Nearly 3 billion people lived in them.",
+      "label": "City dwellers",
       "topic": "Geography",
       "source": {
-        "publisher": "UN",
-        "url": "https://population.un.org/wup/assets/WUP2018-Highlights.pdf#page=11"
+        "publisher": "UN · Table F01",
+        "url": "https://population.un.org/wup/downloads"
       }
     },
     {
-      "key": "olympics-fans-2024",
-      "question": "How many people followed the Paris 2024 Olympics on TV or online?",
-      "answer": 5000000000,
-      "fact": "Watching all the TV and online coverage of Paris 2024 in a row would take over 55 years.",
-      "label": "Olympics fans",
+      "key": "milan-2026",
+      "question": "How many people followed the 2026 Winter Olympics?",
+      "answer": 2600000000,
+      "fact": "The average TV viewer watched nearly seven hours of the Games.",
+      "label": "Winter Olympics",
       "topic": "Culture",
       "source": {
         "publisher": "IOC",
-        "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Paris-2024/2024-12-IOC-final-report-on-Paris-2024.pdf#page=10"
+        "url": "https://www.olympics.com/ioc/news/milano-cortina-2026-olympic-winter-games-a-global-success-2-6-billion-people-followed-the-games"
       }
     }
   ]

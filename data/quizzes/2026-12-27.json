@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-27",
+  "questions": [
+    {
+      "key": "formula-one-fans-2025",
+      "question": "How many fans did Formula 1 have worldwide in 2025?",
+      "answer": 827000000,
+      "fact": "More than two in five F1 fans were under 35.",
+      "label": "Formula 1 fans",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Formula 1",
+        "url": "https://www.formula1.com/en/latest/article/formula-1s-record-breaking-2025-season-in-numbers.irq7aR8PcyAw7ysO72vJn"
+      }
+    },
+    {
+      "key": "us-parks-2025",
+      "question": "How many recreation visits did US park service sites log in 2025?",
+      "answer": 323014305,
+      "fact": "Visitors stayed overnight more than 13 million times that year.",
+      "label": "US park visits",
+      "topic": "Nature",
+      "source": {
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm"
+      }
+    },
+    {
+      "key": "ages-15-24-2025",
+      "question": "How many people were aged 15 to 24 in 2025?",
+      "answer": 1283150000,
+      "fact": "Nearly 60% of the world’s 15 to 24-year-olds lived in just ten countries.",
+      "label": "Ages 15–24",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "UN DESA",
+        "url": "https://indonesia.un.org/sites/default/files/2026-03/UN%20DESA%20World%20Population%20Highlights%202026%20-%20Youth.pdf#page=74"
+      }
+    },
+    {
+      "key": "whatsapp-users-2025",
+      "question": "What user milestone did WhatsApp pass in 2025?",
+      "answer": 3000000000,
+      "fact": "People in over 180 countries used WhatsApp that year.",
+      "label": "WhatsApp users",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Meta",
+        "url": "https://about.fb.com/news/2025/09/introducing-message-translations-whatsapp/"
+      }
+    },
+    {
+      "key": "lac-2026",
+      "question": "How many lived in Latin America and the Caribbean in mid-2026?",
+      "answer": 672135561,
+      "fact": "More than four in five people in the region lived in urban areas.",
+      "label": "LatAm & Caribbean",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/latin-america-and-the-caribbean-population/"
+      }
+    }
+  ]
+}

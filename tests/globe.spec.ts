@@ -16,6 +16,9 @@ async function expectRotation(globe: Locator) {
 
 test("the home screen shows the winter outpost, waving flag and surveyor", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".landing p")).toHaveText(
+    "5 population questions, 30s each, closer answers score more",
+  );
   await expect(page.locator(".globe canvas")).toBeVisible();
   await expect(page.locator(".outpost")).toBeVisible();
   await expect(page.locator(".surveyor")).toBeVisible();
@@ -40,6 +43,11 @@ test("the globe keeps its home position as each countdown appears and disappears
   if (!home) throw new Error("Home globe is missing");
   const timer = page.getByRole("timer");
   await page.getByRole("button", { name: "Start Game" }).click();
+  await expect(timer).toBeVisible();
+  const scenery = () => page.locator(".sky, .outpost, .footprints, .surveyor").evaluateAll(
+    (elements) => elements.map((element) => element.getBoundingClientRect().toJSON())
+  );
+  const duringPlay = await scenery();
 
   for (let round = 1; round <= QuizRules.QuestionsPerDay; round++) {
     await expect(timer).toBeVisible();
@@ -53,6 +61,8 @@ test("the globe keeps its home position as each countdown appears and disappears
     await page.getByRole("button", { name: "Next Question" }).click();
   }
 
+  await expect(page.getByRole("heading")).toHaveText("Daily Complete!");
+  expect(await scenery()).toEqual(duringPlay);
   await page.getByRole("button", { name: "Play Again" }).click();
   await expect(timer).toBeVisible();
   expect(await globe.boundingBox()).toEqual(home);
@@ -68,6 +78,34 @@ test("the flag and chimney smoke respect reduced motion on the home screen", asy
   await expect.poll(animations).toEqual(["flutter", "rise", "rise", "rise"]);
 });
 
+test("the footprints lead from the lower left to the boots as the scene resizes", async ({ page }) => {
+  await page.goto("/");
+  const trail = page.locator(".footprints");
+  await expect(trail).toHaveCSS("opacity", "0.3");
+  for (const { width, height, boots } of [
+    { width: 1440, height: 900, boots: 152 },
+    { width: 320, height: 656, boots: 152 },
+    { width: 844, height: 390, boots: 33 },
+  ]) {
+    await page.setViewportSize({ width, height });
+    const outpost = await page.locator(".outpost").boundingBox();
+    const path = await trail.boundingBox();
+    if (!outpost || !path) throw new Error("The trail or outpost is missing");
+    expect(path.x).toBe(0);
+    expect(path.y + path.height).toBeCloseTo(height, 0);
+    expect(path.width).toBeCloseTo(outpost.x + outpost.width * boots / 185, 0);
+    expect(path.y).toBeCloseTo(outpost.y + outpost.height * 91 / 102, 0);
+
+    await expect.poll(() => trail.evaluate((canvas: HTMLCanvasElement) => {
+      const context = canvas.getContext("2d");
+      function hasPrint(x: number, y: number) {
+        return context?.getImageData(x, y, 15, 15).data.some((value) => value > 0);
+      }
+      return hasPrint(0, canvas.height - 15) && hasPrint(canvas.width - 15, 0);
+    })).toBe(true);
+  }
+});
+
 test("the sprites hold their positions during play and make room for mobile controls", async ({ page, isMobile }) => {
   await page.goto("/");
   const outpost = page.locator(".outpost");
@@ -78,10 +116,12 @@ test("the sprites hold their positions during play and make room for mobile cont
   await expect(page.getByRole("slider")).toBeVisible();
   if (isMobile) {
     await expect(outpost).toBeHidden();
+    await expect(page.locator(".footprints")).toBeHidden();
     await expect(surveyor).toBeHidden();
     return;
   }
   await expect(outpost).toHaveCSS("background-image", /snowman-and-hat\.png/);
+  await expect(page.locator(".footprints")).toBeVisible();
   await expect(surveyor).toHaveCSS("background-image", /surveyor\.png/);
   if (!homeOutpost || !homeSurveyor) throw new Error("Home sprites are missing");
   expect(await outpost.boundingBox()).toEqual(homeOutpost);
@@ -102,7 +142,7 @@ test("Populous rotates the globe without moving the population line", async ({ p
   await page.getByRole("button", { name: "Start Game" }).click();
   const half = String(PopulationScale.Maximum / 2);
   await page.getByRole("textbox").fill(half);
-  const level = () => page.locator("canvas + div").evaluate((mask: HTMLElement) => mask.style.bottom);
+  const level = () => page.locator(".population-line").evaluate((mask: HTMLElement) => mask.style.bottom);
   expect(await level()).toBe("50%");
   await expectRotation(globe);
   expect(await level()).toBe("50%");

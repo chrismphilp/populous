@@ -1,3 +1,4 @@
+import { QuizRules, TurnTime } from "@/quiz/rules";
 import { GameButton } from "./shared/GameButton";
 import { IconName, PixelIcon } from "./shared/PixelIcon";
 
@@ -9,7 +10,7 @@ type LandingProps = {
 export function Landing({ pending, onStart }: LandingProps) {
   return (
     <section className="landing contents">
-      <header>
+      <header className="grid justify-items-center">
         <h1
           className="pixel-art aspect-[162/32] w-[min(59svh,66vw,720px)] bg-[url('/art/populous.png')]
             max-w-[calc(100vw-440px)] max-[961px]:max-w-[450px]
@@ -19,12 +20,17 @@ export function Landing({ pending, onStart }: LandingProps) {
           Populous
         </h1>
         <p
-          className="mt-[.48em] flex items-center justify-center gap-[.85em] font-mono font-medium
-            text-[clamp(16px,2.35svh,26px)] leading-[1.25] tracking-[-.035em] [&_svg]:text-accent
-            tall:mt-2.5 tall:text-[clamp(14px,4vw,21px)] phone-landscape:text-[13px]"
+          className="mt-[.65em] flex max-w-[94vw] items-center gap-[.7em] font-mono font-medium
+            text-[clamp(14px,1.85svh,20px)] leading-[1.35] tracking-[-.035em]
+            [&_svg]:shrink-0 [&_svg]:text-accent short:mt-1
+            max-[601px]:text-[clamp(13px,min(3.8vw,2.2svh),16px)]
+            phone-landscape:max-w-[49vw] phone-landscape:text-[12px]"
         >
           <PixelIcon name={IconName.Star} size={14} />
-          The daily population quiz
+          <span>
+            {QuizRules.QuestionsPerDay} population questions, {TurnTime.SecondsPerGuess}s each,{" "}
+            <span className="max-[961px]:block phone-landscape:block">closer answers score more</span>
+          </span>
           <PixelIcon name={IconName.Star} size={14} />
         </p>
       </header>

@@ -2,63 +2,63 @@
   "date": "2026-12-23",
   "questions": [
     {
-      "key": "smartphone-owners-2022",
-      "question": "How many people owned a smartphone at the end of 2022?",
-      "answer": 4300000000,
-      "fact": "About 600 million people got online with a basic feature phone in 2022.",
+      "key": "smartphone-owners-2026",
+      "question": "How many people were projected to own a smartphone in 2026?",
+      "answer": 5120000000,
+      "fact": "That’s 430 million more smartphone owners than the estimate for 2025.",
       "label": "Smartphone owners",
       "topic": "Everyday life",
       "source": {
-        "publisher": "GSMA",
-        "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/external-affairs/wp-content/uploads/2022/11/The-State-of-Mobile-Internet-Connectivity-Report-2023.pdf#page=4"
+        "publisher": "DemandSage",
+        "url": "https://www.demandsage.com/smartphone-users/"
       }
     },
     {
-      "key": "asia-2023",
-      "question": "How many people lived in Asia in 2023?",
-      "answer": 4778000000,
-      "fact": "Pick five people at random in 2023 and you’d expect three of them to live in Asia.",
+      "key": "asia-2026",
+      "question": "How many people lived in Asia in mid-2026?",
+      "answer": 4863327398,
+      "fact": "Nearly three in every five people on Earth lived in Asia.",
       "label": "Asia",
       "topic": "Geography",
       "source": {
-        "publisher": "UN",
-        "url": "https://desapublications.un.org/file/21005/download#page=7"
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-region/"
       }
     },
     {
-      "key": "french-speakers-2022",
-      "question": "How many people could speak French in 2022?",
-      "answer": 321000000,
-      "fact": "In 2022, about four in five French speakers used the language every day.",
+      "key": "french-speakers-2026-report",
+      "question": "How many people speak French, according to the OIF’s 2026 report?",
+      "answer": 396000000,
+      "fact": "About 65% of the world’s French speakers live in Africa.",
       "label": "French speakers",
       "topic": "Culture",
       "source": {
         "publisher": "OIF",
-        "url": "https://observatoireancien.francophonie.org/qui-parle-francais-dans-le-monde/"
+        "url": "https://www.francophonie.org/lancement-du-rapport-la-langue-francaise-dans-le-monde-2026-8426"
       }
     },
     {
-      "key": "hunger-2023",
-      "question": "How many people faced hunger in 2023?",
-      "answer": 733000000,
-      "fact": "Hunger affected one in eleven people worldwide in 2023 and one in five in Africa.",
-      "label": "Hunger",
-      "topic": "Resources",
+      "key": "airline-boardings-2026",
+      "question": "How many airline boardings were forecast worldwide for 2026?",
+      "answer": 5002000000,
+      "fact": "A return trip with one connecting flight each way counts as four boardings.",
+      "label": "Airline boardings",
+      "topic": "Travel",
       "source": {
-        "publisher": "FAO",
-        "url": "https://www.fao.org/americas/news/news-detail/sofi-2024/en"
+        "publisher": "IATA",
+        "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026/#page=39"
       }
     },
     {
-      "key": "children-out-of-school-2024",
-      "question": "How many children and young people were out of school in 2024?",
-      "answer": 273000000,
-      "fact": "To meet the 2030 goal, schools need to welcome one more child every two seconds.",
-      "label": "Children out of school",
-      "topic": "Demographics",
+      "key": "uk-trees-2025",
+      "question": "Roughly how many trees were there in the UK in 2025?",
+      "answer": 3500000000,
+      "fact": "Counting tiny saplings too could bring the UK total to 5 billion trees.",
+      "label": "UK trees",
+      "topic": "Nature",
       "source": {
-        "publisher": "UNESCO",
-        "url": "https://www.unesco.org/reports/gem-report/en/2026"
+        "publisher": "Woodlands.co.uk",
+        "url": "https://www.woodlands.co.uk/blog/flora-and-fauna/how-many-trees-are-there-in-the-uk/"
       }
     }
   ]

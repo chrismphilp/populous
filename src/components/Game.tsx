@@ -35,11 +35,7 @@ export function Game({ day }: GameProps) {
   }
 
   return (
-    <main
-      className="game relative isolate grid min-h-svh place-items-center
-        [--panel-max:740px] data-[phase=summary]:[--panel-max:640px]"
-      data-phase={state.phase}
-    >
+    <main className="game relative isolate grid grid-rows-1 place-items-center" data-phase={state.phase}>
       <Sky />
       <Toolbar day={state.day} muted={muted} toggleSound={toggleSound} />
       {state.phase !== GamePhase.Summary && (
@@ -57,6 +53,7 @@ export function Game({ day }: GameProps) {
       )}
       {state.phase === GamePhase.Summary && (
         <Summary
+          day={state.day}
           results={state.results}
           pending={pending}
           onReplay={requestQuiz}

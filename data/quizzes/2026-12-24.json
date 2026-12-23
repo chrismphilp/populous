@@ -2,63 +2,63 @@
   "date": "2026-12-24",
   "questions": [
     {
-      "key": "rural-communities-2018",
-      "question": "How many people lived in rural areas in 2018?",
-      "answer": 3400000000,
-      "fact": "Nearly nine in ten rural residents worldwide lived in Asia or Africa in 2018.",
-      "label": "Rural communities",
+      "key": "rural-2026",
+      "question": "How many people lived in rural areas worldwide in 2026?",
+      "answer": 1615794845,
+      "fact": "The UN counted more than twice as many people in cities as in rural areas.",
+      "label": "Rural areas",
       "topic": "Geography",
       "source": {
-        "publisher": "UN",
-        "url": "https://population.un.org/wup/assets/WUP2018-Highlights.pdf#page=11"
+        "publisher": "UN · Table F01",
+        "url": "https://population.un.org/wup/downloads"
       }
     },
     {
-      "key": "world-cup-viewers-2018",
-      "question": "How many people watched any of the 2018 FIFA World Cup?",
-      "answer": 3572000000,
-      "fact": "The average match at the 2018 World Cup drew 191 million live viewers.",
-      "label": "World Cup viewers",
+      "key": "club-world-cup-2025",
+      "question": "How many fans followed the 2025 FIFA Club World Cup?",
+      "answer": 2700000000,
+      "fact": "Almost 2.5 million people made it to a match in person.",
+      "label": "Club World Cup",
       "topic": "Culture",
       "source": {
         "publisher": "FIFA",
-        "url": "https://inside.fifa.com/tournaments/mens/worldcup/2018russia/media-releases/more-than-half-the-world-watched-record-breaking-2018-world-cup"
+        "url": "https://inside.fifa.com/organisation/media-releases/club-world-cup-2025-achieves-global-success-with-2-7-billion-audience"
       }
     },
     {
-      "key": "electricity-2023",
-      "question": "How many people lived without electricity in 2023?",
-      "answer": 666000000,
-      "fact": "Nearly seven in eight people without electricity in 2023 lived in sub-Saharan Africa.",
-      "label": "Electricity",
+      "key": "electricity-access-2025",
+      "question": "How many people lived without electricity in 2025?",
+      "answer": 720000000,
+      "fact": "About nine in ten of them lived in sub-Saharan Africa.",
+      "label": "No electricity",
       "topic": "Resources",
       "source": {
-        "publisher": "World Bank",
-        "url": "https://data360.worldbank.org/en/atlas/electricity-access/"
+        "publisher": "IEA",
+        "url": "https://www.iea.org/reports/world-energy-outlook-2026/executive-summary"
       }
     },
     {
-      "key": "children-2024",
-      "question": "How many people were under 18 in 2024?",
-      "answer": 2300000000,
-      "fact": "UNICEF expects roughly as many children in the 2050s as there were in 2024.",
-      "label": "Children",
+      "key": "under-18-2026",
+      "question": "How many people worldwide were under 18 in 2026?",
+      "answer": 2400000000,
+      "fact": "Around 642 million children had yet to turn five.",
+      "label": "Under 18s",
       "topic": "Demographics",
       "source": {
-        "publisher": "UNICEF",
-        "url": "https://digitallibrary.un.org/record/4068184/files/SOWC-2024-full-report-EN.pdf#page=12"
+        "publisher": "World Population Pyramid",
+        "url": "https://worldpopulationpyramid.com/world/population-by-age/"
       }
     },
     {
-      "key": "internet-users-2024",
-      "question": "How many people used the internet in 2024?",
-      "answer": 5500000000,
-      "fact": "In 2024, 83% of city dwellers used the internet, compared with 48% of rural residents.",
+      "key": "internet-users-2026",
+      "question": "How many people used the internet in 2026?",
+      "answer": 6300000000,
+      "fact": "More than three quarters of the world was online, with 2 billion still offline.",
       "label": "Internet users",
       "topic": "Everyday life",
       "source": {
         "publisher": "ITU",
-        "url": "https://www.itu.int/en/mediacentre/Pages/PR-2024-11-27-facts-and-figures.aspx"
+        "url": "https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx"
       }
     }
   ]

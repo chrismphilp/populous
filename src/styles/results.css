@@ -7,6 +7,17 @@
 
   .answer-scale span { @apply absolute top-1/2 w-3 -translate-1/2 ring-2 ring-ink; }
 
+  .summary-actions {
+    @apply mx-auto grid w-[min(89vw,560px)] grid-cols-2 gap-[clamp(16px,4vw,24px)];
+    @apply phone-landscape:w-full phone-landscape:grid-cols-1 phone-landscape:self-end;
+  }
+  .summary-actions .game-button {
+    @apply text-[clamp(20px,6.3vw,38px)] phone-landscape:text-[25px];
+  }
+  .summary-actions .game-button span {
+    @apply min-w-0 gap-[.28em] px-1;
+  }
+
   .results {
     @apply small-results:text-[clamp(11px,3.4vw,14px)] phone-landscape:text-[clamp(11px,1.5vw,14px)];
   }

@@ -1,6 +1,6 @@
 # Populous
 
-A daily population quiz built with Next.js, TypeScript and Tailwind CSS. Guess five population counts by filling a pixel globe. Each answer includes a related fact and a link to the source.
+A daily population quiz built with Next.js, TypeScript and Tailwind CSS. Estimate five counts about our world by filling a pixel globe. Each answer includes a related fact and a link to the source.
 
 ## Run locally
 
@@ -20,6 +20,7 @@ Open [localhost:3000](http://localhost:3000).
 - Each guess gets 30 seconds. Lock it in early or let the timer submit your current guess. Leaving the controls untouched until time runs out, clearing the entry or exceeding the limit earns zero. You can deliberately submit a guess of zero.
 - The slider moves in steps of 10 million. Tap a label to jump to a marked value, or type an exact number below the slider. Commas appear as you type. The globe fills by height.
 - The first four rounds wait for you to read the answer and fact before you continue. The fifth answer opens the results immediately, with its fact below the scores.
+- Share Results copies the quiz date, five squares in round order and the total score. Guesses and answers stay private. A green square means at least 900 points, yellow at least 700, orange at least 400 and red fewer than 400. White means no valid guess. If the browser blocks clipboard access, players can copy the selected text manually.
 - The scale uses the [UN's 2026 world population projection](https://population.un.org/dataportal/data/indicators/49/locations/900/start/2026/end/2026/table) of 8,300,678,396, rounded to 8.3 billion. This baseline stays fixed. Each question uses the figure for its stated year from the linked publication.
 - The globe turns once every 64 seconds. It samples the full-resolution map one row at a time and blends adjacent columns as it rotates. The lighting and fill line stay still. Reduced motion pauses the globe, flag and chimney smoke.
 - Each question is worth up to 1,000 points. The game divides the absolute error by the full population scale, subtracts that fraction from one and raises the result to the fourth power. It multiplies by 1,000 and rounds to the nearest point.
@@ -28,20 +29,22 @@ Open [localhost:3000](http://localhost:3000).
 ## Schedule a quiz
 
 1. Copy [an existing daily file](data/quizzes/2026-12-23.json) to `data/quizzes/YYYY-MM-DD.json`. Set its `date` to the same UTC date.
-2. Put five entries in `questions` in the desired order. Use each [topic](src/quiz/questions.ts) once.
+2. Put five entries in `questions` in the desired order. Choose five different [topics](src/quiz/questions.ts).
 3. Run `npm test` to check the files before deploying.
 
 | Field | Meaning |
 | --- | --- |
 | `key` | Stable question identifier, unique within the day |
 | `question` | Full text shown to the player, including the year |
-| `answer` | Whole number of people from 0 to 8,300,000,000, stored as a JSON number |
+| `answer` | Whole count in the question’s units, from 0 to 8,300,000,000, stored as a JSON number |
 | `fact` | Short, self-contained fact supported by the linked source, shown after the answer |
 | `label` | Short name for the results table |
-| `topic` | Everyday life, Geography, Culture, Resources or Demographics |
+| `topic` | Everyday life, Geography, Culture, Resources, Demographics, Travel or Nature |
 | `source` | Object with a publisher name in `publisher` and an HTTPS link in `url` |
 
-An exact date takes priority. For unscheduled dates, the server uses the same weekday from 20–26 December 2026 and rotates the starting topic daily. Keep those seven files as the weekly fallback. An invalid file raises a validation error so a publishing mistake stays visible.
+The first quiz is on 23 December 2026. Earlier dates have no quiz. An exact date takes priority. For unscheduled days after 29 December, the server uses the matching weekday from 23–29 December and rotates the question order. These seven files form the weekly fallback. An invalid file raises a validation error so a publishing mistake stays visible.
+
+The seven bundled quizzes use 2025 and 2026 figures. Check the year that a source measures and distinguish estimates from recorded counts. For example, the 2026 OIF report estimates French speakers using 2025 data, and IATA counts a passenger once per flight segment. For rural and city populations, use the WORLD row in the Rural and Cities sheets of UN table F01 and multiply the figures in thousands by 1,000.
 
 ## Changing the data source
 
@@ -60,6 +63,7 @@ Implement `findByDate(day)` on the server. Select the row for the requested date
 | Timing, range and scoring | [rules.ts](src/quiz/rules.ts) and [useRoundTimer.ts](src/quiz/useRoundTimer.ts) |
 | Sound cues and playback | [sounds.ts](src/quiz/sounds.ts) and [useSound.ts](src/quiz/useSound.ts) |
 | Interaction and feedback | [play](src/components/play/) |
+| Result sharing | [share.ts](src/quiz/share.ts), [useCopyResults.ts](src/quiz/useCopyResults.ts) and [ShareResults.tsx](src/components/ShareResults.tsx) |
 | Globe projection and rotation | [projection.ts](src/components/scene/projection.ts) and [useGlobeRotation.ts](src/components/scene/useGlobeRotation.ts) |
 | Shared globe and screen layout | [Scene.tsx](src/components/scene/Scene.tsx) and [layout.css](src/styles/layout.css) |
 | Tailwind theme and responsive styles | [globals.css](src/app/globals.css) and [styles](src/styles/) |

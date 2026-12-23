@@ -1,9 +1,9 @@
 @layer components {
-  /* Keep a full 185px sprite on each side when controls share the snowfield. */
-  .game { --panel-width: min(var(--panel-max), 100vw - 370px); }
-
-  @variant small-scene {
-    .game { --panel-width: min(var(--panel-max), 92vw); }
+  /* Keep the snowline and both 185px sprites fixed across every game phase. */
+  .game {
+    --panel-width: min(740px, 100vw - 370px);
+    @apply h-svh min-h-[552px] phone-landscape:min-h-[320px];
+    @variant small-scene { --panel-width: min(740px, 92vw); }
   }
 
   /* Reserve the same sky on the title, guess and answer screens. Only the
@@ -12,7 +12,7 @@
     --heading: clamp(168px, 25svh, 286px);
     --controls: min(max(176px + 14svh, 35svh), 410px);
     grid-template-rows: var(--heading) minmax(0, 1fr) var(--controls);
-    @apply h-[min(100svh,1180px)] min-h-[552px];
+    @apply h-full max-h-[1180px];
   }
 
   .scene {
@@ -24,6 +24,11 @@
 
   .landing header { @apply row-start-1 self-end pb-[min(3svh,36px)] text-center; }
   .landing .game-button { @apply row-start-3 small-scene:translate-y-[5svh]; }
+
+  /* Leave a clear path through the snow on narrow phones. */
+  @media (max-width: 360px) {
+    .landing .game-button { @apply translate-y-[7.5svh]; }
+  }
 
   .round-heading {
     @apply row-start-1 grid-rows-[auto_18px] self-end gap-[clamp(10px,1.6svh,18px)] pb-[min(2svh,24px)];
@@ -57,7 +62,7 @@
 
   @variant phone-landscape {
     .stage {
-      @apply min-h-[320px] grid-cols-[34%_1fr_65px] grid-rows-[min(32svh,120px)_1fr_1fr];
+      @apply grid-cols-[34%_1fr_65px] grid-rows-[min(32svh,120px)_1fr_1fr];
     }
     .scene {
       @apply row-span-2 row-start-2 h-[calc(100%-12svh)] self-start justify-items-start;
@@ -74,14 +79,15 @@
   }
 
   .summary {
+    @apply max-h-full w-full overflow-y-auto;
     @apply pt-[86px] pb-[26px] low-results:pt-[68px] low-results:pb-2.5;
-    @apply phone-landscape:grid phone-landscape:w-[min(94vw,900px)] phone-landscape:grid-cols-[1fr_auto];
+    @apply phone-landscape:grid phone-landscape:w-[min(97vw,916px)] phone-landscape:px-2;
+    @apply phone-landscape:grid-cols-[1fr_172px];
     @apply phone-landscape:items-center phone-landscape:gap-x-5 phone-landscape:pt-[60px];
   }
-  .summary .game-button { @apply phone-landscape:self-end; }
 
   .summary-panel {
-    @apply mb-8 w-(--panel-width) p-8;
+    @apply mx-auto mb-8 w-(--panel-width) p-8;
     @apply small-results:mb-[22px] small-results:px-3 small-results:py-5;
     @apply low-results:mb-4 low-results:py-3.5 tiny:py-3;
     @apply phone-landscape:row-span-2 phone-landscape:mb-0 phone-landscape:w-full;

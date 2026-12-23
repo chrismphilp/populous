@@ -7,6 +7,8 @@ export enum IconName {
   Mute = "mute",
   Help = "help",
   Play = "play",
+  Copy = "copy",
+  Check = "check",
   Arrow = "arrow",
   Pencil = "pencil",
   Star = "star",
@@ -46,6 +48,10 @@ const icons: Readonly<Record<IconName, ReactElement>> = {
     <path d="M5 1h6v1h2v5h-2v1H9v2H6V7h2V6h2V3H6v2H3V2h2zm1 11h3v3H6z" />
   ),
   [IconName.Play]: <path d="M3 1h2v1h2v2h2v1h2v1h2v1h2v2h-2v1h-2v1H9v1H7v2H5v1H3z" />,
+  [IconName.Copy]: (
+    <path fillRule="evenodd" d="M1 0h10v2H3v9H1zM5 4h10v12H5zm2 2v8h6V6z" />
+  ),
+  [IconName.Check]: <path d="M0 7h3v2h2v2h1V9h2V7h2V5h2V3h4v3h-2v2h-2v2h-2v2H8v2H4v-2H2v-2H0z" />,
   [IconName.Arrow]: <path d="M8 2h2v2h2v2h2v1h2v2h-2v1h-2v2h-2v2H8v-3h2V9H0V7h10V5H8z" />,
   [IconName.Pencil]: (
     <path d="M11 1h2v1h1v1h1v2h-1v1h-1V5h-1V4h-1V3h-1V2h1zM9 4h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H1v-5h1V9h1V8h1V7h1V6h1V5h1V4h1zm-6 7v2h2v-1H4v-1z" fillRule="evenodd" />

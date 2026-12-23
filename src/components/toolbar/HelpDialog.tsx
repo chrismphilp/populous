@@ -38,7 +38,7 @@ export function HelpDialog({ ref }: HelpDialogProps) {
           className="mt-5 mb-6 list-decimal pl-[1.25em] [&_li]:my-3.5 [&_li]:pl-[.4em]
             marker:font-pixel marker:text-[25px] marker:text-ochre"
         >
-          <li>Guess the worldwide count for the year in each question.</li>
+          <li>Estimate the number asked for in each question.</li>
           <li>{`Drag in steps of ${step}, or tap the number to enter an exact count.`}</li>
           <li>
             You have {TurnTime.SecondsPerGuess} seconds. When time runs out, your current
@@ -47,7 +47,7 @@ export function HelpDialog({ ref }: HelpDialogProps) {
           <li>Each answer reveals a fact. The closer you get, the more you earn, up to {points} points.</li>
         </ol>
         <p className="text-sm leading-normal text-muted">
-          A full globe represents {limit} people, the rounded{" "}
+          The scale goes up to {limit}, based on the rounded{" "}
           <a className="underline" href={worldPopulationUrl} target="_blank" rel="noreferrer">
             UN world population projection for 2026
           </a>

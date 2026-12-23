@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readdir } from "node:fs/promises";
 import test from "node:test";
 import { utcDay } from "../src/quiz/daily";
-import { dailyQuizSchema, Topic } from "../src/quiz/questions";
-import { PopulationScale } from "../src/quiz/rules";
+import { dailyQuizSchema } from "../src/quiz/questions";
+import { PopulationScale, QuizRules } from "../src/quiz/rules";
 import { jsonQuizRepository } from "../src/quiz/server/jsonQuizRepository";
 import { loadDailyQuiz } from "../src/quiz/server/loadDailyQuiz";
 
@@ -24,15 +24,30 @@ test("each JSON file matches its UTC date and includes five distinct questions",
   }
 });
 
-test("each weekly cycle has all 35 questions, including across the year boundary", async () => {
+test("the first quiz is on 23 December and earlier dates cannot borrow future answers", async () => {
+  for (const day of ["2026-12-20", "2026-12-21", "2026-12-22"] as const) {
+    assert.equal(await jsonQuizRepository.findByDate(day), null);
+    await assert.rejects(loadDailyQuiz(day, jsonQuizRepository), /No quiz/);
+  }
+  assert.deepEqual((await loadDailyQuiz(date, jsonQuizRepository)).questions, example.questions);
+});
+
+test("the first seven quizzes repeat on their weekdays across the year boundary", async () => {
   const seen = new Set<string>();
   for (let offset = 0; offset < 7; offset++) {
-    const day = utcDay(new Date(Date.UTC(2026, 11, 29 + offset)));
+    const originalDay = utcDay(new Date(Date.UTC(2026, 11, 23 + offset)));
+    const original = await jsonQuizRepository.findByDate(originalDay);
+    assert.ok(original, originalDay);
+    const day = utcDay(new Date(Date.UTC(2026, 11, 30 + offset)));
     const quiz = await loadDailyQuiz(day, jsonQuizRepository);
     assert.equal(quiz.day, day);
-    assert.deepEqual(quiz, await loadDailyQuiz(day, jsonQuizRepository));
-    assert.deepEqual(new Set(quiz.questions.map((q) => q.topic)), new Set(Object.values(Topic)));
-    for (const { key } of quiz.questions) {
+    assert.deepEqual(quiz.questions, [
+      ...original.questions.slice(2),
+      ...original.questions.slice(0, 2),
+    ]);
+    assert.equal(new Set(quiz.questions.map((q) => q.topic)).size, QuizRules.QuestionsPerDay);
+    for (const { key, question } of quiz.questions) {
+      assert.match(question, /\b202[56]\b/, key);
       assert.ok(!seen.has(key), key);
       seen.add(key);
     }
@@ -72,6 +87,8 @@ test("invalid and missing records do not silently start a different quiz", async
     { fact: undefined },
     { fact: "  " },
     { key: questions[1].key },
+    { topic: questions[1].topic },
+    { topic: "Unknown" },
     { answer: -1 },
     { answer: 2.5 },
     { answer: PopulationScale.Maximum + 1 },

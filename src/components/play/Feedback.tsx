@@ -30,7 +30,10 @@ export function Feedback({ result }: FeedbackProps) {
           </strong>
         </p>
         <p>
-          Answer<strong className="text-teal">{formatCompact(question.answer)}</strong>
+          Answer
+          <strong className="text-teal" title={formatNumber(question.answer)}>
+            {formatCompact(question.answer)}
+          </strong>
         </p>
         <p>
           Points<strong className="text-ink">+{formatNumber(points)}</strong>
@@ -46,15 +49,17 @@ export function Feedback({ result }: FeedbackProps) {
         )}
         <span className="h-[26px] bg-teal" style={{ left: `${populationPercent(question.answer)}%` }} />
       </div>
-      <div className="flex justify-between px-[7px]">
-        <span>{describeDifference(guess, question.answer)}</span>
+      <div className="flex justify-between gap-2 px-[7px]">
+        <span className="shrink-0">{describeDifference(guess, question.answer)}</span>
         <a
-          className="underline underline-offset-[.2em] hover:text-teal"
+          className="flex min-w-0 gap-1 hover:text-teal"
           href={question.source.url}
+          title={question.source.publisher}
           target="_blank"
           rel="noreferrer"
         >
-          {question.source.publisher} ↗
+          <span className="truncate underline underline-offset-[.2em]">{question.source.publisher}</span>
+          ↗
         </a>
       </div>
       <div className="mt-1.5 border-t-2 border-line pt-1">

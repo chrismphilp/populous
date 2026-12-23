@@ -54,8 +54,8 @@ export function PopulationSlider({ value, onEdit }: PopulationSliderProps) {
         max={PopulationScale.Maximum}
         step={PopulationScale.Step}
         value={value}
-        aria-label="Population"
-        aria-valuetext={`${formatNumber(value)} people`}
+        aria-label="Your estimate"
+        aria-valuetext={formatNumber(value)}
         onChange={(event) => onEdit(event.target.value)}
       />
     </div>

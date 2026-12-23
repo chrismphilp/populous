@@ -3,6 +3,10 @@
     --ground: 27%;
     --side: calc((100vw - var(--panel-width)) / 2);
     --outpost-width: min(var(--side), 42svh);
+    /* The midpoint between the pole and the snowman's twig is column 99. */
+    --outpost-left: calc(var(--side) / 2 - var(--outpost-width) * 99 / 185);
+    --outpost-bottom: calc(var(--ground) - var(--outpost-width) * .2);
+    --boots-x: 152;
     --surveyor-width: min(var(--side) * .78, 28svh);
     background: linear-gradient(
       to top, #ebf1e6 var(--ground), #cedfd4 var(--ground),
@@ -35,13 +39,19 @@
 
   .outpost {
     @apply aspect-[185/102] w-(--outpost-width);
-    /* The pole and snowman's outer twig sit at columns 17 and 181. */
-    left: calc(var(--side) / 2 - var(--outpost-width) * 99 / 185);
-    bottom: calc(var(--ground) - var(--outpost-width) * .2);
+    left: var(--outpost-left);
+    bottom: var(--outpost-bottom);
     /* Both layers use the same 185 × 102 grid so the hat sits on the parka hood. */
     background:
       url(/art/snowman-and-hat.png) center / contain no-repeat,
       url(/art/outpost.png) center / contain no-repeat;
+  }
+
+  /* The top-right corner meets the boots, 11 pixels above the sprite's base. */
+  .footprints {
+    --bend: .1;
+    width: calc(var(--outpost-left) + var(--outpost-width) * var(--boots-x) / 185);
+    height: calc(var(--outpost-bottom) + var(--outpost-width) * 11 / 185);
   }
 
   /* Attach the ten-frame flag strip to the pole on the 185 × 102 outpost. */
@@ -84,12 +94,20 @@
 
   @variant small-scene {
     .sky { --side: min(47vw, 29svh, max(185px, 36vw)); }
-    main:not([data-phase="landing"]) :is(.outpost, .surveyor) { @apply hidden; }
+    /* Curve around the left edge of the Start Game button. */
+    .footprints { --bend: -.225; }
+    main:not([data-phase="landing"]) :is(.outpost, .footprints, .surveyor) { @apply hidden; }
   }
 
   @variant phone-landscape {
-    .sky { --side: 39svh; }
-    .outpost { left: 34vw; }
+    /* The globe is on the left in this layout. Face the pair towards it. */
+    .sky {
+      --side: 39svh;
+      --outpost-left: 34vw;
+      --boots-x: 33;
+    }
+    .outpost { @apply -scale-x-100; }
+    .footprints { --bend: 0; }
   }
 
   .globe {
