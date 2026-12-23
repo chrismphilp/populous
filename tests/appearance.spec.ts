@@ -118,8 +118,11 @@ test("help stays on the home screen and scores only change the meter", async ({ 
   await page.goto("/");
   const help = page.getByRole("button", { name: "How to play" });
   const canvas = page.locator(".scene canvas");
+  const lights = page.locator(".city-lights path");
   await expect(help).toBeVisible();
   await page.getByRole("button", { name: "Dark mode" }).click();
+  await expect(lights).toBeVisible();
+  const initialLights = await lights.getAttribute("d");
   await expect(canvas).toHaveCount(1);
   await page.getByRole("button", { name: "Start Game" }).click();
   for (const [index, question] of quiz.questions.entries()) {
@@ -129,6 +132,7 @@ test("help stays on the home screen and scores only change the meter", async ({ 
     await expect(page.locator(".toolbar-button")).toHaveCount(2);
     await page.getByRole("button", { name: "Lock In" }).click();
     await expect(page.getByRole("meter")).toHaveAttribute("aria-valuenow", String(maximumScore(index + 1)));
+    expect(await lights.getAttribute("d")).toBe(initialLights);
     await expect(canvas).toHaveCount(1);
     await expect(help).toHaveCount(0);
   }

@@ -30,8 +30,10 @@
   .smoke, .outpost::before { @apply z-1; }
   .outpost::before { filter: saturate(.8) brightness(.85); }
   .smoke, .footprints { filter: url(#twilight); }
+  .surveyor-beacon { animation: beacon 2.8s steps(3) infinite; }
 
   .globe-surface { filter: url(#moonlight); }
+  .city-lights { mask-image: radial-gradient(circle closest-side, #000 68%, transparent 98%); }
   .globe::after { filter: hue-rotate(30deg) brightness(.9); }
   .population-line { background: #061128a8; }
 
@@ -66,4 +68,9 @@
     background: #2b4267;
     box-shadow: inset 0 0 0 2px #7797b6, 0 3px #101a39a8;
   }
+}
+
+@keyframes beacon {
+  0%, 9%, 100% { opacity: 1; }
+  15%, 94% { opacity: .12; }
 }

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { cityLightPath } from "../src/components/scene/cityLightPath";
 import { createProjection, Earth } from "../src/components/scene/projection";
 
 // A red ramp across longitudes and alternating green stripes across latitudes.
@@ -43,4 +44,16 @@ test("the globe samples both sides of the seam and loops without a jump", () => 
   assert.ok(seam[center] > 0 && seam[center] < 252);
   assert.deepEqual(render(width), render(0));
   assert.deepEqual(render(width - 0.125), render(-0.125));
+});
+
+test("the city lights follow the globe through a full turn and hide the far side", () => {
+  const london = "M82 34h1v1h-1z";
+  const honolulu = "M110 72h1v1h-1z";
+  const atlantic = cityLightPath(0);
+  const pacific = cityLightPath(0.5);
+  assert.ok(atlantic.includes(london));
+  assert.ok(!atlantic.includes(honolulu));
+  assert.ok(!pacific.includes(london));
+  assert.ok(pacific.includes(honolulu));
+  assert.equal(cityLightPath(1), atlantic);
 });

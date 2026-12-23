@@ -82,6 +82,51 @@ test("the flag and chimney smoke respect reduced motion on the home screen", asy
   await expect.poll(animations).toEqual(["flutter", "rise", "rise", "rise"]);
 });
 
+test("city lights follow the rotating map only at night and pause with it", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  const lights = page.locator(".city-lights");
+  const positions = () => lights.locator("path").getAttribute("d");
+  await expect(lights).toBeHidden();
+  await toggle.click();
+  await expect(lights).toBeVisible();
+  const initial = await positions();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(positions).not.toBe(initial);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(async () => {
+    const before = await positions();
+    await page.clock.fastForward(1_000);
+    return (await positions()) === before;
+  }).toBe(true);
+  const paused = await positions();
+  await toggle.click();
+  await expect(lights).toBeHidden();
+  await toggle.click();
+  expect(await positions()).toBe(paused);
+});
+
+test("only the pole light blinks at night and reduced motion keeps it steady", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  const beacon = page.locator(".surveyor-beacon");
+  await expect(beacon).toBeHidden();
+  await toggle.click();
+  await expect(beacon).toBeVisible();
+  await expect(beacon).toHaveCSS("animation-name", "none");
+  await expect(beacon).toHaveCSS("opacity", "1");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(beacon).toHaveCSS("animation-name", "beacon");
+  const movingParts = await page.locator(".surveyor").evaluate((robot) =>
+    robot.getAnimations({ subtree: true }).map((a) => (a as CSSAnimation).animationName)
+  );
+  expect(movingParts).toEqual(["beacon"]);
+  await toggle.click();
+  await expect(beacon).toBeHidden();
+  await expect(beacon).toHaveCSS("animation-name", "none");
+});
+
 test("the footprints lead from the lower left to the boots as the scene resizes", async ({ page }) => {
   await page.goto("/");
   const trail = page.locator(".footprints");

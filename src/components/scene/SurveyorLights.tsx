@@ -20,8 +20,12 @@ export function SurveyorLights() {
       <path fill="#182d52" d="M34 24h10v4H34z" />
       <path fill="#ffb543" d="M35 25h4v2h-4zm5 0h3v2h-3zM30 26h3v2h-3zM35 30h2v2h-2z" />
       <path fill="#fff7bb" d="M35 25h4v1h-4zm5 0h3v1h-3zM30 26h2v2h-2zM35 30h2v1h-2z" />
-      <path fill="#ff665b" d="M52 5h2v2h-2zM50 29h2v1h-2z" />
-      <path fill="#ffb75d" opacity=".37" d="M51 4h4v4h-4z" />
+      <path fill="#ff665b" d="M50 29h2v1h-2z" />
+      <g className="surveyor-beacon">
+        <path fill="#ff8054" opacity=".24" d="M51 4h4v4h-4z" />
+        <path fill="#ff665b" d="M52 5h2v2h-2z" />
+        <path fill="#ffe39a" d="M52 5h2v1h-2z" />
+      </g>
     </svg>
   );
 }
