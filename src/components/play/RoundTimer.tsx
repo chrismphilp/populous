@@ -2,10 +2,10 @@ import { TurnTime } from "@/quiz/rules";
 import { useRoundTimer } from "@/quiz/useCountdown";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 
-type RoundTimerProps = { onExpire: () => void };
+type RoundTimerProps = { deadline: number; onExpire: () => void };
 
-export function RoundTimer({ onExpire }: RoundTimerProps) {
-  const seconds = useRoundTimer(onExpire);
+export function RoundTimer({ deadline, onExpire }: RoundTimerProps) {
+  const seconds = useRoundTimer(deadline, onExpire);
   const fraction = seconds / TurnTime.SecondsPerGuess;
 
   return (

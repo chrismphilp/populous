@@ -17,12 +17,12 @@ async function expectRotation(globe: Locator) {
 test("the home screen shows the winter outpost, waving flag and surveyor", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".landing p")).toHaveText(
-    "5 population questions, 30s each, closer answers score more",
+    "5 questions, 30s each, closer answers score more",
   );
   await expect(page.locator(".globe canvas")).toBeVisible();
   await expect(page.locator(".outpost")).toBeVisible();
   await expect(page.locator(".surveyor")).toBeVisible();
-  await expect(page.getByText(/5 questions|5,000 points/)).toHaveCount(0);
+  await expect(page.getByText(/^5 questions$|5,000 points/)).toHaveCount(0);
   const resources = await page.evaluate(() =>
     performance.getEntriesByType("resource").map((resource) => new URL(resource.name).pathname)
   );

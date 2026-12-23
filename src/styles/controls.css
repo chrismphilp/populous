@@ -6,7 +6,7 @@
     @apply absolute inset-0;
     background: repeating-linear-gradient(
       transparent 0 calc(var(--segment-height) - 3px),
-      #264f59 calc(var(--segment-height) - 3px) var(--segment-height)
+      var(--segment-color, #264f59) calc(var(--segment-height) - 3px) var(--segment-height)
     );
   }
 

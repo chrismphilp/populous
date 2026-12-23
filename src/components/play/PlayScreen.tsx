@@ -32,7 +32,10 @@ export function PlayScreen({ state, onEdit, onContinue }: PlayScreenProps) {
       <div className="round-heading grid justify-items-center">
         <QuestionBanner number={index + 1} count={questions.length} prompt={questions[index].question} />
         {!result && (
-          <RoundTimer onExpire={() => onContinue({ ...control, action: ActionType.Timeout })} />
+          <RoundTimer
+            deadline={state.deadline}
+            onExpire={() => onContinue({ ...control, action: ActionType.Timeout })}
+          />
         )}
       </div>
       <form className="round-controls flex flex-col items-center" onSubmit={submit}>

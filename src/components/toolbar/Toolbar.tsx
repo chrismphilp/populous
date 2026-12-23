@@ -1,36 +1,59 @@
 import { useRef } from "react";
 import type { QuizDay } from "@/quiz/daily";
 import { formatDay } from "@/quiz/format";
+import type { DailyScore } from "@/quiz/history";
 import { IconName, PixelIcon } from "../shared/PixelIcon";
 import { HelpDialog } from "./HelpDialog";
+import { StatisticsDialog } from "./StatisticsDialog";
+import { ThemeButtons, type ThemeControls } from "./ThemeButtons";
 
 type ToolbarProps = {
   day: QuizDay;
   muted: boolean;
   toggleSound: () => void;
+  scores: readonly DailyScore[];
+  available: boolean;
+  showStats: boolean;
+  appearance: ThemeControls;
 };
 
-export function Toolbar({ day, muted, toggleSound }: ToolbarProps) {
+export function Toolbar({
+  day, muted, toggleSound, scores, available, showStats, appearance,
+}: ToolbarProps) {
   const help = useRef<HTMLDialogElement>(null);
+  const stats = useRef<HTMLDialogElement>(null);
   let speaker = IconName.Sound;
   if (muted) speaker = IconName.Mute;
 
   return (
     <header
-      className="pointer-events-none absolute inset-x-[clamp(18px,3.2vw,64px)]
-        top-[clamp(18px,3.7svh,42px)] z-2 flex items-center justify-between small-toolbar:top-4
-        shallow:inset-x-[13px]"
+      className="toolbar pointer-events-none absolute inset-x-[clamp(18px,3.2vw,64px)]
+        top-[clamp(18px,3.7svh,42px)] z-2 flex items-center justify-between small-toolbar:top-4 max-[961px]:top-4
+        shallow:inset-x-[13px] max-[396px]:inset-x-[13px]"
     >
       <time
         dateTime={day}
         className="pointer-events-auto flex items-center gap-3 font-mono text-[clamp(15px,1.8svh,20px)]
           leading-none font-medium tracking-[-.03em] text-[#173c4c] small-toolbar:gap-2
-          small-toolbar:text-sm small-toolbar:leading-none shallow:text-[13px]"
+          small-toolbar:text-[clamp(12px,3.6vw,14px)] small-toolbar:leading-none shallow:text-[13px]
+          whitespace-nowrap max-[396px]:[&_svg]:hidden"
       >
         <PixelIcon name={IconName.Calendar} size={23} />
         {formatDay(day)}
       </time>
-      <div className="pointer-events-auto flex items-center gap-3 small-toolbar:gap-2">
+      <div className="pointer-events-auto flex items-center gap-3 max-[1381px]:gap-2
+        max-[396px]:gap-1 phone-landscape:gap-[3px]">
+        {showStats && (
+          <button
+            className="toolbar-button"
+            onClick={() => stats.current?.showModal()}
+            aria-label="Statistics"
+            title="Streaks and past scores"
+            aria-haspopup="dialog"
+          >
+            <PixelIcon name={IconName.Statistics} />
+          </button>
+        )}
         <button
           className="toolbar-button"
           onClick={toggleSound}
@@ -39,6 +62,7 @@ export function Toolbar({ day, muted, toggleSound }: ToolbarProps) {
         >
           <PixelIcon name={speaker} />
         </button>
+        <ThemeButtons {...appearance} />
         <button
           className="toolbar-button"
           aria-label="How to play"
@@ -48,6 +72,7 @@ export function Toolbar({ day, muted, toggleSound }: ToolbarProps) {
         </button>
       </div>
       <HelpDialog ref={help} />
+      {showStats && <StatisticsDialog ref={stats} day={day} scores={scores} available={available} />}
     </header>
   );
 }

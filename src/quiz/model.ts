@@ -19,9 +19,10 @@ export enum ActionType {
 }
 
 export type GameAction =
-  | { type: ActionType.Start; quiz: DailyQuiz }
+  | { type: ActionType.Start; quiz: DailyQuiz; now: number }
   | { type: ActionType.Edit; value: string }
-  | { type: ActionType.Submit | ActionType.Timeout | ActionType.Next | ActionType.ViewResults }
+  | { type: ActionType.Next; now: number }
+  | { type: ActionType.Submit | ActionType.Timeout | ActionType.ViewResults }
   | { type: ActionType.Home; day: QuizDay };
 
 export type RoundResult = Readonly<{
@@ -47,6 +48,7 @@ export type RoundState = DailyQuiz & Readonly<{
   index: number;
   entry: string;
   edited: boolean;
+  deadline: number;
   results: readonly RoundResult[];
 }>;
 

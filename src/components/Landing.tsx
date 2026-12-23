@@ -4,12 +4,14 @@ import { IconName, PixelIcon } from "./shared/PixelIcon";
 
 type LandingProps = {
   completed: boolean;
+  started: boolean;
   pending: boolean;
   onStart: () => void;
-  onViewResults: () => void;
 };
 
-export function Landing({ completed, pending, onStart, onViewResults }: LandingProps) {
+export function Landing({ completed, started, pending, onStart }: LandingProps) {
+  let label = "Start Game";
+  if (started) label = "Resume Game";
   return (
     <section className="landing contents">
       <header className="grid justify-items-center">
@@ -30,14 +32,14 @@ export function Landing({ completed, pending, onStart, onViewResults }: LandingP
         >
           <PixelIcon name={IconName.Star} size={14} />
           <span>
-            {QuizRules.QuestionsPerDay} population questions, {TurnTime.SecondsPerGuess}s each,{" "}
+            {QuizRules.QuestionsPerDay} questions, {TurnTime.SecondsPerGuess}s each,{" "}
             <span className="max-[961px]:block phone-landscape:block">closer answers score more</span>
           </span>
           <PixelIcon name={IconName.Star} size={14} />
         </p>
       </header>
       {completed && (
-        <GameButton autoFocus onClick={onViewResults}>
+        <GameButton autoFocus onClick={onStart} disabled={pending} aria-busy={pending}>
           <PixelIcon name={IconName.Trophy} />
           View Results
         </GameButton>
@@ -45,7 +47,7 @@ export function Landing({ completed, pending, onStart, onViewResults }: LandingP
       {!completed && (
         <GameButton onClick={onStart} disabled={pending} aria-busy={pending}>
           <PixelIcon name={IconName.Play} />
-          Start Game
+          {label}
         </GameButton>
       )}
     </section>

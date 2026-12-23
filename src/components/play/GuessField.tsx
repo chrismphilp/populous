@@ -21,7 +21,7 @@ export function GuessField({ entry, onEdit }: GuessFieldProps) {
     >
       Your guess
       <span
-        className="flex min-h-[46px] items-center gap-2.5 border-2 border-[#769e9c] bg-[#fcfcf2] px-3
+        className="guess-field flex min-h-[46px] items-center gap-2.5 border-2 border-[#769e9c] bg-[#fcfcf2] px-3
           hover:border-muted focus-within:border-teal has-aria-invalid:border-[#a74631]
           small-field:gap-1 small-field:px-[7px]"
       >

@@ -1,19 +1,21 @@
-import { useEffect, useReducer } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { nextQuizAt, quizDay, type QuizDay } from "./daily";
+import { createGameSession } from "./gameSession";
 import { ActionType, GamePhase } from "./model";
-import { gameReducer, newGame } from "./state";
 
 export function useGameState(initialDay: QuizDay) {
-  const [state, dispatch] = useReducer(gameReducer, initialDay, newGame);
+  const [session] = useState(() => createGameSession(initialDay));
+  const snapshot = useSyncExternalStore(session.subscribe, session.snapshot, session.serverSnapshot);
+  const { state } = snapshot;
 
   // Only the home screen follows the clock. Games and scores keep their quiz date.
   useEffect(() => {
     if (state.phase !== GamePhase.Landing) return;
     const timer = setTimeout(() => {
-      dispatch({ type: ActionType.Home, day: quizDay() });
+      session.dispatch({ type: ActionType.Home, day: quizDay() });
     }, nextQuizAt(state.day) - Date.now());
     return () => clearTimeout(timer);
-  }, [state.day, state.phase]);
+  }, [session, state.day, state.phase]);
 
-  return [state, dispatch] as const;
+  return { ...snapshot, dispatch: session.dispatch };
 }

@@ -9,7 +9,7 @@ import { gameReducer, globePopulation, newGame, totalPoints, validEntry } from "
 const day = "2026-12-23";
 const quiz = await loadDailyQuiz(day, jsonQuizRepository);
 const initial = newGame(day);
-const started = gameReducer(initial, { type: ActionType.Start, quiz });
+const started = gameReducer(initial, { type: ActionType.Start, now: 0, quiz });
 assert.equal(started.phase, GamePhase.Guess);
 
 test("the globe shows the full world, the current guess, then the answer", () => {
@@ -25,7 +25,7 @@ test("the globe shows the full world, the current guess, then the answer", () =>
 
 test("a new game after midnight loads the next daily questions", async () => {
   const nextQuiz = await loadDailyQuiz("2026-12-24", jsonQuizRepository);
-  const tomorrow = gameReducer(initial, { type: ActionType.Start, quiz: nextQuiz });
+  const tomorrow = gameReducer(initial, { type: ActionType.Start, now: 0, quiz: nextQuiz });
   assert.equal(tomorrow.phase, GamePhase.Guess);
   assert.notDeepEqual(started.questions, tomorrow.questions);
   assert.equal(tomorrow.day, "2026-12-24");
@@ -75,7 +75,7 @@ test("untouched, cleared and out-of-range guesses expire without earning points"
     assert.equal(revealed.phase, GamePhase.Reveal);
     assert.equal(revealed.results[0].guess, null);
     assert.equal(revealed.results[0].points, 0);
-    assert.equal(gameReducer(revealed, { type: ActionType.Next }).phase, GamePhase.Guess);
+    assert.equal(gameReducer(revealed, { type: ActionType.Next, now: 0 }).phase, GamePhase.Guess);
   }
 });
 
@@ -91,16 +91,16 @@ test("all five answers are revealed before advancing, including the last perfect
     assert.equal(globePopulation(state), question.answer);
     assert.equal(totalPoints(state.results), Scoring.PointsPerQuestion * (index + 1));
     assert.equal(gameReducer(state, { type: ActionType.Timeout }), state);
-    state = gameReducer(state, { type: ActionType.Next });
+    state = gameReducer(state, { type: ActionType.Next, now: 0 });
   }
 
   assert.equal(state.phase, GamePhase.Summary);
   assert.equal(totalPoints(state.results), 5000);
-  assert.equal(gameReducer(state, { type: ActionType.Next }), state);
-  assert.equal(gameReducer(state, { type: ActionType.Start, quiz }), state);
+  assert.equal(gameReducer(state, { type: ActionType.Next, now: 0 }), state);
+  assert.equal(gameReducer(state, { type: ActionType.Start, now: 0, quiz }), state);
   const home = gameReducer(state, { type: ActionType.Home, day });
   assert.equal(home.phase, GamePhase.Landing);
-  assert.equal(gameReducer(home, { type: ActionType.Start, quiz }), home);
+  assert.equal(gameReducer(home, { type: ActionType.Start, now: 0, quiz }), home);
   assert.equal(gameReducer(home, { type: ActionType.ViewResults }), state);
   const tomorrow = gameReducer(home, { type: ActionType.Home, day: "2026-12-24" });
   assert.deepEqual(tomorrow, newGame("2026-12-24"));

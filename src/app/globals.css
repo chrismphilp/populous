@@ -4,6 +4,7 @@
 @import "../styles/controls.css";
 @import "../styles/layout.css";
 @import "../styles/results.css";
+@import "../styles/night.css";
 
 @theme {
   --font-sans: "Space Grotesk Variable", sans-serif;

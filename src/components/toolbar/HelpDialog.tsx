@@ -21,7 +21,8 @@ export function HelpDialog({ ref }: HelpDialogProps) {
         if (event.target === event.currentTarget) ref.current?.close();
       }}
     >
-      <div className="panel p-8 leading-normal">
+      <div className="panel p-8 leading-normal max-[361px]:p-5 max-[361px]:text-[15px]
+        phone-landscape:px-6 phone-landscape:py-4 phone-landscape:text-sm">
         <form method="dialog">
           <button
             className="absolute top-[18px] right-[18px] grid size-[42px] place-items-center
@@ -36,15 +37,18 @@ export function HelpDialog({ ref }: HelpDialogProps) {
         </h2>
         <ol
           className="mt-5 mb-6 list-decimal pl-[1.25em] [&_li]:my-3.5 [&_li]:pl-[.4em]
+            short:my-2 short:[&_li]:my-1.5
             marker:font-pixel marker:text-[25px] marker:text-ochre"
         >
           <li>Estimate the number asked for in each question.</li>
-          <li>{`Drag in steps of ${step}, or tap the number to enter an exact count.`}</li>
+          <li>
+            Drag in steps of {step}, or tap the number to enter an exact count.
+            The closer you get, the more you earn, up to {points} points.
+          </li>
           <li>
             You have {TurnTime.SecondsPerGuess} seconds. When time runs out, your current
-            guess locks in. Skipped or invalid guesses earn zero.
+            guess locks in. Skipped guesses earn zero.
           </li>
-          <li>Each answer reveals a fact. The closer you get, the more you earn, up to {points} points.</li>
         </ol>
         <p className="text-sm leading-normal text-muted">
           The scale goes up to {limit}, based on the rounded{" "}
@@ -54,7 +58,7 @@ export function HelpDialog({ ref }: HelpDialogProps) {
           .
         </p>
         <p className="mt-3 text-sm leading-normal text-muted">
-          New questions at midnight London time (GMT or BST). Plays are not saved.
+          New questions at midnight London time (GMT or BST).
         </p>
       </div>
     </dialog>

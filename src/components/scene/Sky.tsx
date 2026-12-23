@@ -1,5 +1,6 @@
 import { preload } from "react-dom";
 import { Footprints } from "./Footprints";
+import { Moonlight } from "./Moonlight";
 
 export function Sky() {
   preload("/art/cloudscape.png", { as: "image", fetchPriority: "high" });
@@ -10,13 +11,14 @@ export function Sky() {
         tall:[--ground:30%] phone-landscape:[--ground:12%] [&>div]:absolute"
       aria-hidden="true"
     >
+      <Moonlight />
       <div className="stratosphere inset-x-0 top-0 h-[min(4svh,42px)] max-[701px]:h-5" />
       <div
-        className="bottom-(--ground) h-[min(42%,29vw)] w-full bg-[url('/art/cloudscape.png')]
+        className="cloudscape bottom-(--ground) h-[min(42%,29vw)] w-full bg-[url('/art/cloudscape.png')]
           bg-size-[100%_100%] bg-bottom bg-no-repeat tall:h-[min(27%,37vw)]"
       />
       <div
-        className="bottom-(--ground) h-[min(13%,11vw)] w-full bg-[url('/art/horizon.png')]
+        className="horizon bottom-(--ground) h-[min(13%,11vw)] w-full bg-[url('/art/horizon.png')]
           bg-size-[auto_100%] bg-bottom bg-repeat-x tall:h-[9%]"
       />
       <Footprints />
@@ -24,8 +26,12 @@ export function Sky() {
         <span className="smoke" />
         <span className="smoke" />
         <span className="smoke" />
+        <span className="night-sprite absolute inset-0 hidden" />
+        <span className="windows absolute inset-0" />
       </div>
-      <div className="surveyor" />
+      <div className="surveyor">
+        <span className="night-sprite absolute inset-0 hidden" />
+      </div>
     </div>
   );
 }

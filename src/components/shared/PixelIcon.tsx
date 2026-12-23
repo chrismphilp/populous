@@ -5,6 +5,8 @@ export enum IconName {
   Clock = "clock",
   Sound = "sound",
   Mute = "mute",
+  Sun = "sun",
+  Moon = "moon",
   Help = "help",
   Play = "play",
   Copy = "copy",
@@ -14,6 +16,7 @@ export enum IconName {
   Star = "star",
   Close = "close",
   Trophy = "trophy",
+  Statistics = "statistics",
 }
 
 type PixelIconProps = {
@@ -22,6 +25,19 @@ type PixelIconProps = {
 };
 
 const icons: Readonly<Record<IconName, ReactElement>> = {
+  [IconName.Sun]: (
+    <path d="M7 0h2v3H7zm0 13h2v3H7zM0 7h3v2H0zm13 0h3v2h-3zM2 2h2v2H2zm10 0h2v2h-2zM2 12h2v2H2zm10 0h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z" />
+  ),
+  [IconName.Moon]: (
+    <path d="M5 1h3v1H7v2H6v3h1v2h2v1h2v1h2v-1h2v2h-2v1h-1v1h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V3h2zM12 1h1v2h2v1h-2v2h-1V4h-2V3h2zM9 6h1v1H9z" />
+  ),
+  [IconName.Statistics]: (
+    <>
+      <path d="M1 7h4v8H1zm5-6h4v14H6zm5 4h4v10h-4z" />
+      <path fill="#edc35b" d="M7 2h2v12H7z" />
+      <path fill="#8ebbb0" d="M2 8h2v6H2zm10-2h2v8h-2z" />
+    </>
+  ),
   [IconName.Clock]: (
     <>
       <path d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z" />

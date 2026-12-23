@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/space-grotesk";
+import { initialThemeScript } from "@/quiz/theme";
 import { jersey, plexMono } from "./fonts";
 import "./globals.css";
 
@@ -10,9 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // Extensions such as Cerby can register attributes on <html> before React hydrates.
+  // The saved theme and extensions such as Cerby can set attributes before hydration.
   return (
     <html lang="en" className={`${jersey.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script id="populous-theme">{initialThemeScript}</script>
+      </head>
       <body>{children}</body>
     </html>
   );

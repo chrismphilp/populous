@@ -41,6 +41,12 @@ test("manual entries respect the limit and survive help and sound toggles", asyn
   await expect(page.getByRole("button", { name: "Sound" })).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "How to play" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("listitem")).toHaveText([
+    "Estimate the number asked for in each question.",
+    "Drag in steps of 10 million, or tap the number to enter an exact count. The closer you get, the more you earn, up to 1,000 points.",
+    "You have 30 seconds. When time runs out, your current guess locks in. Skipped guesses earn zero.",
+  ]);
+  await expect(page.getByRole("dialog")).not.toContainText("Plays are not saved");
   await expect(page.getByRole("dialog")).toContainText("8.3 billion");
   await expect(page.getByRole("dialog").getByRole("link")).toHaveAttribute("href", /^https:\/\/population\.un\.org\//);
   await page.getByRole("button", { name: "Close instructions" }).click();
@@ -181,5 +187,8 @@ test("the fifth answer stays visible until Show Results opens the summary", asyn
   await expect(page.locator("tbody tr")).toHaveText(rows);
   await expect(page.getByRole("button", { name: "Share Results" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Start Game" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "View Results" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start Game" })).toHaveCount(0);
+  await page.getByRole("button", { name: "View Results" }).click();
+  await expect(page.locator("tbody tr")).toHaveText(rows);
 });

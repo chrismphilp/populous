@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
+import { Theme } from "@/quiz/theme";
+import { drawActivity } from "./activity/render";
 import { createProjection, Earth, type WorldTexture } from "./projection";
 
 function readTexture(image: HTMLImageElement): WorldTexture | undefined {
@@ -14,7 +16,11 @@ function readTexture(image: HTMLImageElement): WorldTexture | undefined {
   return context.getImageData(0, 0, width, height);
 }
 
-function rotateGlobe(context: CanvasRenderingContext2D, texture: WorldTexture) {
+function rotateGlobe(
+  context: CanvasRenderingContext2D,
+  texture: WorldTexture,
+  paintActivity: (time: number) => void,
+) {
   const project = createProjection(texture);
   const frame = context.createImageData(Earth.Diameter, Earth.Diameter);
   let animation = requestAnimationFrame(draw);
@@ -24,14 +30,30 @@ function rotateGlobe(context: CanvasRenderingContext2D, texture: WorldTexture) {
     const turn = (time % Earth.RotationMs) / Earth.RotationMs;
     project(frame.data, turn * texture.width);
     context.putImageData(frame, 0, 0);
+    paintActivity(time);
     animation = requestAnimationFrame(draw);
   }
 
   return () => cancelAnimationFrame(animation);
 }
 
-export function useGlobeRotation() {
+export function useGlobeRotation(score: number, theme: Theme) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const activity = useRef<HTMLCanvasElement>(null);
+  const lastFrame = useRef(0);
+
+  const paintActivity = useEffectEvent((time: number) => {
+    lastFrame.current = time;
+    if (score === 0 && theme === Theme.Light) return;
+    const context = activity.current?.getContext("2d");
+    if (context) drawActivity(context, time, score, theme);
+  });
+
+  // Redraw on a paused globe as well. Keep the original rotation clock running.
+  useEffect(() => {
+    const context = activity.current?.getContext("2d");
+    if (context) drawActivity(context, lastFrame.current, score, theme);
+  }, [score, theme]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -50,7 +72,7 @@ export function useGlobeRotation() {
         return;
       }
       const context = element?.getContext("2d");
-      if (context) stop = rotateGlobe(context, texture);
+      if (context) stop = rotateGlobe(context, texture, (time) => paintActivity(time));
     }
 
     image.onload = () => {
@@ -67,5 +89,5 @@ export function useGlobeRotation() {
     };
   }, []);
 
-  return canvas;
+  return { canvas, activity };
 }

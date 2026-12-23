@@ -34,6 +34,9 @@
     @apply aspect-[114/65] w-(--surveyor-width);
     right: calc((var(--side) - var(--surveyor-width)) / 2);
     bottom: calc(var(--ground) - var(--surveyor-width) * .26);
+  }
+
+  .surveyor, .surveyor .night-sprite {
     background: url(/art/surveyor.png) center / contain no-repeat;
   }
 
@@ -41,6 +44,9 @@
     @apply aspect-[185/102] w-(--outpost-width);
     left: var(--outpost-left);
     bottom: var(--outpost-bottom);
+  }
+
+  .outpost, .outpost .night-sprite {
     /* Both layers use the same 185 × 102 grid so the hat sits on the parka hood. */
     background:
       url(/art/snowman-and-hat.png) center / contain no-repeat,
@@ -110,8 +116,11 @@
     .footprints { --bend: 0; }
   }
 
-  .globe {
+  .globe-surface {
     background: url(/art/globe.webp) center / contain no-repeat;
+  }
+
+  .globe {
     mask: url(/art/globe.webp) center / contain no-repeat;
   }
 

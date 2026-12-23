@@ -9,13 +9,13 @@ import {
   type RoundResult,
   type RoundState,
 } from "./model";
-import { PopulationScale, scoreGuess } from "./rules";
+import { PopulationScale, scoreGuess, TurnTime } from "./rules";
 
 export function newGame(day: QuizDay): LandingState {
   return { day, phase: GamePhase.Landing };
 }
 
-function beginRound(quiz: DailyQuiz, results: readonly RoundResult[]): RoundState {
+function beginRound(quiz: DailyQuiz, results: readonly RoundResult[], now: number): RoundState {
   return {
     day: quiz.day,
     questions: quiz.questions,
@@ -23,6 +23,7 @@ function beginRound(quiz: DailyQuiz, results: readonly RoundResult[]): RoundStat
     index: results.length,
     entry: String(PopulationScale.Minimum),
     edited: false,
+    deadline: now + TurnTime.SecondsPerGuess * 1000,
     results,
   };
 }
@@ -37,7 +38,7 @@ export function globePopulation(state: LandingState | RoundState) {
   return answer ?? Math.min(Number(state.entry), PopulationScale.Maximum);
 }
 
-export function totalPoints(results: readonly RoundResult[]) {
+export function totalPoints(results: readonly Pick<RoundResult, "points">[]) {
   return results.reduce((total, result) => total + result.points, 0);
 }
 
@@ -45,7 +46,7 @@ export function allQuestionsAnswered(state: RoundState) {
   return state.results.length === state.questions.length;
 }
 
-function finishRound(state: RoundState, timedOut: boolean): RoundState {
+export function finishRound(state: RoundState, timedOut: boolean): RoundState {
   const { questions, index, entry } = state;
   const question = questions[index];
   let guess: number | null = null;
@@ -74,7 +75,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case ActionType.Start:
       if (state.phase !== GamePhase.Landing || state.summary) return state;
-      return beginRound(action.quiz, []);
+      return beginRound(action.quiz, [], action.now);
 
     case ActionType.Edit: {
       if (state.phase !== GamePhase.Guess) return state;
@@ -91,7 +92,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case ActionType.Next: {
       if (state.phase !== GamePhase.Reveal) return state;
-      if (!allQuestionsAnswered(state)) return beginRound(state, state.results);
+      if (!allQuestionsAnswered(state)) return beginRound(state, state.results, action.now);
       const { day, questions, results } = state;
       return { day, questions, results, phase: GamePhase.Summary };
     }

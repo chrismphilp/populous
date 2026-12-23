@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { nextQuizAt, type QuizDay } from "./daily";
-import { TurnTime } from "./rules";
 
 function countDownTo(deadline: number, update: (seconds: number) => void) {
   let timer: ReturnType<typeof setTimeout>;
@@ -22,17 +21,16 @@ export function useNextQuizCountdown(day: QuizDay) {
   return seconds;
 }
 
-export function useRoundTimer(onExpire: () => void) {
-  const [seconds, setSeconds] = useState<number>(TurnTime.SecondsPerGuess);
+export function useRoundTimer(deadline: number, onExpire: () => void) {
+  const [seconds, setSeconds] = useState(() => Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
   const expire = useEffectEvent(onExpire);
 
   useEffect(() => {
-    const deadline = Date.now() + TurnTime.SecondsPerGuess * 1000;
     return countDownTo(deadline, (remaining) => {
       if (remaining === 0) return expire();
       setSeconds(remaining);
     });
-  }, []);
+  }, [deadline]);
 
   return seconds;
 }
