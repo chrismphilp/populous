@@ -1,0 +1,33 @@
+.dialog {
+  width: min(450px, 92vw);
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  pointer-events: auto;
+}
+
+.dialog::backdrop { background: #163a48a3; }
+
+.content {
+  padding: 32px;
+  line-height: 1.5;
+}
+
+.content button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+}
+
+.content button:hover { color: var(--ochre); }
+.content h2 { font: 400 42px/1 var(--pixel); }
+.content ol { padding-left: 1.25em; margin: 20px 0; }
+.content li { padding-left: .4em; margin: 14px 0; }
+.content li::marker { font: 400 25px/1 var(--pixel); color: var(--ochre); }
+.content p { color: var(--muted); font-size: 14px; }
+.content p + p { margin-top: 12px; }

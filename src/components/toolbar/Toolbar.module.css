@@ -1,0 +1,63 @@
+.toolbar {
+  position: absolute;
+  inset: clamp(18px, 3.7svh, 42px) clamp(18px, 3.2vw, 64px) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.toolbar time, .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.toolbar time {
+  font: 500 clamp(15px, 1.8svh, 20px)/1 var(--mono);
+  letter-spacing: -.03em;
+  color: #173c4c;
+}
+
+.control {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 3px #3057613b);
+}
+
+.control::before, .control::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #315666;
+  clip-path: var(--cut);
+}
+
+.control::after {
+  inset: 2px;
+  background: #dce8dc;
+  box-shadow: inset 0 3px #f2f5e9, inset 0 -4px #99bab5;
+}
+
+.control:hover::after { background: #f3f5eb; }
+.control:active { transform: translateY(2px); }
+
+@media (max-width: 700px), (max-height: 640px) {
+  .toolbar { top: 16px; }
+  .actions, .toolbar time { gap: 8px; }
+  .toolbar time { font-size: 14px; }
+  .control { width: 40px; height: 40px; }
+  .control svg { width: 20px; }
+}
+
+@media (max-height: 520px) {
+  .toolbar { inset-inline: 13px; }
+  .toolbar time { font-size: 13px; }
+}

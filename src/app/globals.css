@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --cream: #f5f6e9;
+  --gold: #d6a03e;
+  --ochre: #854f11;
+  --teal: #116962;
+  --muted: #45646a;
+  --line: #abc5bc;
+  --ink: #204654;
+  --panel: #ecf2e7;
+  --pixel: "Jersey 10", monospace;
+  --mono: "IBM Plex Mono", monospace;
+  --cut: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px),
+    4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #c4d9d4;
+  color: var(--ink);
+  font-family: "Space Grotesk Variable", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ol { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button {
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+a { color: inherit; }
+button:disabled { cursor: default; }
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 5px;
+}
+
+[tabindex="-1"]:focus { outline: none; }
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 4px 0 #3057612e);
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: var(--cut);
+  background: #325963;
+}
+
+.panel::after {
+  inset: 3px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px #adc9c0, inset 0 5px 0 #fffff5, inset 0 -5px #c4d9cd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

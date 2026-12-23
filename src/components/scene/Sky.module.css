@@ -1,0 +1,110 @@
+.sky {
+  --ground: 27%;
+  --side: calc((100vw - var(--panel-width)) / 2);
+  --outpost-width: min(var(--side), 42svh);
+  --surveyor-width: min(var(--side) * .78, 28svh);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  background: linear-gradient(
+    to top, #ebf1e6 var(--ground), #cedfd4 var(--ground),
+    #c8ded8 53%, #b6ced1 82%, #b4ccd0 100%
+  );
+  image-rendering: pixelated;
+}
+
+.sky > div { position: absolute; }
+
+.stratosphere {
+  inset: 0 0 auto;
+  height: min(4svh, 42px);
+  background: linear-gradient(
+    #787da2 0 16%, #838aac 16% 20%, #757ea1 20% 23%,
+    #939cb7 23% 34%, #8995ae 34% 38%, #9daec1 38% 55%,
+    #92a3b7 55% 58%, #a6bdc6 58% 75%, #90a7b9 75% 79%,
+    transparent 79% 90%, #a1b5c1 90% 94%, transparent 94%
+  );
+}
+
+.stratosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(#e5dfdf 1px, transparent 1.5px) 0 12% / 157px 3px repeat-x,
+    radial-gradient(#dfdcde 1px, transparent 1.5px) 32px 44% / 279px 3px repeat-x;
+}
+
+.clouds, .horizon {
+  width: 100%;
+  bottom: var(--ground);
+}
+
+.clouds {
+  height: min(42%, 29vw);
+  background: url(/art/cloudscape.png) center bottom / 100% 100% no-repeat;
+}
+
+.horizon {
+  height: min(13%, 11vw);
+  background: url(/art/horizon.png) center bottom / auto 100% repeat-x;
+}
+
+.ship {
+  width: min(12vw, 23svh);
+  aspect-ratio: 130 / 78;
+  right: 17%;
+  top: 30%;
+  background: url(/art/sunship.png) center / contain no-repeat;
+  animation: sail 14s ease-in-out infinite alternate;
+}
+
+.outpost {
+  width: var(--outpost-width);
+  aspect-ratio: 185 / 102;
+  bottom: calc(var(--ground) - var(--outpost-width) * .2);
+  left: calc((var(--side) - var(--outpost-width)) / 2);
+  background: url(/art/outpost.png) center / contain no-repeat;
+}
+
+.surveyor {
+  width: var(--surveyor-width);
+  aspect-ratio: 114 / 65;
+  bottom: calc(var(--ground) - var(--surveyor-width) * .22);
+  right: calc((var(--side) - var(--surveyor-width)) / 2);
+  background: url(/art/surveyor.png) center / contain no-repeat;
+}
+
+@keyframes sail {
+  from { transform: translate(8%, -3%); }
+  to { transform: translate(-12%, 3%); }
+}
+
+[data-phase="landing"] :is(.surveyor, .outpost, .ship) {
+  display: none;
+}
+
+[data-phase="summary"] .ship {
+  width: min(var(--side) * .68, 24svh);
+  right: 5%;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .ship { display: none; }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .sky { --ground: 30%; }
+  .clouds { height: min(27%, 37vw); }
+  .horizon { height: 9%; }
+}
+
+@media (max-width: 700px) {
+  .stratosphere { height: 20px; }
+}
+
+@media (max-width: 920px), (max-height: 520px) {
+  .surveyor, .outpost, .ship { display: none; }
+}

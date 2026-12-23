@@ -1,0 +1,75 @@
+.play {
+  width: 100%;
+  height: min(100svh, 1180px);
+  min-height: 552px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(16px, 3svh, 40px);
+  padding: min(5svh, 60px) 0;
+}
+
+.scene {
+  container-type: size;
+  width: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  --globe: min(100cqh, 55vw, 580px);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--panel-width);
+  gap: clamp(18px, 2.7svh, 30px);
+}
+
+.dashboard {
+  width: 100%;
+  padding: 18px 30px 16px;
+  min-height: 156px;
+}
+
+@media (max-width: 959px) {
+  .play { padding-top: clamp(80px, 10svh, 110px); }
+}
+
+@media (max-width: 700px) {
+  .play { padding-top: 75px; }
+  .scene { --globe: min(100cqh, 67vw); }
+  .dashboard { padding-inline: 14px; }
+}
+
+@media (max-height: 800px) {
+  .play { gap: 2.4svh; padding-bottom: 4svh; }
+  .dashboard { padding-block: 11px; min-height: 142px; }
+}
+
+@media (max-height: 655px) {
+  .play { gap: 12px; padding-bottom: 18px; }
+  .controls { gap: 15px; }
+}
+
+@media (max-height: 520px) and (min-width: 580px) {
+  .play {
+    min-height: 340px;
+    grid-template-columns: 34% 1fr 65px;
+    padding: 10px 0 14px;
+  }
+  .scene {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-items: start;
+    padding-left: 3vw;
+    --globe: min(95cqh, 28vw);
+  }
+  .controls {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    width: min(100%, 640px);
+  }
+  .dashboard { padding-inline: 12px; }
+}
