@@ -93,23 +93,36 @@
 
   .summary {
     @apply max-h-full w-full overflow-y-auto;
-    @apply pt-[86px] pb-[26px] low-results:pt-[68px] low-results:pb-2.5;
+    @apply pt-[86px] pb-[26px] compact:pb-2 low-results:pt-[68px];
     @apply phone-landscape:grid phone-landscape:w-[min(97vw,916px)] phone-landscape:px-2;
-    @apply phone-landscape:grid-cols-[1fr_172px];
-    @apply phone-landscape:items-center phone-landscape:gap-x-5 phone-landscape:pt-[60px];
+    @apply phone-landscape:grid-cols-[172px_1fr];
+    @apply phone-landscape:items-center phone-landscape:gap-3 phone-landscape:pt-[60px];
   }
 
   .summary-panel {
     @apply mx-auto mb-8 w-(--panel-width) p-8;
-    @apply small-results:mb-[22px] small-results:px-3 small-results:py-5;
+    @apply small-results:mb-[22px] small-results:px-5 small-results:py-5 max-[600px]:px-3;
     @apply low-results:mb-4 low-results:py-3.5 tiny:py-3;
-    @apply phone-landscape:row-span-2 phone-landscape:mb-0 phone-landscape:w-full;
+    @apply phone-landscape:col-span-full phone-landscape:mb-0 phone-landscape:w-full;
+    @apply phone-landscape:grid phone-landscape:grid-cols-[minmax(0,1fr)_60%] phone-landscape:gap-x-4;
+    @apply phone-landscape:items-center;
   }
 
-  .summary-panel > svg { @apply inline align-baseline small-results:size-10 low-results:hidden; }
+  .summary-panel h1 svg { @apply size-[.8em] max-[360px]:hidden phone-landscape:hidden; }
+  .summary-panel table {
+    @apply phone-landscape:col-start-2 phone-landscape:row-start-1 phone-landscape:row-span-3;
+  }
 
-  @media (max-height: 350px) and (min-width: 568px) {
-    .summary-panel { @apply grid grid-cols-2 items-baseline; }
-    .summary-panel > table { @apply col-span-full; }
+  @media (min-height: 521px) and (max-height: 650px) {
+    .summary .results th, .summary .results td { @apply py-0.5; }
+    .summary-panel { @apply py-3; }
+    .summary .score-chart { --plot-height: 36px; }
+  }
+
+  @variant phone-landscape {
+    .summary footer {
+      @apply bg-panel/95 px-2 py-1;
+      clip-path: var(--cut);
+    }
   }
 }

@@ -17,6 +17,17 @@ function score(day: QuizDay) {
   return { day, points: 0 };
 }
 
+test("the average rounds completed scores, includes zero and ignores future games", () => {
+  assert.equal(scoreHistory([], day).average, null);
+  assert.equal(scoreHistory([score(day)], day).average, 0);
+  const scores = [
+    score(day),
+    { day: "2026-12-24", points: 4_001 },
+    { day: "2026-12-25", points: 5_000 },
+  ] as const;
+  assert.equal(scoreHistory(scores, "2026-12-24").average, 2_001);
+});
+
 test("a streak lasts through the next London day and breaks when a whole day is missed", () => {
   const scores = [score("2027-01-01"), score("2026-12-30"), score("2026-12-31")];
   assert.equal(scoreHistory([], day).current, 0);

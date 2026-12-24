@@ -1,4 +1,4 @@
-import type { QuizDay } from "./daily";
+import { previousDay, type QuizDay } from "./daily";
 import { QuizRules } from "./rules";
 import type { SavedPlay } from "./savedPlay";
 import { totalPoints } from "./state";
@@ -8,13 +8,6 @@ export type DailyScore = Readonly<{ day: QuizDay; points: number }>;
 export function completedScore(play: SavedPlay): DailyScore | undefined {
   if (play.results.length !== QuizRules.QuestionsPerDay) return;
   return { day: play.day, points: totalPoints(play.results) };
-}
-
-function previousDay(day: QuizDay): QuizDay {
-  // These are calendar dates, even on 23- or 25-hour London days.
-  const date = new Date(day);
-  date.setUTCDate(date.getUTCDate() - 1);
-  return date.toISOString().slice(0, 10) as QuizDay;
 }
 
 export function scoreHistory(scores: readonly DailyScore[], today: QuizDay) {
@@ -32,5 +25,7 @@ export function scoreHistory(scores: readonly DailyScore[], today: QuizDay) {
 
   // A player can still extend yesterday's streak until London midnight.
   if (last !== today && last !== previousDay(today)) current = 0;
-  return { days: days.reverse(), current, longest };
+  let average: number | null = null;
+  if (days.length) average = Math.round(totalPoints(days) / days.length);
+  return { days: days.reverse(), average, current, longest };
 }

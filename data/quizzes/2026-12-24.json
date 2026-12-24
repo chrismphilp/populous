@@ -3,9 +3,9 @@
   "questions": [
     {
       "key": "rural-2026",
-      "question": "How many people lived in rural areas worldwide in 2026?",
+      "question": "How many people lived outside towns and cities in 2026?",
       "answer": 1615794845,
-      "fact": "The UN counted more than twice as many people in cities as in rural areas.",
+      "fact": "The UN’s 8.3 billion total includes 1.62 billion in rural areas, 2.95 billion in towns and 3.73 billion in cities.",
       "label": "Rural areas",
       "topic": "Geography",
       "source": {

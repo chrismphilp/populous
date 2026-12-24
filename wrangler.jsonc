@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "populous",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "build": { "command": "npx opennextjs-cloudflare build" },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "populous" }],
+  "observability": { "enabled": true },
+  // Cloudflare provisions this binding on first deploy and reuses it thereafter.
+  "d1_databases": [{ "binding": "DAILY_SCORES" }]
+}

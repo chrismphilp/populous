@@ -7,6 +7,7 @@ type SavedResult = Omit<RoundResult, "question">;
 
 export type SavedPlay = Readonly<{
   day: QuizDay;
+  scoreKey?: string;
   results: readonly SavedResult[];
 }> & (
   | Pick<RoundState, "phase" | "entry" | "edited" | "deadline">

@@ -4,6 +4,7 @@ import { quizDay, type QuizDay } from "@/quiz/daily";
 import { ActionType, GamePhase } from "@/quiz/model";
 import { GameSound } from "@/quiz/sounds";
 import { useGameState } from "@/quiz/useGameState";
+import { useScoreComparison } from "@/quiz/useScoreComparison";
 import { useSound } from "@/quiz/useSound";
 import { useStartQuiz } from "@/quiz/useStartQuiz";
 import { Landing } from "./Landing";
@@ -18,6 +19,7 @@ type GameProps = { day: QuizDay };
 
 export function Game({ day }: GameProps) {
   const { state, dispatch, ready, saved, scores, available } = useGameState(day);
+  const comparison = useScoreComparison(state, saved?.scoreKey);
   const { muted, toggleSound, play } = useSound();
   const { start, pending, error } = useStartQuiz((quiz) => {
     dispatch({ type: ActionType.Start, quiz, now: Date.now() });
@@ -81,6 +83,7 @@ export function Game({ day }: GameProps) {
         <Summary
           day={state.day}
           results={state.results}
+          comparison={comparison}
           onHome={goHome}
         />
       )}

@@ -82,7 +82,8 @@ test("the fifth reveal persists before viewing results and the day is only count
   await page.getByRole("button", { name: "Statistics" }).click();
   const stats = page.getByRole("dialog", { name: "Statistics" });
   await expect(stats).not.toContainText("Scores are saved in this browser");
-  await expect(stats.locator("dd")).toHaveText(["1", "1", "1"]);
+  await expect(stats.locator("dt")).toHaveText(["Average score", "Current streak", "Best streak"]);
+  await expect(stats.locator("dd")).toHaveText([points, "1", "1"]);
   await expect(stats.getByRole("listitem")).toHaveCount(1);
   await expect(stats).toContainText(formatDay(quizDay()));
   await expect(stats.getByRole("listitem")).toContainText(points);
@@ -113,11 +114,12 @@ test("corrupt storage is replaced and past scores survive London midnight", asyn
   await page.evaluate((key) => localStorage.setItem(key, "{broken"), key);
   await page.reload();
   await completeQuiz(page);
+  const points = await page.locator(".summary-panel > p strong").innerText();
   await page.getByRole("button", { name: "Back to home" }).click();
   await page.clock.fastForward(86_400_000);
   await expect(page.getByRole("button", { name: "Start Game" })).toBeVisible();
   await page.getByRole("button", { name: "Statistics" }).click();
-  await expect(page.getByRole("dialog").locator("dd")).toHaveText(["1", "1", "1"]);
+  await expect(page.getByRole("dialog").locator("dd")).toHaveText([points, "1", "1"]);
   await expect(page.getByRole("dialog")).toContainText(formatDay(quizDay()));
 });
 

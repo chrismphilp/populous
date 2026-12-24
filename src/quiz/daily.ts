@@ -24,6 +24,13 @@ export function quizDay(date = new Date()): QuizDay {
   return `${year}-${month}-${day}` as QuizDay;
 }
 
+export function previousDay(day: QuizDay): QuizDay {
+  // These are calendar dates, even on 23- or 25-hour London days.
+  const date = new Date(day);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10) as QuizDay;
+}
+
 export function nextQuizAt(day: QuizDay): number {
   const tomorrow = new Date(day);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);

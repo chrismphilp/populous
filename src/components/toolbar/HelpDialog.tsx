@@ -59,7 +59,8 @@ export function HelpDialog({ ref }: HelpDialogProps) {
           .
         </p>
         <p className="mt-3 text-sm leading-normal text-muted short:mt-1.5">
-          New questions at midnight London time (GMT or BST).
+          New questions at midnight London time (GMT or BST). The daily chart uses anonymous
+          totals. Your guesses stay on this device.
         </p>
       </div>
     </dialog>

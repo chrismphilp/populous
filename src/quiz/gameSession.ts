@@ -73,10 +73,12 @@ export function createGameSession(initialDay: QuizDay) {
     if (next === state) return;
 
     let available = current.available;
+    let scoreKey = plays.get(next.day)?.scoreKey;
     if (available) {
       try {
         // Another tab may have started or finished while this tab was loading the quiz.
         const latest = readPlay(window.localStorage, next.day);
+        scoreKey = latest?.scoreKey ?? scoreKey;
         if (latest && shouldRestore(state, latest)) {
           next = resumePlay(next, latest, now);
         }
@@ -84,7 +86,8 @@ export function createGameSession(initialDay: QuizDay) {
         available = false;
       }
     }
-    const play = savePlay(next);
+    // Keep retries and other tabs on the same entry. Never reuse it across days.
+    const play = { ...savePlay(next), scoreKey: scoreKey ?? crypto.randomUUID?.() };
     const scores = remember(play);
     if (available) {
       try {

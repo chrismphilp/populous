@@ -1,0 +1,81 @@
+@layer components {
+  .score-chart {
+    --bar: #73aaa1;
+    --cap: #a9d6c8;
+    --edge: #32656a;
+    --plot-height: clamp(80px, 10svh, 116px);
+    @apply mx-auto mt-4 mb-3 w-full font-mono text-sm font-medium text-muted;
+    @apply small-results:mt-3 small-results:mb-2 low-results:my-1.5;
+    @apply max-[600px]:text-xs max-[340px]:text-[11px] phone-landscape:text-[11px];
+    @variant small-results { --plot-height: clamp(54px, 8.5svh, 80px); }
+    @variant low-results { --plot-height: 50px; }
+    @variant tiny { --plot-height: 34px; }
+  }
+
+  :root[data-theme="dark"] .score-chart {
+    --bar: #519caa;
+    --cap: #87e8d9;
+    --edge: #a2dcd6;
+  }
+
+  .score-chart figcaption {
+    @apply flex h-6 items-center justify-between whitespace-nowrap;
+    @apply tiny:h-5;
+  }
+  .score-chart figcaption > :only-child { @apply mx-auto; }
+  .score-chart figcaption strong { @apply font-semibold text-ink; }
+  .score-chart button { @apply min-h-6; }
+  .score-bars {
+    @apply relative grid grid-flow-col auto-cols-fr items-end gap-[clamp(2px,.4vw,5px)];
+    @apply mt-9 border-b-2 border-muted low-results:mt-8 tiny:mt-7;
+    height: var(--plot-height);
+    background: linear-gradient(transparent calc(100% - 1px), color-mix(in srgb, var(--color-line) 55%, transparent) 0)
+      0 0 / 100% 33.333%;
+  }
+  .score-bars li {
+    @apply relative min-h-1 bg-(--bar);
+    box-shadow: inset 0 2px var(--edge), inset 2px 0 var(--edge), inset -2px 0 var(--edge),
+      inset 0 5px var(--cap), inset 0 -4px #163e5029;
+  }
+  .score-bars [aria-current="true"] {
+    --edge: #83531d;
+    --bar: #edc35b;
+    --cap: #fff0b9;
+    @apply min-h-2;
+  }
+  :root[data-theme="dark"] .score-bars [aria-current="true"] {
+    --bar: #dfa545;
+    --edge: #ffe093;
+  }
+  .score-bars [data-empty="true"] { @apply min-h-0 shadow-none; }
+  /* Keep the label above every column, even beside a much taller neighbour. */
+  .score-bars [aria-current="true"]::before {
+    content: "";
+    @apply absolute bottom-full left-1/2 w-0.5 -translate-x-1/2 text-ochre;
+    height: calc(var(--plot-height) - 100% - 3px);
+    background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 6px);
+  }
+  .score-pointer {
+    @apply absolute left-1/2 flex -translate-x-1/2 flex-col items-center;
+    @apply font-pixel text-[23px] leading-[.85] text-ochre tiny:text-lg;
+    bottom: var(--plot-height);
+  }
+  .score-pointer::after {
+    content: "";
+    @apply mt-0.5 block h-1.5 w-2.5 bg-current;
+    clip-path: polygon(0 0,100% 0,100% 33%,80% 33%,80% 66%,60% 66%,60% 100%,40% 100%,40% 66%,20% 66%,20% 33%,0 33%);
+  }
+  .score-axis {
+    @apply mt-1 grid grid-cols-3 text-xs leading-tight;
+    @apply small-field:text-[11px] tiny:mt-0.5;
+  }
+  .score-axis span:first-child { @apply text-left; }
+  .score-axis span:last-child { @apply text-right; }
+
+  @variant phone-landscape {
+    .score-chart { @apply my-0 min-w-0; --plot-height: clamp(32px, 10svh, 52px); }
+    .score-chart figcaption { @apply h-5 text-[10px]; }
+    .score-bars li { box-shadow: inset 0 2px var(--cap), inset -1px 0 var(--edge); }
+    .score-axis { @apply text-[10px]; }
+  }
+}

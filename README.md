@@ -31,7 +31,19 @@ Open [localhost:3000](http://localhost:3000).
 - A small [wolf](src/components/scene/HowlingWolf.tsx) howls towards Earth from the snowline at night. Its breath drifts upwards every six seconds. With reduced motion enabled, it holds a still pose.
 - Each question is worth up to 1,000 points. The game divides the absolute error by the full population scale, subtracts that fraction from one and raises the result to the fourth power. It multiplies by 1,000 and rounds to the nearest point.
 - **Resume Game** continues an unfinished quiz. The timer keeps the original deadline across reloads. A guess that expires while the page is closed is scored on resume.
-- **Statistics** on the home and results screens lists past scores, the number of completed days, and current and best streaks. The fifth locked guess completes a day even if time ran out. A missed London day breaks the streak.
+- **Statistics** shows your average across completed quizzes, past scores and current and best streaks. The average includes zero scores and rounds to the nearest point. The fifth locked guess completes a day even if time ran out. A missed London day breaks the streak.
+
+## Daily score comparison
+
+The results chart groups scores in 250-point ranges. The gold bar marks your range. Your rank is one plus the number of higher totals, so ties share a rank. The average on this chart covers everyone who submitted a score for that quiz. Returning to the tab refreshes the comparison.
+
+After the last answer the browser submits the London quiz date, a random key saved with that day's play and the total points. Cloudflare D1 accepts the first score per key. It keeps the current and previous quiz dates so a game can finish across midnight. A new submission clears earlier days. The chart only receives counts, rank and average. Quizzes played before launch contribute if their results are reopened while the quiz is active. Gameplay, local history and sharing still work if D1 is unavailable.
+
+The scores are self-reported. The server validates the date, key and score range. A new browser or cleared storage can create another entry. Guesses never leave the browser.
+
+### Cloudflare deployment
+
+`npm run dev` uses Wrangler's local D1 simulation under `.wrangler/`. The [Worker configuration](wrangler.jsonc) runs the OpenNext build and requests the `DAILY_SCORES` binding. [Wrangler provisions D1](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning) on first deployment. The [score repository](src/quiz/server/scoreRepository.ts) creates the table on first use. Run `npx wrangler deploy --dry-run` to check the Worker bundle locally.
 
 ## Local saves
 
@@ -74,6 +86,7 @@ Implement `findByDate(day)` on the server. Select the row for the requested date
 | Game phases, actions and state types | [model.ts](src/quiz/model.ts) |
 | State transitions | [state.ts](src/quiz/state.ts) and [useGameState.ts](src/quiz/useGameState.ts) |
 | Local progress, history and streaks | [Session](src/quiz/gameSession.ts), [saved play](src/quiz/savedPlay.ts), [storage](src/quiz/playStorage.ts) and [statistics](src/quiz/history.ts) |
+| Daily comparison | [Score endpoint](src/app/api/scores/route.ts), [comparison state](src/quiz/useScoreComparison.ts), [chart](src/components/results/) and [styles](src/styles/score-chart.css) |
 | Timing, range and scoring | [rules.ts](src/quiz/rules.ts) and [useCountdown.ts](src/quiz/useCountdown.ts) |
 | Sound cues and playback | [sounds.ts](src/quiz/sounds.ts) and [useSound.ts](src/quiz/useSound.ts) |
 | Interaction and feedback | [play](src/components/play/) |

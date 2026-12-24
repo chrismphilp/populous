@@ -13,7 +13,9 @@ type StatisticsDialogProps = {
 };
 
 export function StatisticsDialog({ ref, day, scores, available }: StatisticsDialogProps) {
-  const { days, current, longest } = scoreHistory(scores, day);
+  const { days, average, current, longest } = scoreHistory(scores, day);
+  let averageScore = "—";
+  if (average !== null) averageScore = formatNumber(average);
   const maximum = formatNumber(maximumScore(QuizRules.QuestionsPerDay));
 
   return (
@@ -39,7 +41,7 @@ export function StatisticsDialog({ ref, day, scores, available }: StatisticsDial
         <dl className="my-5 grid grid-cols-3 divide-x-2 divide-line border-y-2 border-line py-3
           text-center shallow:my-2 shallow:py-1">
           {[
-            { label: "Played", value: days.length },
+            { label: "Average score", value: averageScore },
             { label: "Current streak", value: current },
             { label: "Best streak", value: longest },
           ].map(({ label, value }) => (
