@@ -36,6 +36,37 @@ test("the chart sits above the answers and the player marker clears every bar", 
   }
 });
 
+test("a long rank stays separate from the average without moving the plot", async ({ page }) => {
+  const counts = Array(20).fill(2_604);
+  await page.route("**/api/scores*", (route) => route.fulfill({
+    json: { counts, players: 52_080, rank: 33_853, average: 2_500 },
+  }));
+  await page.route("**/api/scores", (route) => route.fulfill({
+    json: { counts: Array(20).fill(1), players: 20, rank: 14, average: 2_500 },
+  }), { times: 1 });
+  await page.goto("/");
+  await completeQuiz(page);
+  const caption = page.locator(".score-chart figcaption");
+  await expect(caption).toContainText("Rank 14 of 20");
+  await page.evaluate(() => document.fonts.ready);
+  await page.setViewportSize({ width: 568, height: 320 });
+  const plot = page.locator(".score-bars");
+  const before = await plot.boundingBox();
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(caption).toContainText("Rank 33,853 of 52,080");
+  expect(await plot.boundingBox()).toEqual(before);
+
+  for (const [width, height] of [[568, 320], [280, 653], [320, 568], [390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    const separated = await caption.evaluate((element) => {
+      const [rank, average] = Array.from(element.children, (label) => label.getBoundingClientRect());
+      return rank.right + 8 <= average.left || rank.bottom <= average.top;
+    });
+    expect(separated, width + "x" + height).toBe(true);
+    await expect(plot).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("comparison requests contain a daily key and a total, including after reload", async ({ page }) => {
   const entries: { day: string; entry: string; points: number }[] = [];
   await page.route("**/api/scores", async (route) => {

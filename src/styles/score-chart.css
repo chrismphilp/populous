@@ -1,5 +1,6 @@
 @layer components {
   .score-chart {
+    container: score-chart / inline-size;
     --bar: #73aaa1;
     --cap: #a9d6c8;
     --edge: #32656a;
@@ -19,8 +20,11 @@
   }
 
   .score-chart figcaption {
-    @apply flex h-6 items-center justify-between whitespace-nowrap;
-    @apply tiny:h-5;
+    @apply flex min-h-6 flex-wrap items-center justify-between gap-x-2 tiny:min-h-5;
+  }
+  /* Reserve two lines on narrow plots so loading a long rank doesn't move the bars. */
+  @container score-chart (width < 38ch) {
+    .score-chart figcaption { @apply min-h-[2lh] leading-tight; }
   }
   .score-chart figcaption > :only-child { @apply mx-auto; }
   .score-chart figcaption strong { @apply font-semibold text-ink; }
@@ -74,7 +78,7 @@
 
   @variant phone-landscape {
     .score-chart { @apply my-0 min-w-0; --plot-height: clamp(32px, 10svh, 52px); }
-    .score-chart figcaption { @apply h-5 text-[10px]; }
+    .score-chart figcaption { @apply text-[10px]; }
     .score-bars li { box-shadow: inset 0 2px var(--cap), inset -1px 0 var(--edge); }
     .score-axis { @apply text-[10px]; }
   }
