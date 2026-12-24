@@ -5,9 +5,10 @@
   "homepage": "https://populous.fun",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "opennextjs-cloudflare build",
+    "build:next": "next build",
     "start": "next start",
-    "lighthouse": "npm run build && tsx scripts/lighthouse.ts",
+    "lighthouse": "npm run build:next && tsx scripts/lighthouse.ts",
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",

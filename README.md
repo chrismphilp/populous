@@ -43,7 +43,9 @@ The scores are self-reported. The server validates the date, key and score range
 
 ### Cloudflare deployment
 
-`npm run dev` uses Wrangler's local D1 simulation under `.wrangler/`. The [Worker configuration](wrangler.jsonc) runs the OpenNext build and requests the `DAILY_SCORES` binding. [Wrangler provisions D1](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning) on first deployment. The [score repository](src/quiz/server/scoreRepository.ts) creates the table on first use. Run `npx wrangler deploy --dry-run` to check the Worker bundle locally.
+Cloudflare runs `npm run build` and then `npx wrangler deploy`. The build runs OpenNext, which calls `npm run build:next` and packages the Worker and its configuration in `.open-next/`. To test both stages locally without publishing, run `npm run build` followed by `npx opennextjs-cloudflare deploy --dry-run`.
+
+`npm run dev` uses Wrangler's local D1 simulation under `.wrangler/`. The [Worker configuration](wrangler.jsonc) requests the `DAILY_SCORES` binding. [Wrangler provisions D1](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning) on first deployment. The [score repository](src/quiz/server/scoreRepository.ts) creates the table on first use.
 
 ## Local saves
 

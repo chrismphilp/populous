@@ -1,3 +1,9 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-export default defineCloudflareConfig();
+const config = {
+  ...defineCloudflareConfig(),
+  // OpenNext owns the top-level build and calls Next.js once to compile the app.
+  buildCommand: "npm run build:next",
+};
+
+export default config;
