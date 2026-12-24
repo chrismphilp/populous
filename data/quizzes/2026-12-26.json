@@ -2,27 +2,27 @@
   "date": "2026-12-26",
   "questions": [
     {
-      "key": "food-security-2025",
-      "question": "How many people faced moderate or severe food insecurity in 2025?",
-      "answer": 2100000000,
-      "fact": "The figure fell by nearly 86 million in a single year.",
-      "label": "Food insecurity",
-      "topic": "Resources",
+      "key": "xmas-pigs-2026",
+      "question": "How many pigs in blankets were Brits expected to eat on Christmas Day 2026?",
+      "answer": 250000000,
+      "fact": "One in five Brits surveyed by Aldi admitted to arguing over the last pig in a blanket.",
+      "label": "Pigs in blankets",
+      "topic": "Food",
       "source": {
-        "publisher": "FAO",
-        "url": "https://www.fao.org/director-general/speeches/details/launch-of-the-state-of-food-security-and-nutrition-in-the-world-(sofi)-2026-report-statement/"
+        "publisher": "Aldi",
+        "url": "https://www.aldipresscentre.co.uk/product-news/introducing-pib-mix-aldi-gives-away-free-pigs-in-blankets-in-first-of-its-kind-pick-mix-inspired-tourable-stand/"
       }
     },
     {
-      "key": "teenagers-2026",
-      "question": "How many teenagers aged 13 to 19 were there in 2026?",
-      "answer": 942000000,
-      "fact": "Roughly one in nine people on Earth was a teenager.",
-      "label": "Teenagers",
-      "topic": "Demographics",
+      "key": "disney-2026",
+      "question": "How many guests had Disneyland Resort welcomed by July 2026?",
+      "answer": 1000000000,
+      "fact": "A boy celebrating his eighth birthday helped unveil the new “Population 1,000,000,000” sign.",
+      "label": "Disneyland",
+      "topic": "Travel",
       "source": {
-        "publisher": "World Population Pyramid",
-        "url": "https://worldpopulationpyramid.com/world/population-by-age/"
+        "publisher": "Disney Parks",
+        "url": "https://disneyparksblog.com/dlr/disneyland-one-billionth-guest/"
       }
     },
     {
@@ -38,15 +38,15 @@
       }
     },
     {
-      "key": "cities-2026",
-      "question": "How many people lived in cities worldwide in 2026?",
-      "answer": 3730103319,
-      "fact": "The UN counts towns separately. Nearly 3 billion people lived in them.",
-      "label": "City dwellers",
-      "topic": "Geography",
+      "key": "chess-2025",
+      "question": "How many games were played on Chess.com in 2025?",
+      "answer": 6700000000,
+      "fact": "In December 2025, you could lose a game of chess to a bot called Leftover Turkey.",
+      "label": "Chess.com",
+      "topic": "Games",
       "source": {
-        "publisher": "UN · Table F01",
-        "url": "https://population.un.org/wup/downloads"
+        "publisher": "Chess.com",
+        "url": "https://www.chess.com/blog/chesscom/chess-coms-10-new-years-resolutions-for-2026"
       }
     },
     {
