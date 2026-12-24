@@ -14,39 +14,39 @@
       }
     },
     {
-      "key": "cooking-fuels-2025",
-      "question": "How many people relied on polluting cooking methods in 2025?",
-      "answer": 2000000000,
-      "fact": "About half of those without clean cooking options lived in sub-Saharan Africa.",
-      "label": "Cooking fuels",
-      "topic": "Resources",
-      "source": {
-        "publisher": "IEA",
-        "url": "https://www.iea.org/reports/world-energy-outlook-2026/executive-summary"
-      }
-    },
-    {
-      "key": "ages-65-plus-2026",
-      "question": "How many people worldwide were 65 or older in 2026?",
-      "answer": 880000000,
-      "fact": "Women outnumbered men in this age group by about 97 million.",
-      "label": "Ages 65+",
-      "topic": "Demographics",
-      "source": {
-        "publisher": "World Population Pyramid",
-        "url": "https://worldpopulationpyramid.com/world/population-by-age/"
-      }
-    },
-    {
-      "key": "mobile-subscribers-2026",
-      "question": "How many people had a mobile subscription in April 2026?",
-      "answer": 5830000000,
-      "fact": "The number of subscribers rose by 103 million in just a year.",
-      "label": "Mobile subscribers",
+      "key": "ikea-food-2025",
+      "question": "In 2025, how many meatballs and alternatives did IKEA say it sold a year?",
+      "answer": 1400000000,
+      "fact": "IKEA UK once made a Christmas meatball the size of a turkey and a plant ball the size of a cabbage.",
+      "label": "IKEA meatballs",
       "topic": "Everyday life",
       "source": {
-        "publisher": "DataReportal",
-        "url": "https://datareportal.com/reports/digital-2026-mid-year-global-update-report"
+        "publisher": "IKEA",
+        "url": "https://www.ikea.com/global/en/stories/our-roots/meatball-40-years-251024/"
+      }
+    },
+    {
+      "key": "blood-moon-2026",
+      "question": "How many people could see the March 2026 blood moon from home?",
+      "answer": 3400000000,
+      "fact": "Totality lasted 58 minutes. In the UK, the next blood moon falls on New Year’s Eve 2028.",
+      "label": "Blood moon",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Time and Date",
+        "url": "https://www.timeanddate.com/eclipse/lunar/2026-march-3"
+      }
+    },
+    {
+      "key": "santa-presents-2025",
+      "question": "How many presents did NORAD’s Santa tracker count in 2025?",
+      "answer": 8231970628,
+      "fact": "NORAD’s tracker even showed Santa flying over the International Space Station.",
+      "label": "Santa’s gifts",
+      "topic": "Travel",
+      "source": {
+        "publisher": "WMTV",
+        "url": "https://www.wmtv15news.com/2025/12/26/norad-announces-number-presents-delivered-by-santa-2025/"
       }
     },
     {
