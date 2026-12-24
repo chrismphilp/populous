@@ -1,16 +1,9 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { bandSize, ScoreBands, scoreLimit, type ScoreDistribution } from "../distribution";
+import { bandSize, ScoreBands, type ScoreDistribution } from "../distribution";
 import type { DailyScore } from "../history";
+import { ensureScoreSchema } from "./scoreSchema";
 
 type ScoreGroup = { band: number; players: number; total: number; higher: number };
-
-// Bootstrap the table on the first request, including a newly provisioned Worker.
-const schema = `CREATE TABLE IF NOT EXISTS daily_scores (
-  day TEXT NOT NULL,
-  entry TEXT NOT NULL,
-  points INTEGER NOT NULL CHECK (points BETWEEN 0 AND ${scoreLimit}),
-  PRIMARY KEY (day, entry)
-) WITHOUT ROWID`;
 
 function distribution(groups: ScoreGroup[]): ScoreDistribution {
   const counts = Array<number>(ScoreBands.Count).fill(0);
@@ -27,7 +20,8 @@ function distribution(groups: ScoreGroup[]): ScoreDistribution {
 }
 
 export async function compareScores(db: D1Database, score: DailyScore, entry?: string) {
-  const statements = [db.prepare(schema)];
+  await ensureScoreSchema(db);
+  const statements = [];
   if (entry) {
     statements.push(
       db.prepare(`INSERT INTO daily_scores (day, entry, points) VALUES (?, ?, ?)

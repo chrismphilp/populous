@@ -121,6 +121,7 @@ test("invalid entries and extra data never reach the scoreboard", async ({ reque
   for (const data of [
     { ...score, points: -1 }, { ...score, points: 5001 }, { ...score, points: 1.5 },
     { ...score, day: previousDay(previousDay(day)) }, { ...score, day: "2099-01-01" },
+    { ...score, created_at: "2026-12-24 12:00:00" },
     { ...score, entry: "" }, { ...score, guesses: [1, 2, 3, 4, 5] },
   ]) {
     expect((await request.post("/api/scores", { data })).status()).toBe(400);

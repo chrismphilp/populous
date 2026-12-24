@@ -39,6 +39,8 @@ The results chart groups scores in 250-point ranges. The gold bar marks your ran
 
 After the last answer the browser submits the London quiz date, a random key saved with that day's play and the total points. Cloudflare D1 keeps the first score per daily key indefinitely. Each chart uses only its own quiz date and receives counts, rank and average.
 
+D1 sets `created_at` to the UTC time of the first insert. Retries keep the original timestamp. The London quiz date stays in `day` even if a player finishes after midnight. Scores saved before timestamps were introduced receive the time of the upgrade because their original submission times are unknown.
+
 The public API accepts today's and yesterday's quizzes so a game can finish across London midnight. This window leaves older scores intact. Quizzes played before launch contribute if their results are reopened while the quiz is active. Gameplay, local history and sharing still work if D1 is unavailable.
 
 The scores are self-reported. The server validates the date, key and score range. A new browser or cleared storage can create another entry. Guesses never leave the browser.
@@ -47,7 +49,7 @@ The scores are self-reported. The server validates the date, key and score range
 
 Cloudflare runs `npm run build` and then `npx wrangler deploy`. The build runs OpenNext, which calls `npm run build:next` and packages the Worker and its configuration in `.open-next/`. To test both stages locally without publishing, run `npm run build` followed by `npx opennextjs-cloudflare deploy --dry-run`.
 
-`npm run dev` uses Wrangler's local D1 simulation under `.wrangler/`. The [Worker configuration](wrangler.jsonc) requests the `DAILY_SCORES` binding. [Wrangler provisions D1](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning) on first deployment. The [score repository](src/quiz/server/scoreRepository.ts) creates the table on first use.
+`npm run dev` uses Wrangler's local D1 simulation under `.wrangler/`. The [Worker configuration](wrangler.jsonc) requests the `DAILY_SCORES` binding. [Wrangler provisions D1](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning) on first deployment. The [schema setup](src/quiz/server/scoreSchema.ts) creates or upgrades the score table on the first score request.
 
 ## Local saves
 
