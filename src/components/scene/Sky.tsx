@@ -28,6 +28,7 @@ export const Sky = memo(function Sky() {
         className="horizon bottom-(--ground) h-[min(13%,11vw)] w-full bg-[url('/art/horizon.png')]
           bg-size-[auto_100%] bg-bottom bg-repeat-x tall:h-[9%]"
       />
+      <div className="wolf-sleigh left-0 overflow-hidden" />
       <HowlingWolf />
       <Footprints />
       <div className="outpost">

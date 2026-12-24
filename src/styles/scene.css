@@ -37,6 +37,55 @@
       radial-gradient(#dfdcde 1px, transparent 1.5px) 32px 44% / 279px 3px repeat-x;
   }
 
+  /* Keep the distant driver about half as tall as the man at the outpost. */
+  :root:not([data-theme="dark"]) [data-phase="landing"] .wolf-sleigh {
+    @apply block;
+  }
+
+  .wolf-sleigh {
+    @apply hidden opacity-85;
+    --sleigh-size: clamp(min(56px, 12svh), var(--outpost-width) * .34, 192px);
+    /* Keep each 120 × 30 frame aligned to whole CSS pixels. */
+    --sleigh-width: round(nearest, var(--sleigh-size), 4px);
+    width: var(--sleigh-width);
+    aspect-ratio: 120 / 30;
+    bottom: calc(var(--ground) - var(--sleigh-width) / 20);
+    transform: translateX(calc(50vw - 50%));
+    animation: cross-snow 14s linear infinite;
+    /* Each planted paw moves back 6 pixels per pose, or 72 pixels per second. */
+    @supports (animation-duration: calc(1s * (1px / 1px))) {
+      animation-duration: calc((100vw / var(--sleigh-width) + 1) * 120 / 72 * 1s);
+    }
+
+    /* Fit the still frame between the outpost and surveyor with reduced motion. */
+    @media (max-width: 500px) {
+      transform: translateX(calc(56vw - 50%));
+    }
+
+    @variant phone-landscape {
+      --sleigh-size: 16svh;
+      bottom: calc(var(--ground) - var(--sleigh-width) / 8);
+      transform: translateX(calc(68vw - 50%));
+    }
+  }
+
+  /* Hold each wolf pose for two frames while the scarf and snow move at 24 fps. */
+  .wolf-sleigh::before {
+    content: "";
+    @apply block h-full w-[2400%];
+    background: url(/art/wolf-sleigh.png) left / 100% 100% no-repeat;
+    animation: gallop 1s steps(24) infinite;
+  }
+
+  @keyframes gallop {
+    to { transform: translateX(-100%); }
+  }
+
+  @keyframes cross-snow {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
   :root:not([data-theme="dark"]) .howling-wolf { @apply hidden; }
   .howling-wolf {
     /* One wolf pixel matches a pixel of the 114-column surveyor. */

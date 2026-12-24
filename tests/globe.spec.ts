@@ -34,6 +34,7 @@ test("the home screen shows the winter outpost, waving flag and surveyor", async
     "/art/outpost.png",
     "/art/snowman-and-hat.png",
     "/art/flag.png",
+    "/art/wolf-sleigh.png",
   ]));
   expect(resources.filter((path) => path === "/art/cloudscape.png")).toHaveLength(1);
   expect(resources).not.toContain("/art/world.webp");
@@ -72,14 +73,73 @@ test("the globe keeps its home position as each countdown appears and disappears
   expect(await globe.boundingBox()).toEqual(home);
 });
 
-test("the flag and chimney smoke respect reduced motion on the home screen", async ({ page }) => {
+test("the flag, chimney smoke and sleigh respect reduced motion on the home screen", async ({ page }) => {
   await page.goto("/");
   const animations = () => page.locator(".sky").evaluate((sky) =>
     sky.getAnimations({ subtree: true }).map((a) => (a as CSSAnimation).animationName).sort()
   );
   await expect.poll(animations).toEqual([]);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect.poll(animations).toEqual(["flutter", "rise", "rise", "rise"]);
+  await expect.poll(animations).toEqual(["cross-snow", "flutter", "gallop", "rise", "rise", "rise"]);
+});
+
+test("the sleigh crosses the snowline from right to left only on the daytime home screen", async ({ page }) => {
+  await page.goto("/");
+  const sleigh = page.locator(".wolf-sleigh");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  await expect(sleigh).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(sleigh).toHaveCSS("animation-name", "cross-snow");
+
+  const [start, middle, end] = await sleigh.evaluate((team) => {
+    const [crossing] = team.getAnimations();
+    crossing.pause();
+    const duration = Number(crossing.effect?.getComputedTiming().duration);
+    // Sample just before the loop restarts on the right.
+    return [0, 0.5, 0.9999].map((fraction) => {
+      crossing.currentTime = fraction * duration;
+      const { left, right, width, top, bottom } = team.getBoundingClientRect();
+      return { left, right, width, top, bottom };
+    });
+  });
+  const forest = await page.locator(".horizon").boundingBox();
+  if (!forest) throw new Error("The tree line is missing");
+  expect(start.left).toBeCloseTo(forest.width);
+  expect(middle.left + middle.width / 2).toBeCloseTo(forest.width / 2);
+  expect(end.right).toBeCloseTo(0, 0);
+  expect(middle.top).toBeLessThan(forest.y + forest.height);
+  expect(middle.bottom).toBeGreaterThan(forest.y + forest.height);
+
+  await toggle.click();
+  await expect(sleigh).toBeHidden();
+  await toggle.click();
+  await expect(sleigh).toBeVisible();
+  await page.getByRole("button", { name: "Start Game" }).click();
+  await expect(sleigh).toBeHidden();
+  await page.getByRole("button", { name: /^Home/ }).click();
+  await expect(sleigh).toBeVisible();
+});
+
+test("the globe and Start button leave a clear lane for the sleigh", async ({ page }) => {
+  await page.goto("/");
+  const viewports = [
+    [320, 320], [320, 568], [512, 256], [568, 240], [653, 280], [844, 390],
+    [768, 2560], [960, 540], [1280, 660], [2560, 1440], [5120, 1440],
+  ];
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height });
+    const sleigh = await page.locator(".wolf-sleigh").boundingBox();
+    const globe = await page.locator(".globe").boundingBox();
+    const button = await page.getByRole("button", { name: "Start Game" }).boundingBox();
+    const house = await page.locator(".outpost").boundingBox();
+    if (!sleigh || !globe || !button || !house) throw new Error("Missing home screen elements");
+    expect(sleigh.height).toBeLessThan(house.height / 5);
+    expect(sleigh.y).toBeGreaterThan(globe.y + globe.height);
+    expect(sleigh.y + sleigh.height).toBeLessThanOrEqual(height);
+    expect(button.y + button.height).toBeLessThanOrEqual(height);
+    expect(button.y > sleigh.y + sleigh.height || button.y + button.height < sleigh.y).toBe(true);
+    if (width > 920) expect(button.x + button.width / 2).toBeCloseTo(width / 2, 0);
+  }
 });
 
 test("city lights follow the rotating map only at night and pause with it", async ({ page }) => {
