@@ -5,6 +5,13 @@
   initial-value: 114px;
 }
 
+/* Resolve viewport units before passing the crossing time to linear() in Chromium. */
+@property --sleigh-crossing-seconds {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 14;
+}
+
 @layer components {
   .sky {
     --ground: 27%;
@@ -51,11 +58,16 @@
     aspect-ratio: 120 / 30;
     bottom: calc(var(--ground) - var(--sleigh-width) / 20);
     transform: translateX(calc(50vw - 50%));
-    animation: cross-snow 14s linear infinite;
+
     /* Each planted paw moves back 6 pixels per pose, or 72 pixels per second. */
     @supports (animation-duration: calc(1s * (1px / 1px))) {
-      animation-duration: calc((100vw / var(--sleigh-width) + 1) * 120 / 72 * 1s);
+      --sleigh-crossing-seconds: calc((100vw / var(--sleigh-width) + 1) * 120 / 72);
     }
+
+    /* Hold the final position offscreen for 20 seconds after each crossing. */
+    --cycle-seconds: calc(var(--sleigh-crossing-seconds) + 20);
+    --exit-point: calc(100% * var(--sleigh-crossing-seconds) / var(--cycle-seconds));
+    animation: cross-snow calc(var(--cycle-seconds) * 1s) linear(0, 1 var(--exit-point), 1) infinite;
 
     /* Fit the still frame between the outpost and surveyor with reduced motion. */
     @media (max-width: 500px) {

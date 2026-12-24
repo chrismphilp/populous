@@ -83,7 +83,7 @@ test("the flag, chimney smoke and sleigh respect reduced motion on the home scre
   await expect.poll(animations).toEqual(["cross-snow", "flutter", "gallop", "rise", "rise", "rise"]);
 });
 
-test("the sleigh crosses the snowline from right to left only on the daytime home screen", async ({ page }) => {
+test("the daytime sleigh waits 20 seconds offscreen between crossings", async ({ page }) => {
   await page.goto("/");
   const sleigh = page.locator(".wolf-sleigh");
   const toggle = page.getByRole("button", { name: "Dark mode" });
@@ -91,13 +91,13 @@ test("the sleigh crosses the snowline from right to left only on the daytime hom
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(sleigh).toHaveCSS("animation-name", "cross-snow");
 
-  const [start, middle, end] = await sleigh.evaluate((team) => {
+  const [start, middle, exit, waiting, nextPass] = await sleigh.evaluate((team) => {
     const [crossing] = team.getAnimations();
     crossing.pause();
-    const duration = Number(crossing.effect?.getComputedTiming().duration);
-    // Sample just before the loop restarts on the right.
-    return [0, 0.5, 0.9999].map((fraction) => {
-      crossing.currentTime = fraction * duration;
+    const cycle = Number(crossing.effect?.getComputedTiming().duration);
+    const travel = cycle - 20_000;
+    return [0, travel / 2, travel, cycle - 1, cycle + travel / 2].map((time) => {
+      crossing.currentTime = time;
       const { left, right, width, top, bottom } = team.getBoundingClientRect();
       return { left, right, width, top, bottom };
     });
@@ -106,7 +106,9 @@ test("the sleigh crosses the snowline from right to left only on the daytime hom
   if (!forest) throw new Error("The tree line is missing");
   expect(start.left).toBeCloseTo(forest.width);
   expect(middle.left + middle.width / 2).toBeCloseTo(forest.width / 2);
-  expect(end.right).toBeCloseTo(0, 0);
+  expect(exit.right).toBeCloseTo(0, 1);
+  expect(waiting.right).toBeCloseTo(0, 1);
+  expect(nextPass.left).toBeCloseTo(middle.left, 1);
   expect(middle.top).toBeLessThan(forest.y + forest.height);
   expect(middle.bottom).toBeGreaterThan(forest.y + forest.height);
 
