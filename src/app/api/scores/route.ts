@@ -26,7 +26,7 @@ async function compare(input: z.infer<typeof score>, entry?: string) {
   try {
     const { env } = await getCloudflareContext({ async: true });
     const result = await compareScores(
-      env.DAILY_SCORES, { day: input.day as QuizDay, points: input.points }, yesterday, entry,
+      env.DAILY_SCORES, { day: input.day as QuizDay, points: input.points }, entry,
     );
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch {

@@ -37,7 +37,9 @@ Open [localhost:3000](http://localhost:3000).
 
 The results chart groups scores in 250-point ranges. The gold bar marks your range. Your rank is one plus the number of higher totals, so ties share a rank. The average on this chart covers everyone who submitted a score for that quiz. Returning to the tab refreshes the comparison.
 
-After the last answer the browser submits the London quiz date, a random key saved with that day's play and the total points. Cloudflare D1 accepts the first score per key. It keeps the current and previous quiz dates so a game can finish across midnight. A new submission clears earlier days. The chart only receives counts, rank and average. Quizzes played before launch contribute if their results are reopened while the quiz is active. Gameplay, local history and sharing still work if D1 is unavailable.
+After the last answer the browser submits the London quiz date, a random key saved with that day's play and the total points. Cloudflare D1 keeps the first score per daily key indefinitely. Each chart uses only its own quiz date and receives counts, rank and average.
+
+The public API accepts today's and yesterday's quizzes so a game can finish across London midnight. This window leaves older scores intact. Quizzes played before launch contribute if their results are reopened while the quiz is active. Gameplay, local history and sharing still work if D1 is unavailable.
 
 The scores are self-reported. The server validates the date, key and score range. A new browser or cleared storage can create another entry. Guesses never leave the browser.
 

@@ -26,13 +26,10 @@ function distribution(groups: ScoreGroup[]): ScoreDistribution {
   return { counts, players, rank, average: Math.round(total / Math.max(players, 1)) };
 }
 
-export async function compareScores(
-  db: D1Database, score: DailyScore, oldestDay: string, entry?: string,
-) {
+export async function compareScores(db: D1Database, score: DailyScore, entry?: string) {
   const statements = [db.prepare(schema)];
   if (entry) {
     statements.push(
-      db.prepare("DELETE FROM daily_scores WHERE day < ?").bind(oldestDay),
       db.prepare(`INSERT INTO daily_scores (day, entry, points) VALUES (?, ?, ?)
                   ON CONFLICT (day, entry) DO NOTHING`).bind(score.day, entry, score.points),
     );

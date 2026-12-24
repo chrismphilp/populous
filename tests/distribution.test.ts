@@ -9,19 +9,18 @@ test("score bands include both endpoints and put 250 on the right of the boundar
   assert.deepEqual([0, 249, 250, 4_999, 5_000].map(scoreBand), [0, 0, 1, 19, 19]);
 });
 
-test("local D1 counts daily keys once and ranks tied scores independently of their bars", async (t) => {
+test("D1 retains each day's scores, counts keys once and ranks ties independently of the bars", async (t) => {
   const local = await getPlatformProxy<{ DAILY_SCORES: D1Database }>({
     remoteBindings: false, persist: false,
   });
   t.after(() => local.dispose());
   const db = local.env.DAILY_SCORES;
   const day = "2026-12-24";
-  const yesterday = "2026-12-23";
-  const compare = (points: number, entry?: string) =>
-    compareScores(db, { day, points }, yesterday, entry);
+  const previousScore = { day: "2026-12-23", points: 500 } as const;
+  const compare = (points: number, entry?: string) => compareScores(db, { day, points }, entry);
 
   assert.equal((await compare(0)).players, 0);
-  await compareScores(db, { day: yesterday, points: 500 }, yesterday, "previous");
+  await compareScores(db, previousScore, "previous");
   const first = await compare(0, "one");
   assert.equal(first.players, 1);
   assert.equal(first.average, 0);
@@ -42,7 +41,10 @@ test("local D1 counts daily keys once and ranks tied scores independently of the
   assert.equal((await compare(3334)).rank, 2);
   assert.equal((await compare(5000)).rank, 1);
 
-  await compareScores(db, { day: "2026-12-25", points: 2500 }, day, "six");
-  const remaining = await db.prepare("SELECT DISTINCT day FROM daily_scores ORDER BY day").all();
-  assert.deepEqual(remaining.results, [{ day }, { day: "2026-12-25" }]);
+  const later = await compareScores(db, { day: "2027-01-01", points: 2500 }, "six");
+  assert.equal(later.players, 1);
+  const historical = await compareScores(db, previousScore);
+  assert.equal(historical.players, 1);
+  assert.equal(historical.average, 500);
+  assert.deepEqual(await compare(3333), scores);
 });
