@@ -38,15 +38,15 @@
       }
     },
     {
-      "key": "santa-presents-2025",
-      "question": "How many presents did NORAD’s Santa tracker count in 2025?",
-      "answer": 8231970628,
-      "fact": "NORAD’s tracker even showed Santa flying over the International Space Station.",
-      "label": "Santa’s gifts",
-      "topic": "Travel",
+      "key": "mince-pies-2026",
+      "question": "🥧 According to 2026 estimates, how many mince pies do Brits eat each year?",
+      "answer": 800000000,
+      "fact": "The world’s largest mince pie weighed over a tonne and contained more than a million currants.",
+      "label": "Mince pies",
+      "topic": "Food",
       "source": {
-        "publisher": "WMTV",
-        "url": "https://www.wmtv15news.com/2025/12/26/norad-announces-number-presents-delivered-by-santa-2025/"
+        "publisher": "Mint",
+        "url": "https://www.livemint.com/mint-lounge/mince-pies-london-christmas-food-history-11796901866610.html"
       }
     },
     {

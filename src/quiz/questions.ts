@@ -3,6 +3,7 @@ import { PopulationScale, QuizRules } from "./rules";
 
 export enum Topic {
   EverydayLife = "Everyday life",
+  Food = "Food",
   Geography = "Geography",
   Culture = "Culture",
   Resources = "Resources",
