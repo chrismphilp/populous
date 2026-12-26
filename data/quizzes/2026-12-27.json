@@ -15,9 +15,9 @@
     },
     {
       "key": "us-parks-2025",
-      "question": "How many recreation visits did US park service sites log in 2025?",
+      "question": "How many recreational visits did US park service sites log in 2025?",
       "answer": 323014305,
-      "fact": "Visitors stayed overnight more than 13 million times that year.",
+      "fact": "The Blue Ridge Parkway outdrew the Grand Canyon, Yellowstone and Yosemite combined.",
       "label": "US park visits",
       "topic": "Nature",
       "source": {
@@ -41,7 +41,8 @@
       "key": "whatsapp-users-2025",
       "question": "What user milestone did WhatsApp pass in 2025?",
       "answer": 3000000000,
-      "fact": "People in over 180 countries used WhatsApp that year.",
+      "fact": "At one message a second, it would take over 3,000 years to read a single day’s WhatsApp messages.",
+      "factSource": "https://blog.whatsapp.com/helping-billions-ring-in-the-new-year-on-whatsapp",
       "label": "WhatsApp users",
       "topic": "Everyday life",
       "source": {
@@ -53,7 +54,8 @@
       "key": "lac-2026",
       "question": "In mid-2026, how many people lived in Latin America and the Caribbean?",
       "answer": 672135561,
-      "fact": "More than four in five people in the region lived in urban areas.",
+      "fact": "At least 5,000 people speak Welsh in Patagonia, Argentina, some 7,000 miles from Wales.",
+      "factSource": "https://wales.britishcouncil.org/en/press-office/British-Council-launches-search-for-Welsh-teachers-to-embark-on-a-Patagonian-adventure",
       "label": "LatAm & Caribbean",
       "topic": "Geography",
       "source": {
