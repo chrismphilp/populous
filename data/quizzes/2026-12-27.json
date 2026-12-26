@@ -26,15 +26,15 @@
       }
     },
     {
-      "key": "ages-15-24-2025",
-      "question": "How many people were aged 15 to 24 in 2025?",
-      "answer": 1283150000,
-      "fact": "Nearly 60% of the world’s 15 to 24-year-olds lived in just ten countries.",
-      "label": "Ages 15–24",
-      "topic": "Demographics",
+      "key": "south-korea-noodles-2025",
+      "question": "How many servings of instant noodles did South Koreans eat in 2025?",
+      "answer": 4061000000,
+      "fact": "That’s about 3,900 servings in the 30 seconds you get to answer a question.",
+      "label": "Instant noodles",
+      "topic": "Food",
       "source": {
-        "publisher": "UN DESA",
-        "url": "https://indonesia.un.org/sites/default/files/2026-03/UN%20DESA%20World%20Population%20Highlights%202026%20-%20Youth.pdf#page=74"
+        "publisher": "WINA",
+        "url": "https://www.instantnoodles.org/en/noodles/demand/table/index.html"
       }
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "key": "lac-2026",
-      "question": "How many lived in Latin America and the Caribbean in mid-2026?",
+      "question": "In mid-2026, how many people lived in Latin America and the Caribbean?",
       "answer": 672135561,
       "fact": "More than four in five people in the region lived in urban areas.",
       "label": "LatAm & Caribbean",
