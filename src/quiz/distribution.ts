@@ -12,7 +12,7 @@ type ScoreSummary = Readonly<{
 
 export type ScoreDistribution = ScoreSummary & Readonly<{
   players: number;
-  withSimulation?: ScoreSummary & { simulatedCount: number };
+  benchmark?: ScoreSummary & { size: number };
 }>;
 
 export const scoreLimit = maximumScore(QuizRules.QuestionsPerDay);

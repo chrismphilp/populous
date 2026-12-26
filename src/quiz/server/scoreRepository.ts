@@ -1,5 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import schedule from "../../../data/simulated-scores.json" with { type: "json" };
+import schedule from "../../../data/score-benchmarks.json" with { type: "json" };
 import type { QuizDay } from "../daily";
 import { bandSize, scoreBand, ScoreBands, type ScoreDistribution } from "../distribution";
 import type { DailyScore } from "../history";
@@ -7,7 +7,7 @@ import { ensureScoreSchema } from "./scoreSchema";
 
 type ScoreGroup = { band: number; players: number; total: number; higher: number };
 
-const simulatedScores: Partial<Record<QuizDay, readonly number[]>> = schedule;
+const benchmarks: Partial<Record<QuizDay, readonly number[]>> = schedule;
 
 function distribution(groups: ScoreGroup[], score: DailyScore): ScoreDistribution {
   const counts = Array<number>(ScoreBands.Count).fill(0);
@@ -21,11 +21,12 @@ function distribution(groups: ScoreGroup[], score: DailyScore): ScoreDistributio
     rank += group.higher;
   }
 
-  // Older clients cannot label simulated scores, so the original fields stay real-only.
-  const real = { counts, players, rank, average: Math.round(total / Math.max(players, 1)) };
-  const samples = simulatedScores[score.day];
-  if (!samples) return real;
+  // Keep player statistics independent of the daily benchmark.
+  const submissions = { counts, players, rank, average: Math.round(total / Math.max(players, 1)) };
+  const samples = benchmarks[score.day];
+  if (!samples) return submissions;
 
+  const size = players + samples.length;
   const combined = [...counts];
   for (const points of samples) {
     combined[scoreBand(points)]++;
@@ -34,12 +35,12 @@ function distribution(groups: ScoreGroup[], score: DailyScore): ScoreDistributio
   }
 
   return {
-    ...real,
-    withSimulation: {
+    ...submissions,
+    benchmark: {
       counts: combined,
-      simulatedCount: samples.length,
+      size,
       rank,
-      average: Math.round(total / (players + samples.length)),
+      average: Math.round(total / size),
     },
   };
 }

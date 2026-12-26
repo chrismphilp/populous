@@ -3,24 +3,23 @@ import { previousDay, quizDay } from "../src/quiz/daily";
 import { scoreBand } from "../src/quiz/distribution";
 import { completeQuiz } from "./completeQuiz";
 
-test("the chart labels simulated scores and the player marker clears every bar", async ({ page }) => {
+test("the chart shows only the benchmark rank and average above the player marker", async ({ page }) => {
   await page.route("**/api/scores", (route) => route.fulfill({
     json: {
       counts: [0, 1, 2, 3, 4, 44, 1, 31, 17, 22, 25, 24, 19, 17, 10, 6, 5, 3, 2, 1],
       players: 237, rank: 155, average: 2580,
-      withSimulation: {
+      benchmark: {
         counts: [0, 1, 2, 3, 5, 45, 1, 32, 18, 23, 26, 25, 20, 18, 11, 6, 5, 3, 2, 1],
-        simulatedCount: 10, rank: 162, average: 2590,
+        size: 247, rank: 162, average: 2590,
       },
     },
   }));
   await page.goto("/");
   await completeQuiz(page);
   const chart = page.getByRole("figure");
-  await expect(chart).toContainText("Rank 162 of 247");
-  await expect(chart).toContainText("Average 2,590");
+  const caption = chart.locator("figcaption");
+  await expect(caption.locator(":scope > span")).toHaveText(["Benchmark rank 162 of 247 scores", "Average 2,590"]);
   await expect(chart.locator("li").nth(5)).toContainText("45 scores");
-  const note = chart.getByText("Includes 10 simulated scores");
   await page.evaluate(() => document.fonts.ready);
   for (const [width, height] of [
     [280, 653], [320, 568], [390, 844], [568, 320], [667, 375],
@@ -28,7 +27,7 @@ test("the chart labels simulated scores and the player marker clears every bar",
   ]) {
     const size = width + "x" + height;
     await page.setViewportSize({ width, height });
-    await expect(note, size).toBeInViewport({ ratio: 1 });
+    await expect(caption, size).toBeInViewport({ ratio: 1 });
     await expect(chart, size).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole("button", { name: "Share Results" }), size).toBeInViewport({ ratio: 1 });
     const marker = await chart.getByText("You", { exact: true }).boundingBox();
@@ -88,9 +87,7 @@ test("comparison requests contain a daily key and a total, including after reloa
   await page.goto("/");
   await completeQuiz(page);
   const chart = page.getByRole("figure", { name: "Daily score distribution" });
-  await expect(chart).toContainText("Rank 3 of 3");
-  await expect(chart).toContainText("Average 3,967");
-  await expect(chart).not.toContainText("simulated");
+  await expect(chart.locator("figcaption > span")).toHaveText(["Rank 3 of 3 scores", "Average 3,967"]);
   expect(entries).toHaveLength(1);
   const points = await page.locator(".summary-panel > p strong").innerText();
   expect(entries[0]).toEqual({

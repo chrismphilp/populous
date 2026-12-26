@@ -8,10 +8,11 @@ type ScoreChartProps = { points: number; comparison: Comparison };
 export function ScoreChart({ points, comparison }: ScoreChartProps) {
   const { scores, retry } = comparison;
   const selected = scoreBand(points);
-  const summary = scores?.withSimulation ?? scores;
-  const simulatedCount = scores?.withSimulation?.simulatedCount ?? 0;
-  const scoreCount = (scores?.players ?? 0) + simulatedCount;
+  const summary = scores?.benchmark ?? scores;
+  const scoreCount = scores?.benchmark?.size ?? scores?.players ?? 0;
   const counts = summary?.counts ?? Array<number>(ScoreBands.Count).fill(0);
+  let rankLabel = "Rank";
+  if (scores?.benchmark) rankLabel = "Benchmark rank";
 
   return (
     <figure className="score-chart" aria-label="Daily score distribution">
@@ -28,12 +29,9 @@ export function ScoreChart({ points, comparison }: ScoreChartProps) {
         {summary && scoreCount > 1 && (
           <>
             <span>
-              Rank <strong>{formatNumber(summary.rank)}</strong> of {formatNumber(scoreCount)}
+              {rankLabel} <strong>{formatNumber(summary.rank)}</strong> of {formatNumber(scoreCount)}
               <span className="max-[440px]:sr-only phone-landscape:sr-only"> scores</span>
             </span>
-            {simulatedCount > 0 && (
-              <span className="simulation-note">Includes {simulatedCount} simulated scores</span>
-            )}
             <span>Average <strong>{formatNumber(summary.average)}</strong></span>
           </>
         )}

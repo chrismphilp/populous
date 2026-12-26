@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getPlatformProxy } from "wrangler";
 import type { D1Database } from "@cloudflare/workers-types";
-import schedule from "../data/simulated-scores.json" with { type: "json" };
+import schedule from "../data/score-benchmarks.json" with { type: "json" };
 import { quizDay } from "../src/quiz/daily";
 import { scoreBand, ScoreBands, scoreLimit } from "../src/quiz/distribution";
 import { compareScores } from "../src/quiz/server/scoreRepository";
@@ -51,7 +51,7 @@ test("D1 retains each day's scores, counts keys once and ranks ties independentl
   assert.deepEqual(await compare(3333), scores);
 });
 
-test("only the ten London quizzes from Boxing Day have 5–10 simulated scores", () => {
+test("only the ten London quizzes from Boxing Day have 5–10 benchmark scores", () => {
   const days = Array.from({ length: 10 }, (_, offset) => quizDay(new Date(Date.UTC(2026, 11, 26 + offset))));
   assert.deepEqual(Object.keys(schedule).sort(), days);
   const sizes = Object.values(schedule).map((samples) => samples.length);
@@ -62,7 +62,7 @@ test("only the ten London quizzes from Boxing Day have 5–10 simulated scores",
   }
 });
 
-test("simulated scores affect daily bars, ties and averages without creating D1 submissions", async (t) => {
+test("daily benchmarks account for ties and averages without creating D1 submissions", async (t) => {
   const local = await getPlatformProxy<{ DAILY_SCORES: D1Database }>({
     remoteBindings: false, persist: false,
   });
@@ -70,7 +70,7 @@ test("simulated scores affect daily bars, ties and averages without creating D1 
   const db = local.env.DAILY_SCORES;
   for (const day of ["2026-12-25", "2027-01-05"] as const) {
     const outside = await compareScores(db, { day, points: 0 });
-    assert.equal(outside.withSimulation, undefined);
+    assert.equal(outside.benchmark, undefined);
     assert.equal(outside.players, 0);
   }
 
@@ -87,9 +87,9 @@ test("simulated scores affect daily bars, ties and averages without creating D1 
     const totals = [...samples, 0, score.points];
     const counts = Array<number>(ScoreBands.Count).fill(0);
     for (const points of totals) counts[scoreBand(points)]++;
-    assert.deepEqual(result.withSimulation, {
+    assert.deepEqual(result.benchmark, {
       counts,
-      simulatedCount: samples.length,
+      size: totals.length,
       rank: 1 + totals.filter((points) => points > score.points).length,
       average: Math.round(totals.reduce((sum, n) => sum + n, 0) / totals.length),
     }, day);
