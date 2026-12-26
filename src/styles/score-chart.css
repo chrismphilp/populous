@@ -28,6 +28,10 @@
   }
   .score-chart figcaption > :only-child { @apply mx-auto; }
   .score-chart figcaption strong { @apply font-semibold text-ink; }
+  .simulation-note { @apply font-sans text-[.95em]; }
+  @container score-chart (width < 62ch) {
+    .simulation-note { @apply order-last basis-full; }
+  }
   .score-chart button { @apply min-h-6; }
   .score-bars {
     @apply relative grid grid-flow-col auto-cols-fr items-end gap-[clamp(2px,.4vw,5px)];

@@ -4,11 +4,15 @@ export enum ScoreBands {
   Count = 20,
 }
 
-export type ScoreDistribution = Readonly<{
+type ScoreSummary = Readonly<{
   counts: readonly number[];
-  players: number;
   rank: number;
   average: number;
+}>;
+
+export type ScoreDistribution = ScoreSummary & Readonly<{
+  players: number;
+  withSimulation?: ScoreSummary & { simulatedCount: number };
 }>;
 
 export const scoreLimit = maximumScore(QuizRules.QuestionsPerDay);

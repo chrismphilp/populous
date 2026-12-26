@@ -35,7 +35,9 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Daily score comparison
 
-The results chart groups scores in 250-point ranges. The gold bar marks your range. Your rank is one plus the number of higher totals, so ties share a rank. The average on this chart covers everyone who submitted a score for that quiz. Returning to the tab refreshes the comparison.
+The results chart groups scores in 250-point ranges. The gold bar marks your range. Your rank is one plus the number of higher totals, so ties share a rank. The average covers all scores in the chart. Returning to the tab refreshes the comparison.
+
+From 26 December 2026 through 4 January 2027, each London quiz includes [5–10 simulated scores](data/simulated-scores.json) in the chart, rank and average. Each score was drawn once between 1,000 and 5,000 so every browser sees the same set for that date. The chart labels the simulated count. The API keeps real results in its original fields and supplies the combined comparison in `withSimulation` only for the listed dates. Simulated scores never enter D1, personal history or streaks.
 
 After the last answer the browser submits the London quiz date, a random key saved with that day's play and the total points. Cloudflare D1 keeps the first score per daily key indefinitely. Each chart uses only its own quiz date and receives counts, rank and average.
 

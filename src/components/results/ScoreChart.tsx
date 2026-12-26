@@ -8,7 +8,10 @@ type ScoreChartProps = { points: number; comparison: Comparison };
 export function ScoreChart({ points, comparison }: ScoreChartProps) {
   const { scores, retry } = comparison;
   const selected = scoreBand(points);
-  const counts = scores?.counts ?? Array<number>(ScoreBands.Count).fill(0);
+  const summary = scores?.withSimulation ?? scores;
+  const simulatedCount = scores?.withSimulation?.simulatedCount ?? 0;
+  const scoreCount = (scores?.players ?? 0) + simulatedCount;
+  const counts = summary?.counts ?? Array<number>(ScoreBands.Count).fill(0);
 
   return (
     <figure className="score-chart" aria-label="Daily score distribution">
@@ -20,15 +23,18 @@ export function ScoreChart({ points, comparison }: ScoreChartProps) {
             <button className="underline underline-offset-2" onClick={retry}>Retry</button>
           </span>
         )}
-        {scores?.players === 0 && <span>No scores yet</span>}
-        {scores?.players === 1 && <span>First score for this quiz!</span>}
-        {scores && scores.players > 1 && (
+        {summary && scoreCount === 0 && <span>No scores yet</span>}
+        {summary && scoreCount === 1 && <span>First score for this quiz!</span>}
+        {summary && scoreCount > 1 && (
           <>
             <span>
-              Rank <strong>{formatNumber(scores.rank)}</strong> of {formatNumber(scores.players)}
-              <span className="max-[440px]:sr-only phone-landscape:sr-only"> players</span>
+              Rank <strong>{formatNumber(summary.rank)}</strong> of {formatNumber(scoreCount)}
+              <span className="max-[440px]:sr-only phone-landscape:sr-only"> scores</span>
             </span>
-            <span>Average <strong>{formatNumber(scores.average)}</strong></span>
+            {simulatedCount > 0 && (
+              <span className="simulation-note">Includes {simulatedCount} simulated scores</span>
+            )}
+            <span>Average <strong>{formatNumber(summary.average)}</strong></span>
           </>
         )}
       </figcaption>

@@ -7,15 +7,15 @@ function describeBar(band: number, count: number) {
   const low = band * bandSize;
   let high = low + bandSize - 1;
   if (band === ScoreBands.Count - 1) high = scoreLimit;
-  let players = "players";
-  if (count === 1) players = "player";
-  return `${formatNumber(low)}–${formatNumber(high)} points · ${formatNumber(count)} ${players}`;
+  let unit = "scores";
+  if (count === 1) unit = "score";
+  return `${formatNumber(low)}–${formatNumber(high)} points · ${formatNumber(count)} ${unit}`;
 }
 
 export function ScoreBars({ counts, selected }: ScoreBarsProps) {
   const peak = Math.max(1, ...counts);
   return (
-    <ol className="score-bars" aria-label="Players by score range">
+    <ol className="score-bars" aria-label="Scores by range">
       {counts.map((count, band) => {
         const description = describeBar(band, count);
         return (

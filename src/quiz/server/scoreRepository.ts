@@ -1,11 +1,15 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { bandSize, ScoreBands, type ScoreDistribution } from "../distribution";
+import schedule from "../../../data/simulated-scores.json" with { type: "json" };
+import type { QuizDay } from "../daily";
+import { bandSize, scoreBand, ScoreBands, type ScoreDistribution } from "../distribution";
 import type { DailyScore } from "../history";
 import { ensureScoreSchema } from "./scoreSchema";
 
 type ScoreGroup = { band: number; players: number; total: number; higher: number };
 
-function distribution(groups: ScoreGroup[]): ScoreDistribution {
+const simulatedScores: Partial<Record<QuizDay, readonly number[]>> = schedule;
+
+function distribution(groups: ScoreGroup[], score: DailyScore): ScoreDistribution {
   const counts = Array<number>(ScoreBands.Count).fill(0);
   let players = 0;
   let rank = 1;
@@ -16,7 +20,28 @@ function distribution(groups: ScoreGroup[]): ScoreDistribution {
     total += group.total;
     rank += group.higher;
   }
-  return { counts, players, rank, average: Math.round(total / Math.max(players, 1)) };
+
+  // Older clients cannot label simulated scores, so the original fields stay real-only.
+  const real = { counts, players, rank, average: Math.round(total / Math.max(players, 1)) };
+  const samples = simulatedScores[score.day];
+  if (!samples) return real;
+
+  const combined = [...counts];
+  for (const points of samples) {
+    combined[scoreBand(points)]++;
+    total += points;
+    if (points > score.points) rank++;
+  }
+
+  return {
+    ...real,
+    withSimulation: {
+      counts: combined,
+      simulatedCount: samples.length,
+      rank,
+      average: Math.round(total / (players + samples.length)),
+    },
+  };
 }
 
 export async function compareScores(db: D1Database, score: DailyScore, entry?: string) {
@@ -36,5 +61,5 @@ export async function compareScores(db: D1Database, score: DailyScore, entry?: s
   `).bind(bandSize, ScoreBands.Count - 1, score.points, score.day));
 
   const batch = await db.batch<ScoreGroup>(statements);
-  return distribution(batch[batch.length - 1].results);
+  return distribution(batch[batch.length - 1].results, score);
 }
