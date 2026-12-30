@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-02",
+  "questions": [
+    {
+      "key": "birds-2025",
+      "question": "How many birds flew south over the US on the night of 25 September 2025?",
+      "answer": 1200000000,
+      "fact": "About one in ten birds in North America was in the air at the same time.",
+      "label": "Bird migration",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Cornell Lab",
+        "url": "https://www.birds.cornell.edu/home/record-breaking-night-of-bird-migration"
+      }
+    },
+    {
+      "key": "mario-kart-8-deluxe-2026",
+      "question": "How many copies of Mario Kart 8 Deluxe had Nintendo sold by 30 September 2026?",
+      "answer": 72000000,
+      "fact": "It sold nearly 15 million more copies than the two Zelda games in the Switch top ten combined.",
+      "label": "Mario Kart 8",
+      "topic": "Games",
+      "source": {
+        "publisher": "Nintendo",
+        "url": "https://www.nintendo.co.jp/ir/en/finance/software/switch.html"
+      }
+    },
+    {
+      "key": "native-spanish-2026",
+      "question": "How many people worldwide spoke Spanish at a native level in 2026?",
+      "answer": 520891414,
+      "fact": "One in four lived in Mexico. That’s nearly three times as many as in Spain.",
+      "label": "Spanish speakers",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Instituto Cervantes",
+        "url": "https://cvc.cervantes.es/lengua/anuario/anuario_26/el_espanol_en_el_mundo_anuario_instituto_cervantes_2026.pdf#page=24"
+      }
+    },
+    {
+      "key": "ferrero-rocher-2025",
+      "question": "According to 2025 figures, how many Ferrero Rocher chocolates are made a year?",
+      "answer": 8000000000,
+      "fact": "The hazelnuts crawl through a 35-metre roaster at exactly one metre a minute.",
+      "factSource": "https://www.theguardian.com/ferrero-australia-quality-at-heart/2025/apr/11/love-at-first-bite-the-universal-appeal-of-good-chocolate",
+      "label": "Ferrero Rocher",
+      "topic": "Food",
+      "source": {
+        "publisher": "Ferrero",
+        "url": "https://www.ferrero.com/au/en/node/219"
+      }
+    },
+    {
+      "key": "tourism-2025",
+      "question": "How many overnight visits did tourists make abroad in 2025?",
+      "answer": 1520000000,
+      "fact": "France alone welcomed 102 million visitors from abroad, more than any other country.",
+      "factSource": "https://www.info.gouv.fr/actualite/tourisme-la-france-reste-la-premiere-destination-mondiale-en-2025",
+      "label": "Tourist arrivals",
+      "topic": "Travel",
+      "source": {
+        "publisher": "UN Tourism",
+        "url": "https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world"
+      }
+    }
+  ]
+}

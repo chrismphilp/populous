@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-04",
+  "questions": [
+    {
+      "key": "kpop-demon-hunters-2025",
+      "question": "How many Netflix views did KPop Demon Hunters get from July to December 2025?",
+      "answer": 482000000,
+      "fact": "That doesn’t include the 32 million views the sing-along lyric videos got on Netflix.",
+      "label": "KPop Demon Hunters",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Netflix",
+        "url": "https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025"
+      }
+    },
+    {
+      "key": "trains-2025",
+      "question": "How many passenger journeys did people make on China’s railways in 2025?",
+      "answer": 4590000000,
+      "fact": "China had enough high-speed track to circle the equator with about 10,000 km to spare.",
+      "label": "Train journeys",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Xinhua",
+        "url": "https://english.www.gov.cn/archive/statistics/202601/08/content_WS695f6cdec6d00ca5f9a087c1.html"
+      }
+    },
+    {
+      "key": "super-bowl-wings-2026",
+      "question": "How many chicken wings were Americans expected to eat for the 2026 Super Bowl?",
+      "answer": 1480000000,
+      "fact": "Lay those wings end to end and they’d wrap around the Earth almost three times.",
+      "label": "Chicken wings",
+      "topic": "Food",
+      "source": {
+        "publisher": "National Chicken Council",
+        "url": "https://www.nationalchickencouncil.org/americans-to-eat-1-48-billion-chicken-wings-for-super-bowl-lx/"
+      }
+    },
+    {
+      "key": "us-pet-dogs-2025",
+      "question": "How many pet dogs lived in the US in 2025?",
+      "answer": 87300000,
+      "fact": "Hank jumped from 35th to second on the American Kennel Club’s list of names for male dogs.",
+      "factSource": "https://www.akc.org/press-releases/return-max-american-kennel-club-reveals-popular-dog-names-2025/",
+      "label": "Pet dogs",
+      "topic": "Nature",
+      "source": {
+        "publisher": "AVMA",
+        "url": "https://www.avma.org/news/evolving-pet-owner-economics-what-data-reveal-veterinary-teams"
+      }
+    },
+    {
+      "key": "instagram-monthly-users-2025",
+      "question": "How many monthly users did Instagram reach in September 2025?",
+      "answer": 3000000000,
+      "fact": "People were already sharing Reels over 4.5 billion times a day across Meta’s apps.",
+      "label": "Instagram users",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Meta",
+        "url": "https://about.fb.com/news/2025/09/in-india-instagram-debuts-a-reels-first-experience-for-its-mobile-app/"
+      }
+    }
+  ]
+}

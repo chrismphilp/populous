@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-31",
+  "questions": [
+    {
+      "key": "grapes-2025",
+      "question": "Roughly how many grapes did people in Spain eat to ring in 2026?",
+      "answer": 465600000,
+      "fact": "You get 36 seconds to eat 12 grapes, one for each chime of the clock in Madrid.",
+      "label": "Midnight grapes",
+      "topic": "Food",
+      "source": {
+        "publisher": "Statemia",
+        "url": "https://www.statemia.com/statistics/la-gran-dosis-azucarada-que-invoca-la-suerte-en-nochevieja"
+      }
+    },
+    {
+      "key": "daily-snaps-2025",
+      "question": "How many Snaps did people create on Snapchat each day in 2025?",
+      "answer": 5500000000,
+      "fact": "In just three hours, people made more Snaps than there are songs on Spotify.",
+      "label": "Daily Snaps",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Snap",
+        "url": "https://newsroom.snap.com/2trillion-snaps-in-2025"
+      }
+    },
+    {
+      "key": "us-holiday-travel-2026",
+      "question": "How many Americans were forecast to travel 50+ miles from 23 Dec 2026 to 3 Jan?",
+      "answer": 121460000,
+      "fact": "All three top US destinations were in Florida. Orlando beat Fort Lauderdale and Miami.",
+      "label": "US travellers",
+      "topic": "Travel",
+      "source": {
+        "publisher": "AAA",
+        "url": "https://newsroom.aaa.com/2026/12/aaa-year-end-holiday-travel-forecast-2/"
+      }
+    },
+    {
+      "key": "bali-2026",
+      "question": "How many people reach midnight at the same time as Bali on New Year’s Eve 2026?",
+      "answer": 1650000000,
+      "fact": "Bali celebrates with Beijing. In Jakarta, on the very next island, it’s still 11pm.",
+      "label": "Bali’s midnight",
+      "topic": "Geography",
+      "source": {
+        "publisher": "AtlasBig",
+        "url": "https://www.atlasbig.com/geography/new-year-time-zones"
+      }
+    },
+    {
+      "key": "times-square-2026",
+      "question": "How many people are expected to watch the Times Square ball drop as 2026 ends?",
+      "answer": 1000000000,
+      "fact": "At the first drop, waiters wore battery-powered top hats that lit up with ‘1908’ at midnight.",
+      "label": "Times Square",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Times Square Alliance",
+        "url": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball"
+      }
+    }
+  ]
+}

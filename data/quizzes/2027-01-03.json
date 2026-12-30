@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-03",
+  "questions": [
+    {
+      "key": "left-hand-traffic-2026",
+      "question": "In 2026, roughly how many people lived in places where cars drive on the left?",
+      "answer": 2900000000,
+      "fact": "Drive from mainland China into Hong Kong and you have to swap sides of the road.",
+      "factSource": "https://www.td.gov.hk/en/public_services/licences_and_permits/southboundtravel/stfgveiua/rsi/index_t.html",
+      "label": "Left-hand traffic",
+      "topic": "Geography",
+      "source": {
+        "publisher": "World Population Review",
+        "url": "https://worldpopulationreview.com/country-rankings/countries-that-drive-on-the-left"
+      }
+    },
+    {
+      "key": "biscuits-2026",
+      "question": "By 2026 estimates, how many packs of McVitie’s Original Digestives sell a year?",
+      "answer": 56000000,
+      "fact": "It took 1,700 McVitie’s Rich Tea biscuits to make Prince William’s chocolate wedding cake.",
+      "label": "Digestives",
+      "topic": "Food",
+      "source": {
+        "publisher": "Creative Salon",
+        "url": "https://creative.salon/articles/features/asli-oezen-turhan-pladis-mcvities-most-creative-marketer"
+      }
+    },
+    {
+      "key": "august-solar-eclipse-2026",
+      "question": "How many people could see any part of August 2026’s solar eclipse from home?",
+      "answer": 1000000000,
+      "fact": "Only 15.6 million lived where the Moon could completely cover the Sun.",
+      "label": "Solar eclipse",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Time and Date",
+        "url": "https://www.timeanddate.com/eclipse/solar/2026-august-12"
+      }
+    },
+    {
+      "key": "parcels-2026",
+      "question": "How many parcels did people in the UK send and receive in 2025/26?",
+      "answer": 4600000000,
+      "fact": "In Orkney, drones flew Royal Mail parcels across the sea to islanders during a trial.",
+      "factSource": "https://www.cranfield.ac.uk/press/news-2026/croft-project-successfully-demonstrates-5g-enabled-drone-operations-in-remote-areas",
+      "label": "UK parcels",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Ofcom",
+        "url": "https://www.ofcom.org.uk/post/market-performance/ofcom-reviews-consumer-protections-for-parcel-deliveries"
+      }
+    },
+    {
+      "key": "eurovision-streams-2026",
+      "question": "How many streams did the 2026 Eurovision songs get worldwide by early August?",
+      "answer": 583000000,
+      "fact": "Just 35 countries entered songs, but fans voted from 148 countries.",
+      "label": "Eurovision",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Eurovision",
+        "url": "https://www.eurovision.com/newsroom/release/report-global-impact-eurovision-2026/"
+      }
+    }
+  ]
+}

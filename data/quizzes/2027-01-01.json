@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-01",
+  "questions": [
+    {
+      "key": "babies-born-2026",
+      "question": "How many babies were expected to be born worldwide in 2026?",
+      "answer": 132503469,
+      "fact": "At that rate, about 126 babies arrive in the 30 seconds you get for one guess.",
+      "label": "New arrivals",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "StatisticsTimes",
+        "url": "https://statisticstimes.com/demographics/world-death-and-birth-rate.php"
+      }
+    },
+    {
+      "key": "strava-activities-2026",
+      "question": "By early December, how many activities had Strava users logged in 2026?",
+      "answer": 4000000000,
+      "fact": "One cyclist rode 210 km around London to draw Father Christmas on his Strava map.",
+      "factSource": "https://www.cyclingweekly.com/news/it-was-a-monster-cycling-strava-artist-draws-a-supersized-santa-on-the-streets-of-london",
+      "label": "Strava activities",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Strava",
+        "url": "https://press.strava.com/articles/strava-reaches-a-quarter-billion-users-and-3-2b-valuation"
+      }
+    },
+    {
+      "key": "vegan-2026",
+      "question": "Roughly how many people worldwide took part in Veganuary 2026?",
+      "answer": 30000000,
+      "fact": "Veganuary started at a kitchen table in Yorkshire. By 2026 it had campaigns in 20 countries.",
+      "label": "Veganuary",
+      "topic": "Food",
+      "source": {
+        "publisher": "Veganuary",
+        "url": "https://veganuary.com/veganuary-2026-results/"
+      }
+    },
+    {
+      "key": "gaia-map-2025",
+      "question": "How many stars and other objects had the Gaia space telescope mapped by 2025?",
+      "answer": 2000000000,
+      "fact": "Gaia still orbits the Sun with farewell messages from its team saved in its memory.",
+      "label": "Gaia’s map",
+      "topic": "Nature",
+      "source": {
+        "publisher": "ESA",
+        "url": "https://www.esa.int/articles/about-us/directorates/operations/farewell-gaia-spacecraft-operations-come-to-an-end"
+      }
+    },
+    {
+      "key": "pokemon-go-players-2026",
+      "question": "How many people had played Pokémon GO by its 10th birthday in 2026?",
+      "answer": 800000000,
+      "fact": "Two players got engaged at Pokémon GO Fest in Chicago during the game’s birthday celebrations.",
+      "label": "Pokémon GO",
+      "topic": "Games",
+      "source": {
+        "publisher": "Scopely",
+        "url": "https://www.scopely.com/en/news/notes-quotes-trainers-around-the-world-celebrate-pokemon-gos-10-year-anniversary"
+      }
+    }
+  ]
+}

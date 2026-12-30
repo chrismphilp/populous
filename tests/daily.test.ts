@@ -7,10 +7,19 @@ import { dailyQuizSchema } from "../src/quiz/questions";
 import { PopulationScale, QuizRules } from "../src/quiz/rules";
 import { jsonQuizRepository } from "../src/quiz/server/jsonQuizRepository";
 import { loadDailyQuiz } from "../src/quiz/server/loadDailyQuiz";
+import type { QuizRepository } from "../src/quiz/server/quizRepository";
 
 const date = "2026-12-23";
 const example = await jsonQuizRepository.findByDate(date);
 assert.ok(example);
+
+// Keep the fallback tests independent of which dates have since been scheduled.
+const launchWeekOnly: QuizRepository = {
+  async findByDate(day) {
+    if (day > "2026-12-29") return null;
+    return jsonQuizRepository.findByDate(day);
+  },
+};
 
 test("London midnight changes the quiz and countdown together in GMT and BST", () => {
   for (const [day, midnight, tomorrow] of [
@@ -38,12 +47,13 @@ test("the countdown shows every hour of the short and long London quiz days", ()
 
 test("scheduled and fallback quizzes load without a project directory in the Worker", async (t) => {
   t.mock.method(process, "cwd", () => "/bundle");
-  const scheduled = await jsonQuizRepository.findByDate("2026-12-24");
+  const scheduled = await jsonQuizRepository.findByDate("2026-12-31");
   assert.ok(scheduled);
-  assert.equal(scheduled.date, "2026-12-24");
+  assert.equal(scheduled.date, "2026-12-31");
 
-  const nextWeek = await loadDailyQuiz("2026-12-31", jsonQuizRepository);
-  assert.deepEqual(nextWeek.questions[0], scheduled.questions[2]);
+  // Saved guesses from 30 December still refer to the original rotation by position.
+  const original = await loadDailyQuiz("2026-12-30", jsonQuizRepository);
+  assert.deepEqual(original.questions, [...example.questions.slice(2), ...example.questions.slice(0, 2)]);
 });
 
 test("each JSON file matches its London date and includes five distinct questions", async () => {
@@ -67,14 +77,14 @@ test("the first quiz is on 23 December and earlier dates cannot borrow future an
   assert.deepEqual((await loadDailyQuiz(date, jsonQuizRepository)).questions, example.questions);
 });
 
-test("the first seven quizzes repeat on their weekdays across the year boundary", async () => {
+test("unscheduled days repeat the launch week in a different order across New Year", async () => {
   const seen = new Set<string>();
   for (let offset = 0; offset < 7; offset++) {
     const originalDay = quizDay(new Date(Date.UTC(2026, 11, 23 + offset)));
     const original = await jsonQuizRepository.findByDate(originalDay);
     assert.ok(original, originalDay);
     const day = quizDay(new Date(Date.UTC(2026, 11, 30 + offset)));
-    const quiz = await loadDailyQuiz(day, jsonQuizRepository);
+    const quiz = await loadDailyQuiz(day, launchWeekOnly);
     assert.equal(quiz.day, day);
     assert.deepEqual(quiz.questions, [
       ...original.questions.slice(2),
@@ -100,7 +110,7 @@ test("a dated quiz takes precedence over the weekly schedule for any repository"
     },
   });
   assert.deepEqual(quiz.questions, override.questions);
-  const weekly = await loadDailyQuiz(day, jsonQuizRepository);
+  const weekly = await loadDailyQuiz(day, launchWeekOnly);
   assert.equal(weekly.questions[0].key, example.questions[2].key);
 });
 

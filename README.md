@@ -70,14 +70,15 @@ History belongs to the current browser profile on this site. Clearing site data 
 | `key` | Stable question identifier, unique within the day |
 | `question` | Full text shown to the player, including the year |
 | `answer` | Whole count in the question’s units, from 0 to 8,300,000,000, stored as a JSON number |
-| `fact` | Short, self-contained fact supported by the linked source, shown after the answer |
+| `fact` | Short, self-contained fact shown after the answer |
+| `factSource` | Optional reference for editors when the fact comes from a different source |
 | `label` | Short name for the results table |
-| `topic` | Everyday life, Geography, Culture, Resources, Demographics, Travel or Nature |
+| `topic` | Everyday life, Food, Games, Geography, Culture, Resources, Demographics, Travel or Nature |
 | `source` | Object with a publisher name in `publisher` and an HTTPS link in `url` |
 
 The first quiz is on 23 December 2026. Earlier dates have no quiz. An exact date takes priority. For unscheduled days after 29 December, the server uses the matching weekday from 23–29 December and rotates the question order. These seven files form the weekly fallback. An invalid file raises a validation error so a publishing mistake stays visible.
 
-The seven bundled quizzes use 2025 and 2026 figures. Check the year that a source measures and distinguish estimates from recorded counts. For example, the 2026 OIF report estimates French speakers using 2025 data, and IATA counts a passenger once per flight segment. For rural and city populations, use the WORLD row in the Rural and Cities sheets of UN table F01 and multiply the figures in thousands by 1,000.
+The bundled quizzes use 2025 and 2026 figures. Check the year that a source measures and distinguish estimates from recorded counts. For example, the 2026 OIF report estimates French speakers using 2025 data, and IATA counts a passenger once per flight segment. For rural and city populations, use the WORLD row in the Rural and Cities sheets of UN table F01 and multiply the figures in thousands by 1,000.
 
 ## Changing the data source
 
