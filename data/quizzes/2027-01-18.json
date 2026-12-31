@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-18",
+  "questions": [
+    {
+      "key": "roblox",
+      "question": "At its 2025 peak, how many people were playing Roblox at the same time?",
+      "answer": 45000000,
+      "fact": "Nearly 26 million players squeezed into a single game called Steal a Brainrot that year.",
+      "label": "Roblox peak",
+      "topic": "Games",
+      "source": {
+        "publisher": "Roblox",
+        "url": "https://about.roblox.com/newsroom/2026/12/from-zero-to-millions-scaling-robloxs-infrastructure"
+      }
+    },
+    {
+      "key": "pizza",
+      "question": "According to 2026 estimates, how many whole pizzas do Americans eat a year?",
+      "answer": 3000000000,
+      "fact": "Cut each one into eight and you could give everyone on Earth two slices, with plenty left.",
+      "label": "Whole pizzas",
+      "topic": "Food",
+      "source": {
+        "publisher": "Pizza Today",
+        "url": "https://pizzatoday.com/news/super-bowl-sunday-and-national-pizza-day-coming-february-9-are-you-ready/148568/"
+      }
+    },
+    {
+      "key": "zoos",
+      "question": "How many visits a year did AZA-accredited zoos and aquariums report in 2026?",
+      "answer": 209000000,
+      "fact": "San Diego Zoo’s team has released over 500 tiny Pacific pocket mice back into the wild.",
+      "label": "Zoo visits",
+      "topic": "Nature",
+      "source": {
+        "publisher": "AZA",
+        "url": "https://www.aza.org/aza-news-releases/posts/association-of-zoos-and-aquariums-honors-seven-members-for-half-a-century-of-excellence"
+      },
+      "factSource": "https://www.aza.org/connect-stories/stories/san-diego-zoo-wildlife-alliance"
+    },
+    {
+      "key": "banknotes",
+      "question": "How many Bank of England notes were in circulation at the end of February 2026?",
+      "answer": 4984000000,
+      "fact": "There were more £20 notes than fivers, tenners and £50 notes put together.",
+      "label": "Banknotes",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/statistics/banknote"
+      }
+    },
+    {
+      "key": "photos",
+      "question": "How many monthly users did Google Photos have on its 10th birthday in 2025?",
+      "answer": 1500000000,
+      "fact": "They’d stored nine trillion photos and videos. Good luck finding that one photo of the dog.",
+      "label": "Google Photos",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/photos/google-photos-10-years-tips-tricks/"
+      }
+    }
+  ]
+}

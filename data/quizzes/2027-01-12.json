@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-12",
+  "questions": [
+    {
+      "key": "pirates",
+      "question": "By December 2026, how many copies of the manga One Piece had sold worldwide?",
+      "answer": 600000000,
+      "fact": "Readers have been following the same treasure hunt since the first chapter came out in 1997.",
+      "label": "One Piece",
+      "topic": "Culture",
+      "source": {
+        "publisher": "VIZ Media",
+        "url": "https://www.viz.com/blog/posts/celebrate-one-piece-s-30th-anniversary"
+      }
+    },
+    {
+      "key": "twenties",
+      "question": "How many people in the world were in their twenties in 2026?",
+      "answer": 1234486316,
+      "fact": "There were nearly 24 million more people aged 20 to 24 than aged 25 to 29.",
+      "label": "In their twenties",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Statistics Times",
+        "url": "https://statisticstimes.com/demographics/world-demographics.php"
+      }
+    },
+    {
+      "key": "orange",
+      "question": "By 2025 estimates, how many Terry’s Chocolate Oranges does the UK eat a year?",
+      "answer": 32000000,
+      "fact": "Terry’s tried a Chocolate Apple first. You could buy one right up until 1954.",
+      "label": "Chocolate Oranges",
+      "topic": "Food",
+      "source": {
+        "publisher": "YorkMix",
+        "url": "https://www.yorkmix.com/the-origins-and-history-of-the-terrys-chocolate-orange-in-york"
+      }
+    },
+    {
+      "key": "sun-power",
+      "question": "How many people used off-grid solar products in the World Bank’s 2026 report?",
+      "answer": 149000000,
+      "fact": "Sunshine can power everything from a lantern on your desk to a pump watering a whole field.",
+      "label": "Solar power",
+      "topic": "Resources",
+      "source": {
+        "publisher": "World Bank",
+        "url": "https://www.esmap.org/news/grid-solar-gains-ground-least-cost-driver-energy-access-jobs-and-growth"
+      }
+    },
+    {
+      "key": "wc-fans",
+      "question": "How many people did FIFA reckon followed the 2026 men’s World Cup?",
+      "answer": 6000000000,
+      "fact": "The tournament’s countdown concert alone drew over 4.5 million fans on TikTok.",
+      "label": "World Cup fans",
+      "topic": "Games",
+      "source": {
+        "publisher": "FIFA",
+        "url": "https://inside.fifa.com/en/tournament-organisation/fifa-world-cup-2026-by-the-numbers/tournament-reach"
+      }
+    }
+  ]
+}

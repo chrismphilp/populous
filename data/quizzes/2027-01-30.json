@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-30",
+  "questions": [
+    {
+      "key": "croissants",
+      "question": "By 2026 estimates, how many croissants are sold in France each year?",
+      "answer": 2500000000,
+      "fact": "Check the shape. French bakers often leave butter croissants straight and curve margarine ones.",
+      "label": "Croissants",
+      "topic": "Food",
+      "source": {
+        "publisher": "The Connexion",
+        "url": "https://www.connexionfrance.com/magazine/say-non-to-margarine-why-buttery-croissants-are-best/816020"
+      }
+    },
+    {
+      "key": "eu",
+      "question": "How many people lived in the European Union on 1 January 2026?",
+      "answer": 452000000,
+      "fact": "Germany, France, Italy, Spain and Poland were home to two thirds of the EU’s population.",
+      "label": "European Union",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260710-3"
+      }
+    },
+    {
+      "key": "lights",
+      "question": "How many Spotify plays had The Weeknd’s Blinding Lights hit by 31 August 2025?",
+      "answer": 5000010581,
+      "fact": "He held third place too, with Starboy. Ed Sheeran’s Shape of You sat between them.",
+      "label": "Blinding Lights",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Guinness Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/400103-most-streamed-track-on-spotify"
+      }
+    },
+    {
+      "key": "moon-flight",
+      "question": "How many names did NASA send around the Moon on Artemis II in 2026?",
+      "answer": 5647889,
+      "fact": "The names travelled on a memory card inside Rise, a mascot designed by a Californian schoolboy.",
+      "label": "Names in space",
+      "topic": "Travel",
+      "source": {
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/svs/moon-mascot-ready-to-rise-with-artemis-ii/"
+      }
+    },
+    {
+      "key": "crab-walk",
+      "question": "How many red crabs were estimated to live on Christmas Island in 2025?",
+      "answer": 100000000,
+      "fact": "Crabs on the road are a perfectly good excuse for being late to work on the island.",
+      "label": "Red crabs",
+      "topic": "Nature",
+      "source": {
+        "publisher": "ABC Australia",
+        "url": "https://www.abc.net.au/news/2025-10-22/red-crab-migration-begins-on-christmas-island/105916362"
+      }
+    }
+  ]
+}

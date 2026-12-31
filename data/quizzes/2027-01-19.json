@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-19",
+  "questions": [
+    {
+      "key": "korean",
+      "question": "How many people studied Korean on Duolingo in 2026?",
+      "answer": 40430000,
+      "fact": "Korean was just 130,000 learners short of overtaking German for fifth place.",
+      "label": "Korean learners",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Duolingo",
+        "url": "https://blog.duolingo.com/2026-year-in-review/"
+      }
+    },
+    {
+      "key": "dxb",
+      "question": "How many passengers passed through Dubai International Airport in 2025?",
+      "answer": 95200000,
+      "fact": "London was its busiest city connection, ahead of Riyadh, Mumbai and Jeddah.",
+      "label": "Dubai airport",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Dubai Airports",
+        "url": "https://media.dubaiairports.ae/dxb-sets-global-benchmark-as-record-traffic-become-the-norm"
+      }
+    },
+    {
+      "key": "crayons",
+      "question": "By 2026 estimates, how many crayons does Crayola make each year?",
+      "answer": 3000000000,
+      "fact": "In 2025, Crayola brought eight colours out of retirement. Lemon Yellow had been away for 35 years.",
+      "factSource": "https://www.crayola.com/blog-detail/news/2025/05/02/crayola-brings-back-retired-crayon-color-collection-for-the-first-time-in-companys-history",
+      "label": "Crayons",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Crayola",
+        "url": "https://www.crayola.com/faqs/how-many-crayola-products-do-you-make-per-year-faq"
+      }
+    },
+    {
+      "key": "tennis-ball",
+      "question": "According to a 2026 estimate, how many tennis balls are made worldwide a year?",
+      "answer": 330000000,
+      "fact": "In Qingdao, China, you can play on a tennis court made partly from old tennis balls.",
+      "label": "Tennis balls",
+      "topic": "Games",
+      "source": {
+        "publisher": "Borneo Post",
+        "url": "https://www.theborneopost.com/2026/08/06/a-second-serve-for-used-tennis-balls/"
+      }
+    },
+    {
+      "key": "euclid",
+      "question": "How many galaxies were in the Euclid space telescope’s December 2026 data?",
+      "answer": 900000000,
+      "fact": "The patch of sky it photographed would fit 9,500 full Moons.",
+      "label": "Galaxies",
+      "topic": "Nature",
+      "source": {
+        "publisher": "ESA",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe"
+      }
+    }
+  ]
+}

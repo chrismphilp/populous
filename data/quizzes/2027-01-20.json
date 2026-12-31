@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-20",
+  "questions": [
+    {
+      "key": "podcasts",
+      "question": "How many hours of YouTube podcasts did people watch on TVs in October 2025?",
+      "answer": 700000000,
+      "fact": "That’s an extra 300 million hours of big-screen podcast viewing compared with the October before.",
+      "label": "TV podcasts",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "YouTube",
+        "url": "https://blog.youtube/news-and-events/podcasts-living-room-in-2025/"
+      }
+    },
+    {
+      "key": "kitkat",
+      "question": "When KitKat turned 90 in 2025, how many bars did Nestlé sell a year?",
+      "answer": 5000000000,
+      "fact": "In Japan, KitKats come in wasabi flavour and make popular good-luck gifts before exams.",
+      "factSource": "https://www.nestle.co.jp/brands/confectionery/kitkat",
+      "label": "KitKats",
+      "topic": "Food",
+      "source": {
+        "publisher": "Nestlé",
+        "url": "https://www.nestle.com/media/news/90-years-chocolate-kitkat-breaks"
+      }
+    },
+    {
+      "key": "girls",
+      "question": "How many women and girls were there worldwide in 2026?",
+      "answer": 4129165826,
+      "fact": "Among people who’d reached 100, women outnumbered men by more than four to one.",
+      "label": "Women and girls",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Statistics Times",
+        "url": "https://statisticstimes.com/demographics/world-demographics.php"
+      }
+    },
+    {
+      "key": "channel",
+      "question": "How many passengers did Eurostar carry across its whole network in 2025?",
+      "answer": 20000000,
+      "fact": "Passenger numbers grew more than three times as fast on London–Amsterdam as on London–Paris.",
+      "label": "Eurostar",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Eurostar",
+        "url": "https://press.eurostar.com/uk-eurostar-growth-driven-by-surge-in-uk-netherlands-rail-travel-as-company-advances-new-fleet-and-routes/?country=UK&lang=eng"
+      }
+    },
+    {
+      "key": "concerts",
+      "question": "How many fans attended Live Nation concerts and festivals worldwide in 2025?",
+      "answer": 159000000,
+      "fact": "The company put on 55,000 shows. You’d need to see about 150 a day to catch them all.",
+      "label": "Live gigs",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Live Nation",
+        "url": "https://investors.livenationentertainment.com/sec-filings/annual-reports/content/0001335258-26-000009/lyv-20251231.htm"
+      }
+    }
+  ]
+}

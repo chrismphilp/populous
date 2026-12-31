@@ -1,0 +1,68 @@
+{
+  "date": "2027-01-13",
+  "questions": [
+    {
+      "key": "book-boxes",
+      "question": "By 2026, how many books had people shared through Little Free Library boxes?",
+      "answer": 500000000,
+      "fact": "There’s even a Little Free Library in Antarctica. That makes all seven continents.",
+      "factSource": "https://littlefreelibrary.org/about/news-media/media-kit/",
+      "label": "Book swaps",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Little Free Library",
+        "url": "https://littlefreelibrary.org/wp-content/uploads/2026/04/First-National-Little-Free-Library-Day-Press-Release.pdf#page=2"
+      }
+    },
+    {
+      "key": "hot-wheels",
+      "question": "How many die-cast Hot Wheels cars did Mattel expect to make in 2026?",
+      "answer": 1000000000,
+      "fact": "That’s 32 cars a second. By the end of a 30-second turn, nearly 1,000 could roll off the line.",
+      "label": "Hot Wheels",
+      "topic": "Games",
+      "source": {
+        "publisher": "Mattel",
+        "url": "https://s21.q4cdn.com/605014885/files/content_files/Mattel-Q3-2026-Transcript.pdf#page=4"
+      }
+    },
+    {
+      "key": "adoptions",
+      "question": "How many cats and dogs found homes through US shelters and rescues in 2025?",
+      "answer": 4200000,
+      "fact": "That’s a pet finding a new home every seven and a half seconds.",
+      "label": "Pets adopted",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Shelter Animals Count",
+        "url": "https://www.shelteranimalscount.org/2025-report"
+      }
+    },
+    {
+      "key": "taxi",
+      "question": "How many rides and deliveries did Uber complete from July to September 2026?",
+      "answer": 4100000000,
+      "fact": "Uber’s 2026 lost property list included a mini fridge, two trees and a sack of marbles.",
+      "factSource": "https://www.uber.com/us/en/newsroom/the-2026-uber-lost-found-index/",
+      "label": "Uber trips",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Uber",
+        "url": "https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Third-Quarter-2026/"
+      }
+    },
+    {
+      "key": "cinema",
+      "question": "How many cinema tickets did people buy in the UK in 2025?",
+      "answer": 123500000,
+      "fact": "A Minecraft Movie topped the UK box office. It all started with a game about building with blocks.",
+      "factSource": "https://www.cinemauk.org.uk/the-industry/facts-and-figures/uk-cinema-admissions-and-box-office/annual-top-10-films/",
+      "label": "Cinema trips",
+      "topic": "Culture",
+      "source": {
+        "publisher": "UK Cinema",
+        "url": "https://www.cinemauk.org.uk/the-industry/facts-and-figures/uk-cinema-admissions-and-box-office/annual-admissions/"
+      }
+    }
+  ]
+}

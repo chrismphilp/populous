@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-14",
+  "questions": [
+    {
+      "key": "social",
+      "question": "How many people used a Meta app on an average day in December 2025?",
+      "answer": 3580000000,
+      "fact": "Use WhatsApp, Instagram and Facebook on the same day and you count just once.",
+      "label": "Meta apps",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Meta",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/"
+      }
+    },
+    {
+      "key": "cruises",
+      "question": "How many passengers went on an ocean cruise in 2025?",
+      "answer": 37200000,
+      "fact": "Nine in ten cruise passengers said they’d like to set sail again.",
+      "label": "Cruise passengers",
+      "topic": "Travel",
+      "source": {
+        "publisher": "CLIA",
+        "url": "https://cruising.org/news/cruise-industry-sees-strong-demand-global-impact-expands-and-investments-efficiency-and-future"
+      }
+    },
+    {
+      "key": "birds",
+      "question": "How many times had people downloaded Angry Birds games by January 2026?",
+      "answer": 5000000000,
+      "fact": "One phone, the Xiaomi 17 Pro Max, even lets you play Angry Birds 2 on the back.",
+      "label": "Angry Birds",
+      "topic": "Games",
+      "source": {
+        "publisher": "Rovio",
+        "url": "https://www.rovio.com/articles/angry-birds-games-return-to-china-strategic-partnership-between-kingsoft-shiyou-and-rovio/"
+      }
+    },
+    {
+      "key": "andromeda",
+      "question": "How many stars did a 2026 Hubble study measure in the Andromeda galaxy?",
+      "answer": 200000000,
+      "fact": "The light in those photos set off towards us about 2.5 million years ago.",
+      "label": "Andromeda stars",
+      "topic": "Nature",
+      "source": {
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-star-formation-in-andromeda-galaxy-winding-down/"
+      }
+    },
+    {
+      "key": "nation",
+      "question": "Roughly how many people lived in Commonwealth countries in 2026?",
+      "answer": 2800000000,
+      "fact": "The Commonwealth includes 33 small states, many of them islands.",
+      "label": "Commonwealth",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Commonwealth",
+        "url": "https://thecommonwealth.org/about-us"
+      }
+    }
+  ]
+}

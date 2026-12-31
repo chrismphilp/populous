@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-15",
+  "questions": [
+    {
+      "key": "wiki-hours",
+      "question": "How many hours did people spend reading English Wikipedia in 2025?",
+      "answer": 2800000000,
+      "fact": "Reading it all yourself would take about 320,000 years, even if you skipped the tea breaks.",
+      "label": "Wikipedia",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Wikimedia",
+        "url": "https://wikimediafoundation.org/news/2025/12/02/announcing-wikipedias-most-read-articles-of-2025/"
+      }
+    },
+    {
+      "key": "wnba",
+      "question": "How many different viewers tuned in to watch the WNBA in 2025?",
+      "answer": 63200000,
+      "fact": "Fans packed out the arenas too. The league had 179 sell-outs in one year.",
+      "label": "WNBA viewers",
+      "topic": "Games",
+      "source": {
+        "publisher": "WNBA",
+        "url": "https://cdn.wnba.com/sites/1611661328/2026/03/2026-Seattle-Storm-Partnership-Playbook-1.pdf#page=5"
+      }
+    },
+    {
+      "key": "thin-mints",
+      "question": "By 2026 estimates, how many boxes of cookies do US Girl Scouts sell a year?",
+      "answer": 200000000,
+      "fact": "One six-year-old in Pittsburgh sold over 100,000 boxes in 2026, and it was only February.",
+      "label": "Scout cookies",
+      "topic": "Food",
+      "source": {
+        "publisher": "Food Republic",
+        "url": "https://www.foodrepublic.com/2113161/girl-scout-cookies-sold-per-year/"
+      }
+    },
+    {
+      "key": "uk-rail",
+      "question": "How many journeys did passengers make on Britain’s railways in 2025/26?",
+      "answer": 1830000000,
+      "fact": "You’d have to go all the way back to 1920 to find a busier year.",
+      "label": "Rail journeys",
+      "topic": "Travel",
+      "source": {
+        "publisher": "ORR",
+        "url": "https://www.orr.gov.uk/search-news/orr-says-most-journeys-made-great-britains-rail-network-1920"
+      }
+    },
+    {
+      "key": "tickets",
+      "question": "How many visits did theatre fans make to London’s West End in 2025?",
+      "answer": 17640000,
+      "fact": "That’s enough people to fill a 1,000-seat theatre 48 times a day, every day of the year.",
+      "label": "West End shows",
+      "topic": "Culture",
+      "source": {
+        "publisher": "SOLT",
+        "url": "https://solt.co.uk/hannah-essex-speech-at-the-uk-mission-to-the-european-unions-curtain-call-2026/"
+      }
+    }
+  ]
+}

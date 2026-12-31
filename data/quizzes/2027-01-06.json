@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-06",
+  "questions": [
+    {
+      "key": "arabic",
+      "question": "Roughly how many people used Arabic every day in 2026?",
+      "answer": 500000000,
+      "fact": "The English words for sofa, coffee and sugar all come from Arabic.",
+      "factSource": "https://www.britishcouncil.org/sites/default/files/arabic_school_pack_2023_english_version_reduced.pdf#page=16",
+      "label": "Arabic speakers",
+      "topic": "Culture",
+      "source": {
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/articles/world-arabic-language-day-2026"
+      }
+    },
+    {
+      "key": "summits",
+      "question": "In 2025, roughly how many people around the world called the mountains home?",
+      "answer": 1100000000,
+      "fact": "Mountains take up over a quarter of Earth’s land. The Andes alone grow 4,300 types of potato.",
+      "factSource": "https://india.un.org/en/214784-international-year-sustainable-mountain-development",
+      "label": "Mountain life",
+      "topic": "Geography",
+      "source": {
+        "publisher": "United Nations",
+        "url": "https://kyrgyzstan.un.org/en/293240-antje-grawe-speech-global-mountain-dialogue-sustainable-development-towards-summit-bishkek25"
+      }
+    },
+    {
+      "key": "sweets",
+      "question": "How many extra lives did Candy Crush players send each other in 2025?",
+      "answer": 7000000000,
+      "fact": "They also crushed 95 trillion sweets. That’s about three million a second.",
+      "label": "Extra lives",
+      "topic": "Games",
+      "source": {
+        "publisher": "King",
+        "url": "https://www.king.com/corporate-and-media/posts/press-releases/lisa-rinna-celebrates-candy-crush-fans-and-their-sweetest-achievements-in-this-year-s-candy-unwrapped/"
+      }
+    },
+    {
+      "key": "spain-trips",
+      "question": "How many visits did international tourists make to Spain in 2025?",
+      "answer": 96800000,
+      "fact": "Nearly one in five came from the UK. France and Germany were next.",
+      "label": "Spain visits",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Euronews",
+        "url": "https://www.euronews.com/2026/02/04/spain-plans-to-focus-on-quality-over-quantity-as-tourist-numbers-hit-record-high"
+      }
+    },
+    {
+      "key": "ninety",
+      "question": "How many people worldwide were in their nineties in 2026?",
+      "answer": 25754202,
+      "fact": "About one in five had reached 95. Another 672,000 people had made it to 100 or beyond.",
+      "label": "In their 90s",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Statistics Times",
+        "url": "https://statisticstimes.com/demographics/world-demographics.php"
+      }
+    }
+  ]
+}

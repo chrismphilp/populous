@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-07",
+  "questions": [
+    {
+      "key": "moon-pop",
+      "question": "How many more people lived on Earth in 2026 than at the first Moon landing?",
+      "answer": 4681186816,
+      "fact": "About 650 million people watched Neil Armstrong take that first step in 1969.",
+      "factSource": "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/",
+      "label": "Since Apollo 11",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/world-population-by-year/"
+      }
+    },
+    {
+      "key": "euro",
+      "question": "How many people used the euro when Bulgaria joined on New Year’s Day 2026?",
+      "answer": 358000000,
+      "fact": "Bulgaria was country number 21. The European Central Bank lit up its Frankfurt HQ to celebrate.",
+      "label": "Euro users",
+      "topic": "Geography",
+      "source": {
+        "publisher": "ECB",
+        "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html"
+      }
+    },
+    {
+      "key": "shazam",
+      "question": "In 2025, how many times a month did Shazam identify a song for someone?",
+      "answer": 1000000000,
+      "fact": "In the 30 seconds you had for this question, Shazam could have named about 11,400 tunes.",
+      "label": "Shazam",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Apple",
+        "url": "https://www.apple.com/newsroom/2026/01/2025-marked-a-record-breaking-year-for-apple-services/"
+      }
+    },
+    {
+      "key": "pet-birds",
+      "question": "How many pets did UK households have in 2026, excluding fish?",
+      "answer": 36500000,
+      "fact": "Brits kept about as many pet pigeons as rabbits. Each came in at around half a million.",
+      "label": "UK pets",
+      "topic": "Nature",
+      "source": {
+        "publisher": "UK Pet Food",
+        "url": "https://www.ukpetfood.org/industry-hub/data-statistics-/uk-pet-population-.html"
+      }
+    },
+    {
+      "key": "cricket",
+      "question": "How many people watched the 2025 Women’s Cricket World Cup final on JioHotstar?",
+      "answer": 185000000,
+      "fact": "India won their first title. The app drew as many viewers as the 2024 men’s T20 final.",
+      "label": "Cricket final",
+      "topic": "Games",
+      "source": {
+        "publisher": "ICC",
+        "url": "https://www.icc-cricket.com/tournaments/womens-cricket-worldcup-2025/news/cwc25-final-draws-benchmark-viewership-figures"
+      }
+    }
+  ]
+}

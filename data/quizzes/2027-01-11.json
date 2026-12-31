@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-11",
+  "questions": [
+    {
+      "key": "translate",
+      "question": "In 2026, how many people turned to Google for translation help each month?",
+      "answer": 1000000000,
+      "fact": "The most translated phrase in Google Translate’s first 20 years was simply ‘thank you’.",
+      "label": "Translations",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/translate/fun-facts-google-translate-20-years/"
+      }
+    },
+    {
+      "key": "turtles",
+      "question": "How many baby turtles hatched on Brazil’s Tabuleiro do Monte Cristo in 2025?",
+      "answer": 1000000,
+      "fact": "They start chatting inside their eggs about 36 hours before hatching so they all come out together.",
+      "label": "Baby turtles",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Mongabay",
+        "url": "https://news.mongabay.com/2026/03/amazon-waterway-noise-threatens-unique-social-life-of-giant-river-turtles/amp/"
+      }
+    },
+    {
+      "key": "irish",
+      "question": "In 2025, roughly how many people around the world had Irish roots?",
+      "answer": 70000000,
+      "fact": "Even Tokyo has a St Patrick’s Day parade. It’s the oldest and biggest one in Asia.",
+      "factSource": "https://api.ireland.ie/en/japan/irish-for-a-day-how-japan-has-embraced-st-patricks-day/",
+      "label": "Irish roots",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Ireland.ie",
+        "url": "https://api.ireland.ie/en/st-patricks-day-2025/changemakers/"
+      }
+    },
+    {
+      "key": "wonders",
+      "question": "How many people lived in countries with one of the New 7 Wonders in 2026?",
+      "answer": 3341537835,
+      "fact": "Over 100 million votes picked sites in Brazil, China, India, Italy, Jordan, Mexico and Peru.",
+      "factSource": "https://world.new7wonders.com/",
+      "label": "Seven Wonders",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-country/"
+      }
+    },
+    {
+      "key": "low-cost",
+      "question": "How many passengers did Ryanair expect to carry in 2026?",
+      "answer": 214000000,
+      "fact": "It added 145 routes in a year. You could try a new one every weekend for nearly three years.",
+      "label": "Ryanair",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Ryanair",
+        "url": "https://corporate.ryanair.com/news/ryanair-unwraps-its-2026-highlights/"
+      }
+    }
+  ]
+}

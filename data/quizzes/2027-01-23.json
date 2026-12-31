@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-23",
+  "questions": [
+    {
+      "key": "artemis",
+      "question": "In 2025, the ISS marked 25 years of crews on board. How many miles had it flown?",
+      "answer": 4361970010,
+      "fact": "The crews ate more than 70,000 tortillas along the way.",
+      "label": "Space miles",
+      "topic": "Travel",
+      "source": {
+        "publisher": "NASA",
+        "url": "https://www.nasa.gov/wp-content/uploads/2025/12/2026-international-space-station-calendar.pdf#page=5"
+      }
+    },
+    {
+      "key": "swapped",
+      "question": "How many Netflix views did the film Swapped get in the first half of 2026?",
+      "answer": 131000000,
+      "fact": "It edged out KPop Demon Hunters by just a million views in those six months.",
+      "label": "Swapped",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Netflix",
+        "url": "https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026"
+      }
+    },
+    {
+      "key": "spuds",
+      "question": "How many people did the UN say potatoes helped feed in 2026?",
+      "answer": 1000000000,
+      "fact": "Peru has a whole Potato Park in the Andes, where local communities look after native varieties.",
+      "factSource": "https://www.fao.org/plant-treaty/news/news-detail/International-Treaty-celebrates-International-Potato-Day-in-Potato-Park/en",
+      "label": "Potatoes",
+      "topic": "Food",
+      "source": {
+        "publisher": "FAO",
+        "url": "https://www.fao.org/africa/news-stories/news-detail/international-day-of-potato-2026--fao-highlights-potatoes-as-a-driver-of-resilient-livelihoods-and-agrifood-systems/en"
+      }
+    },
+    {
+      "key": "tree-search",
+      "question": "How many trees did people help plant by searching with Ecosia in 2026?",
+      "answer": 32000000,
+      "fact": "A jaguar turned up at one of the planting sites in Brazil. In Indonesia, a Sumatran tiger did.",
+      "label": "Trees planted",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Ecosia",
+        "url": "https://blog.ecosia.org/2026-year-in-review/"
+      }
+    },
+    {
+      "key": "flowers",
+      "question": "How many flowers did Royal FloraHolland sell ahead of Valentine’s Day 2026?",
+      "answer": 464000000,
+      "fact": "Roses had company. Tulips and chrysanthemums were popular picks for bouquets too.",
+      "label": "Valentine flowers",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Royal FloraHolland",
+        "url": "https://www.royalfloraholland.com/en/news-2026/week-7/busy-times-at-royal-floraholland-in-the-run-up-to-valentines-day-464-million-flowers-sold"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-17",
+  "questions": [
+    {
+      "key": "rooftops",
+      "question": "How many streams did Spotify’s biggest song of 2025 get that year?",
+      "answer": 1700000000,
+      "fact": "Lady Gaga and Bruno Mars led with Die With a Smile. Bruno also took third with ROSÉ on APT.",
+      "label": "Spotify No. 1",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Spotify",
+        "url": "https://newsroom.spotify.com/2025-12-03/wrapped-top-artists-songs-albums-podcasts-audiobooks/"
+      }
+    },
+    {
+      "key": "pet-cats",
+      "question": "How many pet cats were there in the US in 2025?",
+      "answer": 76300000,
+      "fact": "On Rover, Milo and Luna topped the US cat names list. The fastest-rising name was Tater.",
+      "factSource": "https://www.rover.com/blog/press-release/pet-names-2025/",
+      "label": "Pet cats",
+      "topic": "Nature",
+      "source": {
+        "publisher": "AVMA",
+        "url": "https://avma.org/news/evolving-pet-owner-economics-what-data-reveal-veterinary-teams"
+      }
+    },
+    {
+      "key": "grain",
+      "question": "In 2026, roughly how many people relied on rice as a daily staple?",
+      "answer": 3500000000,
+      "fact": "A seed bank in the Philippines keeps more than 130,000 samples of rice for future generations.",
+      "factSource": "https://ricetoday.irri.org/rice-scientists-are-mining-landraces-for-traits-that-can-help-defeat-climate-driven-drought/",
+      "label": "Rice",
+      "topic": "Food",
+      "source": {
+        "publisher": "IRRI",
+        "url": "https://www.ricetoday.irri.org/growing-returns-how-rice-research-investments-generated-significant-economic-benefits-in-four-asian-countries/"
+      }
+    },
+    {
+      "key": "coasters",
+      "question": "How many visits did the world’s 25 busiest theme parks get in 2025?",
+      "answer": 245400000,
+      "fact": "Only four of the top 25 were in Europe.",
+      "label": "Theme parks",
+      "topic": "Travel",
+      "source": {
+        "publisher": "TEA",
+        "url": "https://www.teaconnect.org/news/annual-tea-global-experience-indextm-tracks-changing-global-attractions-landscape-water-parks"
+      }
+    },
+    {
+      "key": "ski-days",
+      "question": "How many days did people spend skiing worldwide in the season ending in 2025?",
+      "answer": 399000000,
+      "fact": "Four friends skiing every day for a week clock up 28 skier days between them.",
+      "label": "Skier days",
+      "topic": "Games",
+      "source": {
+        "publisher": "I Love Ski",
+        "url": "https://www.iloveski.org/en/2026/04/21/global-skiing-posts-its-best-season-in-25-years-according-to-the-2026-vanat-report/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-10",
+  "questions": [
+    {
+      "key": "museum",
+      "question": "How many visits did the world’s 100 busiest art museums get in 2025?",
+      "answer": 200000000,
+      "fact": "The Louvre took first place with over nine million visits. That’s about 25,000 a day.",
+      "label": "Museum visits",
+      "topic": "Culture",
+      "source": {
+        "publisher": "The Art Newspaper",
+        "url": "https://www.theartnewspaper.com/2026/03/31/exclusive-the-worlds-100-most-visited-museums-in-2025-new-museums-a-big-hit-with-visitors"
+      }
+    },
+    {
+      "key": "switch",
+      "question": "How many games had Nintendo sold for the original Switch by September 2026?",
+      "answer": 1593870000,
+      "fact": "That’s just over ten games for every Switch console sold.",
+      "label": "Switch games",
+      "topic": "Games",
+      "source": {
+        "publisher": "Nintendo",
+        "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+      }
+    },
+    {
+      "key": "breakfast",
+      "question": "In 2025, how many Weetabix biscuits did the Northamptonshire mills make a week?",
+      "answer": 70000000,
+      "fact": "Weetabix makes its way from the English Midlands to breakfast tables in over 80 countries.",
+      "label": "Weetabix",
+      "topic": "Food",
+      "source": {
+        "publisher": "FDF",
+        "url": "https://www.fdf.org.uk/globalassets/resources/publications/reports/trade-reports/fdf-regional-report.pdf#page=20"
+      }
+    },
+    {
+      "key": "youtube",
+      "question": "In 2025, how many videos did people upload to YouTube on an average day?",
+      "answer": 20000000,
+      "fact": "When YouTube turned 20 it had over 20 billion videos. The first one lasted just 19 seconds.",
+      "label": "Video uploads",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "YouTube",
+        "url": "https://blog.youtube/news-and-events/happy-birthday-youtube-20/"
+      }
+    },
+    {
+      "key": "spring",
+      "question": "How many trips between regions did China log in its 2026 Spring Festival break?",
+      "answer": 2800000000,
+      "fact": "The holiday lasted nine days. The rush to get home and back, called chunyun, lasts 40.",
+      "label": "Spring Festival",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Xinhua",
+        "url": "https://english.www.gov.cn/archive/statistics/202602/24/content_WS699da34cc6d00ca5f9a0940f.html"
+      }
+    }
+  ]
+}

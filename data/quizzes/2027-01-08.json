@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-08",
+  "questions": [
+    {
+      "key": "ebird",
+      "question": "By 2025, how many bird sightings had people logged on eBird worldwide?",
+      "answer": 2000000000,
+      "fact": "Cornell’s companion app Merlin can identify a bird just by listening to its song.",
+      "label": "Bird sightings",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Cornell Lab",
+        "url": "https://www.birds.cornell.edu/home/annual-report-2025/"
+      }
+    },
+    {
+      "key": "meal-rescue",
+      "question": "How many meals did people save from going to waste on Too Good To Go in 2025?",
+      "answer": 157000000,
+      "fact": "That works out at five meals rescued every second, even while you’re asleep.",
+      "label": "Meals saved",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Too Good To Go",
+        "url": "https://www.toogoodtogo.com/nl/press/too-good-to-go-redt-in-2025-meer-dan-157-miljoen-maaltijden-van-verspilling"
+      }
+    },
+    {
+      "key": "cities",
+      "question": "In 2025, how many people lived in cities, excluding towns, by the UN’s count?",
+      "answer": 3690000000,
+      "fact": "The number of cities in the world more than doubled between 1975 and 2025.",
+      "label": "City life",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "United Nations",
+        "url": "https://www.un.org/en/desa/WUP-2025"
+      }
+    },
+    {
+      "key": "minecraft",
+      "question": "How many copies of Minecraft had sold worldwide by September 2026?",
+      "answer": 425000000,
+      "fact": "It took just 17 months to go from 350 million copies to 425 million.",
+      "label": "Minecraft",
+      "topic": "Games",
+      "source": {
+        "publisher": "VGChartz",
+        "url": "https://www.vgchartz.com/article/469182/minecraft-sales-top-425-million-units/"
+      }
+    },
+    {
+      "key": "austria",
+      "question": "How many people lived in Austria and Australia put together in 2026?",
+      "answer": 36334362,
+      "fact": "Australia had almost exactly three times as many people as Austria.",
+      "label": "Austria & Oz",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-country/"
+      }
+    }
+  ]
+}

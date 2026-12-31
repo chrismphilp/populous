@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-09",
+  "questions": [
+    {
+      "key": "yorkies",
+      "question": "How many Yorkshire puddings did Aunt Bessie’s make each week in 2026?",
+      "answer": 20000000,
+      "fact": "They started out making Yorkshire puds for Butlin’s holiday camps in 1974.",
+      "label": "Yorkshire puds",
+      "topic": "Food",
+      "source": {
+        "publisher": "The Independent",
+        "url": "https://www.independent.co.uk/bulletin/lifestyle/aunt-bessie-yorkshire-pudding-logo-rebrand-b3060282.html"
+      }
+    },
+    {
+      "key": "us-transit",
+      "question": "How many trips did people take on public transport in the US in 2025?",
+      "answer": 8070000000,
+      "fact": "That’s over 22 million rides a day. About half of public transport trips are for work.",
+      "label": "US public transit",
+      "topic": "Travel",
+      "source": {
+        "publisher": "APTA",
+        "url": "https://www.apta.com/wp-content/uploads/2026/04/APTA-2026-Public-Transportation-Fact-Book.pdf#page=5"
+      }
+    },
+    {
+      "key": "wet",
+      "question": "In 2025, how many people did the UN say the ocean helped feed?",
+      "answer": 3000000000,
+      "fact": "The ocean also helps 600 million people earn a living.",
+      "label": "Ocean harvest",
+      "topic": "Resources",
+      "source": {
+        "publisher": "United Nations",
+        "url": "https://india.un.org/en/296099-secretary-general-without-healthy-ocean-no-healthy-planet"
+      }
+    },
+    {
+      "key": "stadiums",
+      "question": "What was the total crowd across all Major League Baseball games in 2025?",
+      "answer": 71409421,
+      "fact": "The LA Dodgers drew four million fans at home for the first time.",
+      "label": "Baseball crowds",
+      "topic": "Games",
+      "source": {
+        "publisher": "MLB",
+        "url": "https://www.mlb.com/amp/press-release/press-release-mlb-attendance-reaches-71-4-million-three-straight-years-of-growth-for-first-time-since-2007.html"
+      }
+    },
+    {
+      "key": "forest",
+      "question": "How many hectares of the world’s land were covered by forests in 2025?",
+      "answer": 4140000000,
+      "fact": "Share that equally and we’d each get half a hectare of woodland. That’s 5,000 square metres.",
+      "label": "Forests",
+      "topic": "Nature",
+      "source": {
+        "publisher": "FAO",
+        "url": "https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en"
+      }
+    }
+  ]
+}

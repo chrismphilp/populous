@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-24",
+  "questions": [
+    {
+      "key": "classroom",
+      "question": "How many teachers were there worldwide in 2026?",
+      "answer": 107000000,
+      "fact": "Worldwide, primary schools had about one teacher for every 28 pupils.",
+      "label": "Teachers",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/articles/new-unesco-data-released-world-teachers-day-shows-world-needs-50-million-additional-teachers"
+      }
+    },
+    {
+      "key": "champagne",
+      "question": "How many bottles of Champagne did producers ship in 2025?",
+      "answer": 266000000,
+      "fact": "France kept about 114 million bottles. The rest went abroad.",
+      "label": "Champagne",
+      "topic": "Food",
+      "source": {
+        "publisher": "Comité Champagne",
+        "url": "https://www.champagne.fr/en/find-out-more/mediaroom/champagne-press/champagne-2025-shipment-review-and-outlook"
+      }
+    },
+    {
+      "key": "pitch",
+      "question": "What was the total attendance at Premier League games in 2025/26?",
+      "answer": 15900000,
+      "fact": "For the fourth season running, more than 98% of the seats were filled.",
+      "label": "Premier League",
+      "topic": "Games",
+      "source": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4770062/premier-league-202526-annual-report"
+      }
+    },
+    {
+      "key": "meals",
+      "question": "How many meals did Feeding America help people get in its 2025 financial year?",
+      "answer": 5900000000,
+      "fact": "Its network saved 4.3 billion pounds of food from going to waste that year.",
+      "factSource": "https://www.feedingamerica.org/sites/default/files/2025-12/FA_25AnnReport_DIGITAL_final.pdf#page=7",
+      "label": "Meals shared",
+      "topic": "Resources",
+      "source": {
+        "publisher": "Feeding America",
+        "url": "https://www.feedingamerica.org/sites/default/files/2025-12/FA_25AnnReport_DIGITAL_final.pdf#page=3"
+      }
+    },
+    {
+      "key": "maps",
+      "question": "How many people used Google Maps each month when it turned 20 in 2025?",
+      "answer": 2000000000,
+      "fact": "Half a billion people help fill in the map each year with reviews, photos and traffic updates.",
+      "label": "Google Maps",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/maps/20-years-google-maps-20-features/"
+      }
+    }
+  ]
+}

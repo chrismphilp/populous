@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-28",
+  "questions": [
+    {
+      "key": "lego-tyres",
+      "question": "According to 2025 figures, how many tiny tyres does LEGO make a year?",
+      "answer": 300000000,
+      "fact": "Some of the rubber in LEGO tyres now comes from recycled fishing nets and ropes.",
+      "label": "LEGO tyres",
+      "topic": "Games",
+      "source": {
+        "publisher": "Top Gear",
+        "url": "https://www.topgear.com/car-news/tech/worlds-biggest-tyre-manufacturer-now-making-its-tyres-old-fishing-nets"
+      }
+    },
+    {
+      "key": "scouting",
+      "question": "Roughly how many active Scouts were there worldwide in 2026?",
+      "answer": 60000000,
+      "fact": "Every year Scouts make friends around the world by amateur radio at the Jamboree on the Air.",
+      "factSource": "https://www.scout.org/what-we-do/world-scout-events/jota-joti",
+      "label": "Scouts",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "World Scouting",
+        "url": "https://www.scout.org/get-involved/act-now/join-scouting"
+      }
+    },
+    {
+      "key": "cinemas",
+      "question": "How many cinema tickets did people buy worldwide in 2025?",
+      "answer": 4980000000,
+      "fact": "Just under a quarter of those tickets were sold in China alone.",
+      "label": "Cinema tickets",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Celluloid Junkie",
+        "url": "https://celluloidjunkie.com/2026/06/23/global-cinema-attendance-inches-up-but-the-recovery-belongs-to-asia-says-the-latest-focus-report/"
+      }
+    },
+    {
+      "key": "weddings",
+      "question": "Roughly how many couples got married in the US in 2025?",
+      "answer": 2000000,
+      "fact": "The average engagement lasted 14 months. That’s a long time to work out the seating plan.",
+      "label": "Weddings",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "The Knot",
+        "url": "https://images.theknot.com/rules/2026/the-knot-real-weddings-study-data-read-out-2026.pdf#page=5"
+      }
+    },
+    {
+      "key": "guests",
+      "question": "By May 2026, how many guest arrivals had Airbnb hosts welcomed worldwide?",
+      "answer": 2500000000,
+      "fact": "It all started in 2007 with two hosts, three guests and one home in San Francisco.",
+      "label": "Airbnb arrivals",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Airbnb",
+        "url": "https://news.airbnb.com/about-us"
+      }
+    }
+  ]
+}

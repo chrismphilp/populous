@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-21",
+  "questions": [
+    {
+      "key": "volunteers",
+      "question": "According to the UN’s 2026 report, how many people volunteer each month?",
+      "answer": 2100000000,
+      "fact": "More people help someone directly, like a neighbour, than volunteer through an organisation.",
+      "label": "Volunteers",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "UN Volunteers",
+        "url": "https://www.unv.org/sites/default/files/2026%20SWVR%20Overview%20in%20English.pdf#page=8"
+      }
+    },
+    {
+      "key": "big-nations",
+      "question": "In 2026, how many people lived in countries with over 100 million residents?",
+      "answer": 5413751547,
+      "fact": "Only 16 countries made the cut. Vietnam just sneaked in, with about 102 million people.",
+      "label": "Big countries",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-country/"
+      }
+    },
+    {
+      "key": "magic",
+      "question": "By November 2026, how many copies of the Harry Potter books had sold worldwide?",
+      "answer": 600000000,
+      "fact": "When the first book crossed the Atlantic in 1998, ‘Philosopher’ became ‘Sorcerer’.",
+      "label": "Harry Potter",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Scholastic",
+        "url": "https://sn56.scholastic.com/issues/2026-27/112326/a-new-crew-of-wizards.html"
+      }
+    },
+    {
+      "key": "japan-trips",
+      "question": "How many visits from abroad did Japan record in 2025?",
+      "answer": 42683600,
+      "fact": "More than one in five arrivals came from South Korea.",
+      "label": "Japan arrivals",
+      "topic": "Travel",
+      "source": {
+        "publisher": "JNTO",
+        "url": "https://asset.japan.travel/image/upload/pdf/Number_of_visitor_arrivals_to_Japan_in_December_2025.pdf#page=1"
+      }
+    },
+    {
+      "key": "bear-shop",
+      "question": "By 2026, how many cuddly toys had people made at Build-A-Bear?",
+      "answer": 240000000,
+      "fact": "Since the first shop opened in 1997, that’s roughly one new furry friend every four seconds.",
+      "label": "Teddy bears",
+      "topic": "Games",
+      "source": {
+        "publisher": "Build-A-Bear",
+        "url": "https://ir.buildabear.com/node/19906/pdf#page=1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-26",
+  "questions": [
+    {
+      "key": "aussie-pets",
+      "question": "How many pets lived in Australia in March 2025?",
+      "answer": 31600000,
+      "fact": "Pets outnumbered people. Australia had about 27 million human residents that year.",
+      "factSource": "https://www.statisticstimes.com/demographics/country/australia-population.php",
+      "label": "Pets in Australia",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Animal Medicines Australia",
+        "url": "https://animalmedicinesaustralia.org.au/resources/pets-in-australia-a-national-survey-of-pets-and-people-3/"
+      }
+    },
+    {
+      "key": "letter-i",
+      "question": "In 2026, how many people lived in countries whose English name starts with I?",
+      "answer": 1980021426,
+      "fact": "All eight are India, Indonesia, Iran, Italy, Iraq, Israel, Ireland and Iceland.",
+      "label": "Starts with I",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-country/"
+      }
+    },
+    {
+      "key": "ramen",
+      "question": "How many servings of instant noodles did Japan eat in 2025?",
+      "answer": 5952000000,
+      "fact": "Japan got through 725 million more servings than the US, despite having far fewer people.",
+      "label": "Instant noodles",
+      "topic": "Food",
+      "source": {
+        "publisher": "WINA",
+        "url": "https://www.instantnoodles.org/en/noodles/demand/table/index.html"
+      }
+    },
+    {
+      "key": "loans",
+      "question": "How many items did library users borrow on the Libby and Sora apps in 2025?",
+      "answer": 820000000,
+      "fact": "Jeff Kinney, who writes Diary of a Wimpy Kid, topped the list of borrowed authors.",
+      "label": "Library loans",
+      "topic": "Culture",
+      "source": {
+        "publisher": "OverDrive",
+        "url": "https://company.overdrive.com/2026/01/21/libraries-break-digital-lending-records-in-2025-with-over-820-million-checkouts-and-over-1-billion-minutes-streamed/"
+      }
+    },
+    {
+      "key": "heathrow",
+      "question": "How many passengers passed through Heathrow Airport in 2025?",
+      "answer": 84463000,
+      "fact": "Its busiest day was 1 August. Over 270,000 people flew through in just 24 hours.",
+      "label": "Heathrow",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Heathrow",
+        "url": "https://mediacentre.heathrow.com/pressrelease/detail/24570"
+      }
+    }
+  ]
+}

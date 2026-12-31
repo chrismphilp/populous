@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-31",
+  "questions": [
+    {
+      "key": "aussie-open",
+      "question": "How many hours did fans spend watching the 2026 Australian Open worldwide?",
+      "answer": 781000000,
+      "fact": "Poland made the top five for time spent watching, alongside Australia, China, the US and Japan.",
+      "label": "Australian Open",
+      "topic": "Games",
+      "source": {
+        "publisher": "Tennis Australia",
+        "url": "https://ausopen.com/articles/news/australian-open-expands-global-footprint-biggest-international-activation-program-yet"
+      }
+    },
+    {
+      "key": "magnum",
+      "question": "Roughly how many ice creams did Magnum say it sold each year in 2025?",
+      "answer": 1000000000,
+      "fact": "That first crack of chocolate has featured in Magnum adverts since the very beginning.",
+      "label": "Magnums",
+      "topic": "Food",
+      "source": {
+        "publisher": "Magnum",
+        "url": "https://news.magnumicecream.com/how-magnums-premiumisation-and-culture-first-strategy-is-fuelling-growth/"
+      }
+    },
+    {
+      "key": "hosts",
+      "question": "How many people lived in the three host countries of the 2026 men’s World Cup?",
+      "answer": 522500880,
+      "fact": "The US had about twice as many people as its co-hosts Mexico and Canada combined.",
+      "factSource": "https://inside.fifa.com/tournaments/mens/worldcup/canadamexicousa2026/media-releases/canada-mexico-and-usa-selected-as-hosts-of-the-2026-fifa-world-cuptm",
+      "label": "World Cup hosts",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-country/"
+      }
+    },
+    {
+      "key": "gmail",
+      "question": "How many people used Gmail in January 2026, according to Google?",
+      "answer": 3000000000,
+      "fact": "It launched on April Fools’ Day with 500 times the usual inbox space. People thought it was a gag.",
+      "factSource": "https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/",
+      "label": "Gmail users",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Google",
+        "url": "https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/"
+      }
+    },
+    {
+      "key": "gruffalo",
+      "question": "By 2026, how many copies of the two original Gruffalo books had sold?",
+      "answer": 45000000,
+      "fact": "You can read The Gruffalo in 119 languages and dialects. That’s a lot of ways to say ‘tusks’.",
+      "label": "Gruffalo books",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Pan Macmillan",
+        "url": "https://www.panmacmillan.com/news/julia-donaldson-and-axel-scheffler-s-gruffalo-granny-is-officially-the-biggest-book-of-2026"
+      }
+    }
+  ]
+}

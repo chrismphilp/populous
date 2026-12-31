@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-27",
+  "questions": [
+    {
+      "key": "streaming",
+      "question": "How many people worldwide used paid music streaming accounts in 2025?",
+      "answer": 837000000,
+      "fact": "Vinyl was on a roll too. Revenue from records grew for the 19th year in a row.",
+      "label": "Music streaming",
+      "topic": "Culture",
+      "source": {
+        "publisher": "IFPI",
+        "url": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/"
+      }
+    },
+    {
+      "key": "wool",
+      "question": "How many sheep were there in New Zealand in June 2025?",
+      "answer": 23300000,
+      "fact": "There were over twice as many sheep as dairy cows and beef cattle combined.",
+      "label": "Sheep",
+      "topic": "Nature",
+      "source": {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/agricultural-production-statistics-year-to-june-2025/"
+      }
+    },
+    {
+      "key": "usa-sport",
+      "question": "How many people in the US watched NBA games during the 2025/26 regular season?",
+      "answer": 170000000,
+      "fact": "It was the biggest regular-season TV audience the league had seen in 24 years.",
+      "label": "NBA fans",
+      "topic": "Games",
+      "source": {
+        "publisher": "NBA",
+        "url": "https://www.nba.com/news/nba-regular-season-2025-26-most-viewers-24-years"
+      }
+    },
+    {
+      "key": "fifty",
+      "question": "How many people alive in mid-2026 had celebrated their 50th birthday?",
+      "answer": 2155141824,
+      "fact": "About 672,000 had gone on to celebrate their 100th.",
+      "label": "50th birthdays",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Statistics Times",
+        "url": "https://statisticstimes.com/demographics/world-demographics.php"
+      }
+    },
+    {
+      "key": "greetings",
+      "question": "By 2026 estimates, how many greeting cards do Americans buy in a year?",
+      "answer": 6500000000,
+      "fact": "Christmas alone accounts for about one and a half billion of those cards.",
+      "label": "Greeting cards",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Mordor Intelligence",
+        "url": "https://www.mordorintelligence.com/industry-reports/social-publishing-and-gifting-market"
+      }
+    }
+  ]
+}

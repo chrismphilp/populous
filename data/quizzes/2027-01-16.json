@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-16",
+  "questions": [
+    {
+      "key": "eggs",
+      "question": "On an average day in 2025, how many eggs did people in the UK eat?",
+      "answer": 39600000,
+      "fact": "That’s over 200 eggs per person for the year, or almost four a week.",
+      "label": "Eggs",
+      "topic": "Food",
+      "source": {
+        "publisher": "British Lion Eggs",
+        "url": "https://www.egginfo.co.uk/egg-facts-and-figures/industry-information/data"
+      }
+    },
+    {
+      "key": "europe",
+      "question": "How many people lived in Europe in mid-2026?",
+      "answer": 743482362,
+      "fact": "Nine out of every hundred people on Earth lived in Europe.",
+      "label": "Europe",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/population-by-region/"
+      }
+    },
+    {
+      "key": "us-mail",
+      "question": "Roughly how many parcels did the US Postal Service handle in fiscal 2025?",
+      "answer": 6800000000,
+      "fact": "Some post still travels by mule. That’s how it reaches Supai in the Grand Canyon.",
+      "factSource": "https://facts.usps.com/8-mile-mule-train-delivery/",
+      "label": "US parcels",
+      "topic": "Resources",
+      "source": {
+        "publisher": "USPS",
+        "url": "https://facts.usps.com/total-shippingpackage-volume/"
+      }
+    },
+    {
+      "key": "under-ten",
+      "question": "In 2026, how many children worldwide had yet to turn ten?",
+      "answer": 1309931342,
+      "fact": "About 642 million of them were still waiting for their fifth birthday.",
+      "label": "Under tens",
+      "topic": "Demographics",
+      "source": {
+        "publisher": "Statistics Times",
+        "url": "https://statisticstimes.com/demographics/world-demographics.php"
+      }
+    },
+    {
+      "key": "honey",
+      "question": "How many pounds of honey did US bees make for beekeepers in 2025?",
+      "answer": 116000000,
+      "fact": "A colony averaged 48 pounds. A new queen bee cost a beekeeper about $22.",
+      "label": "Honey",
+      "topic": "Nature",
+      "source": {
+        "publisher": "USDA",
+        "url": "https://www.nass.usda.gov/Publications/Todays_Reports/reports/hony0326.pdf#page=1"
+      }
+    }
+  ]
+}

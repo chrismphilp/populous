@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-25",
+  "questions": [
+    {
+      "key": "tetris",
+      "question": "How many copies of Tetris had sold worldwide by June 2026?",
+      "answer": 520000000,
+      "fact": "Those seven shapes have turned up on more than 50 different gaming platforms.",
+      "label": "Tetris",
+      "topic": "Games",
+      "source": {
+        "publisher": "Tetris",
+        "url": "https://play.tetris.com/news/the-tetris-company-celebrates-world-tetris-day"
+      }
+    },
+    {
+      "key": "doughnuts",
+      "question": "How many doughnuts did Krispy Kreme report selling a year in 2025?",
+      "answer": 1600000000,
+      "fact": "The smell drew such a crowd that the founder cut a serving hatch in the bakery wall.",
+      "factSource": "https://investors.krispykreme.com/news-releases/news-release-details/krispy-kremers-celebrates-89th-birthday-89-cent-original-glazedr",
+      "label": "Doughnuts",
+      "topic": "Food",
+      "source": {
+        "publisher": "Krispy Kreme",
+        "url": "https://investors.krispykreme.com/"
+      }
+    },
+    {
+      "key": "swahili",
+      "question": "How many people spoke Swahili worldwide, by the UN’s 2026 estimate?",
+      "answer": 200000000,
+      "fact": "You may already know two words in Swahili. ‘Hakuna matata’ means ‘no worries’.",
+      "factSource": "https://www.un.org/sw/observances/kiswahili-day",
+      "label": "Swahili speakers",
+      "topic": "Culture",
+      "source": {
+        "publisher": "United Nations",
+        "url": "https://www.un.org/en/observances/kiswahili-day"
+      }
+    },
+    {
+      "key": "india-rail",
+      "question": "How many journeys did passengers make on Indian Railways in 2025/26?",
+      "answer": 7410000000,
+      "fact": "That’s over 20 million journeys a day. The network runs around 25,000 trains daily.",
+      "label": "Indian Railways",
+      "topic": "Travel",
+      "source": {
+        "publisher": "Indian Railways",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2252124&lang=1&reg=3"
+      }
+    },
+    {
+      "key": "city",
+      "question": "How many people lived in Jakarta under the UN’s 2025 definition of a city?",
+      "answer": 42000000,
+      "fact": "The UN included the wider built-up area. The local city boundary gave a figure of just 12 million.",
+      "label": "Jakarta",
+      "topic": "Geography",
+      "source": {
+        "publisher": "United Nations",
+        "url": "https://population.un.org/wup/assets/Publications/undesa_pd_2025_wup2025_summary_of_results_final.pdf#page=47"
+      }
+    }
+  ]
+}

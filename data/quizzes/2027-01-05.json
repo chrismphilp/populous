@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-05",
+  "questions": [
+    {
+      "key": "postcards",
+      "question": "How many postcards did people receive through Postcrossing in 2025?",
+      "answer": 4846355,
+      "fact": "The average card travelled 5,529 km. That’s about as far as London to New York.",
+      "label": "Postcards",
+      "topic": "Everyday life",
+      "source": {
+        "publisher": "Postcrossing",
+        "url": "https://www.postcrossing.com/blog/2026/01/12/postcrossing-in-numbers-2025-stats"
+      }
+    },
+    {
+      "key": "nigeria",
+      "question": "How many people lived in Nigeria, Africa’s most populous country, in 2026?",
+      "answer": 242431832,
+      "fact": "The median age was 18.3. Half the country had yet to turn 19.",
+      "label": "Nigeria",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Worldometer",
+        "url": "https://www.worldometers.info/world-population/nigeria-population/"
+      }
+    },
+    {
+      "key": "caterpillar",
+      "question": "By 2025, how many copies of The Very Hungry Caterpillar had sold worldwide?",
+      "answer": 50000000,
+      "fact": "You can follow that little caterpillar’s snack trail in over 60 languages.",
+      "label": "Hungry Caterpillar",
+      "topic": "Culture",
+      "source": {
+        "publisher": "Penguin",
+        "url": "https://wp.penguin.co.uk/wp-content/uploads/2025/03/Puffin-Penguin-Stocklist-2025.pdf#page=55"
+      }
+    },
+    {
+      "key": "football",
+      "question": "How many people watched the 2025 Women’s Euros across all platforms?",
+      "answer": 500000000,
+      "fact": "Fans in Switzerland beat the 2022 attendance record with two matches still to play.",
+      "factSource": "https://www.uefa.com/news/0276-15748cb0ba74-f342af5f57b8-1000--attendance-records-smashed/",
+      "label": "Women’s Euros",
+      "topic": "Games",
+      "source": {
+        "publisher": "UEFA",
+        "url": "https://editorial.uefa.com/resources/02a1-1fcb1ef35df9-e69c325893be-1000/20260113_enclosure_03_annual_report_2024-25_en.pdf#page=9"
+      }
+    },
+    {
+      "key": "bananas",
+      "question": "How many bananas did UK shoppers buy in the year to March 2025?",
+      "answer": 4000000000,
+      "fact": "Bananas topped Tesco’s Clubcard shopping list in London. Everywhere else in the UK, milk won.",
+      "factSource": "https://www.tescoplc.com/tesco-s-clubcard-unpacked-2025-reveals-the-difference-between-london-and-the-rest-of-the-uk-and-it-s-bananas",
+      "label": "Bananas",
+      "topic": "Food",
+      "source": {
+        "publisher": "Tesco",
+        "url": "https://www.tescoplc.com/ripen-at-home-bananas-launched-to-help-shoppers-cut-down-on-food-waste"
+      }
+    }
+  ]
+}

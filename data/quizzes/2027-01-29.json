@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-29",
+  "questions": [
+    {
+      "key": "bears",
+      "question": "How many Goldbears did Haribo’s 2026 catalogue say it made each day?",
+      "answer": 160000000,
+      "fact": "HA from Hans, RI from Riegel, BO from Bonn. The founder and his home city spell HARIBO.",
+      "factSource": "https://www.haribo.com/en-us/about-us/faq",
+      "label": "Gummy bears",
+      "topic": "Food",
+      "source": {
+        "publisher": "Haribo",
+        "url": "https://www.haribo.com/volumes/downloads-global/Travel-Retail/HARIBO-CATALOG_GRT-2026_v7_28sept25.pdf#page=42"
+      }
+    },
+    {
+      "key": "tube",
+      "question": "How many journeys did people make on the London Underground in 2025/26?",
+      "answer": 1205000000,
+      "fact": "It can be quicker to walk from Leicester Square to Covent Garden than to take the Tube.",
+      "factSource": "https://secretldn.com/tube-journeys-faster-on-foot/",
+      "label": "Tube journeys",
+      "topic": "Travel",
+      "source": {
+        "publisher": "TfL",
+        "url": "https://tfl.gov.uk/api/document/annualreport2026.pdf?id=06e92c97-6e88-4a16-b29d-bde6ca626875&type=document#page=14"
+      }
+    },
+    {
+      "key": "little-birds",
+      "question": "How many birds did people count in the UK’s Big Garden Birdwatch in 2026?",
+      "answer": 9400000,
+      "fact": "More than 650,000 people joined in. The house sparrow took first place.",
+      "label": "Garden birds",
+      "topic": "Nature",
+      "source": {
+        "publisher": "RSPB",
+        "url": "https://www.rspb.org.uk/whats-happening/big-garden-birdwatch"
+      }
+    },
+    {
+      "key": "saplings",
+      "question": "How many trees did Ethiopia aim to plant in its 2025 rainy season?",
+      "answer": 7500000000,
+      "fact": "Ethiopia’s agriculture minister said people planted 714.7 million seedlings in a single day.",
+      "label": "Tree planting",
+      "topic": "Geography",
+      "source": {
+        "publisher": "Xinhua",
+        "url": "https://english.news.cn/africa/20250802/0ef915495712469ca562e3564a7a07ac/c.html"
+      }
+    },
+    {
+      "key": "pokemon",
+      "question": "By March 2026, how many Pokémon video games had shipped worldwide?",
+      "answer": 514990000,
+      "fact": "By then, nearly 85 billion Pokémon cards had been printed. That’s over 160 cards per game.",
+      "label": "Pokémon games",
+      "topic": "Games",
+      "source": {
+        "publisher": "Pokémon Company",
+        "url": "https://corporate.pokemon.co.jp/aboutus/figures/"
+      }
+    }
+  ]
+}
